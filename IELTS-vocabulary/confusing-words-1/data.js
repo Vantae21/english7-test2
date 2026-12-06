@@ -1,7 +1,7 @@
 // Confusing words & false friends 1 — ngân hàng câu hỏi
 // b: câu trong sách (book), e: câu luyện thêm (extra)
 // Mỗi câu: [câu có "___", đáp án đúng, (tùy chọn) danh sách lựa chọn riêng]
-window.PAIRS = [
+const PAIRS_CW1 = [
   { id: 1, words: ["abroad", "aboard"],
     note: "<b>abroad</b> (adv): ở / ra nước ngoài — go / study / work abroad.<br><b>aboard</b> (adv, prep): trên tàu, xe, máy bay — aboard + phương tiện (aboard the ship).",
     b: [["More and more people go ___ for their holiday.", "abroad"],
@@ -175,7 +175,7 @@ window.PAIRS = [
 ];
 
 // English explanations (shown when the student switches the interface to English)
-window.NOTES_EN = {
+const NOTES_CW1 = {
   1: "<b>abroad</b> (adv): in or to a foreign country — go / study / work abroad.<br><b>aboard</b> (adv, prep): on or onto a ship, plane, train or bus — aboard the ship.",
   2: "<b>action</b> (n): something you do to deal with a situation — take action.<br><b>activity</b> (n): things people do in general (hobbies, exercise, human or volcanic activity).",
   3: "<b>advise</b> (v): to tell someone what you think they should do — advise sb to do / on sth / against sth.<br><b>advice</b> (n, uncountable): a suggestion — a piece of advice (NOT “an advice”).",
@@ -194,4 +194,54 @@ window.NOTES_EN = {
   16: "<b>during</b> + noun: at some point in / throughout a period or event — during the night.<br><b>for</b> + length of time: for two weeks, for three years.<br><b>while</b> + clause / V-ing: at the same time as.",
   17: "<b>however</b>: but (introduces a contrast).<br><b>moreover</b>: in addition (adds a similar point).",
   18: "<b>injured</b> (adj): hurt in an accident, while playing sport, falling…<br><b>wounded</b> (adj): hurt by a weapon (gun, knife), especially in war or fighting."
+};
+
+// Danh sách từ cho trò chơi: [từ, từ loại, nghĩa tiếng Việt, nghĩa tiếng Anh]
+const WORDS_CW1 = [
+  ["abroad","adv","ở / ra nước ngoài","in or to a foreign country"],
+  ["aboard","prep","trên tàu, xe, máy bay","on a ship, plane or train"],
+  ["action","n","hành động (để giải quyết vấn đề)","something done to deal with a problem"],
+  ["activity","n","hoạt động (nói chung, sở thích)","things people do, e.g. hobbies or exercise"],
+  ["advice","n","lời khuyên","a suggestion about what to do"],
+  ["advise","v","khuyên","to tell someone what they should do"],
+  ["affect","v","ảnh hưởng đến","to have an influence on"],
+  ["effect","n","sự ảnh hưởng, tác động","a result or influence"],
+  ["appreciable","adj","đáng kể, nhận thấy được","large enough to be noticed"],
+  ["appreciative","adj","biết ơn, trân trọng","showing thanks or enjoyment"],
+  ["avoid","v","tránh, né","to keep away from something"],
+  ["prevent","v","ngăn chặn","to stop something from happening"],
+  ["beside","prep","bên cạnh (vị trí)","next to"],
+  ["besides","prep","ngoài ra, bên cạnh đó","in addition to"],
+  ["briefly","adv","một cách ngắn gọn","in a few words; for a short time"],
+  ["shortly","adv","chẳng bao lâu nữa","soon"],
+  ["canal","n","kênh đào","a man-made waterway"],
+  ["channel","n","kênh truyền hình; eo biển","a TV station; a narrow stretch of sea"],
+  ["conscientious","adj","tận tâm, chu đáo","careful and hard-working"],
+  ["conscious","adj","có ý thức; còn tỉnh","aware of something; awake"],
+  ["considerable","adj","đáng kể, lớn","large in amount or degree"],
+  ["considerate","adj","biết nghĩ cho người khác","thoughtful about other people"],
+  ["continual","adj","lặp đi lặp lại (có ngắt quãng)","happening again and again"],
+  ["continuous","adj","liên tục không ngừng","without stopping"],
+  ["control","v","kiểm soát, điều khiển","to have power over"],
+  ["inspect","v","thanh tra, kiểm tra kỹ","to look at closely to check"],
+  ["criticism","n","sự chỉ trích, phê bình","saying what is bad about something"],
+  ["objection","n","sự phản đối","a reason for disagreeing"],
+  ["damage","n","thiệt hại vật chất","physical harm to things"],
+  ["harm","n","sự tổn hại (nói chung)","hurt or damage in general"],
+  ["injury","n","chấn thương","physical harm to the body"],
+  ["during","prep","trong suốt (+ danh từ)","throughout a period or event"],
+  ["for","prep","trong khoảng (+ thời lượng)","used with a length of time"],
+  ["while","conj","trong khi (+ mệnh đề)","at the same time as"],
+  ["however","adv","tuy nhiên","but (shows contrast)"],
+  ["moreover","adv","hơn nữa","in addition (adds a point)"],
+  ["injured","adj","bị thương (do tai nạn)","hurt in an accident"],
+  ["wounded","adj","bị thương (do vũ khí)","hurt by a weapon"]
+];
+
+(window.LESSONS = window.LESSONS || {}).cw1 = window.LESSON = {
+  id: "cw1", unit: 1, name: "Confusing words & false friends 1", kicker: "Unit 1 · Confusing words",
+  leadVi: "Confusing words &amp; false friends 1 — 18 nhóm từ hay nhầm nhất: <b>affect / effect</b>, <b>advice / advise</b>, <b>damage / harm / injury</b>…",
+  leadEn: "Confusing words &amp; false friends 1 — the 18 most commonly confused word groups: <b>affect / effect</b>, <b>advice / advise</b>, <b>damage / harm / injury</b>…",
+  stack: ["affect", "effect?", "advice ✓"],
+  pairs: PAIRS_CW1, notesEn: NOTES_CW1, words: WORDS_CW1
 };

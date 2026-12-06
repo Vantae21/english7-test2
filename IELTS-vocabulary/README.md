@@ -4,9 +4,12 @@ Bài tập từ vựng IELTS làm trực tuyến: đồng hồ đếm ngược, 
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `confusing-words-1/` | Confusing words & false friends 1 (câu trong sách + câu luyện thêm) |
+| `confusing-words-1/` | Confusing words & false friends 1 — bài làm (`index.html`) + trò chơi (`games.html`) |
+| `confusing-words-2/` | Confusing words & false friends 2 (part 1) — bài làm + trò chơi |
 | `quan-ly-761e31.html` | Trang quản lý cho giáo viên (cần bật theo dõi – xem `HUONG-DAN-THEO-DOI.md`) |
 | `sounds/` | Hiệu ứng âm thanh |
 | `config.js` | Dán URL Google Apps Script để bật theo dõi |
 
-Sửa / thêm câu hỏi: `confusing-words-1/data.js` (`b` = câu trong sách, `e` = câu luyện thêm; mỗi câu `["câu có ___", "đáp án", (tùy chọn) ["lựa chọn"...]]`).
+Sửa / thêm câu hỏi: `data.js` trong thư mục từng bài (`b` = câu trong sách, `e` = câu luyện thêm; mỗi câu `["câu có ___", "đáp án", (tùy chọn) ["lựa chọn"...]]`).
+
+Mỗi `data.js` có thêm danh sách từ `WORDS_…` (từ, từ loại, nghĩa Việt, nghĩa Anh) dùng cho trò chơi. Thêm bài mới: sao chép một thư mục bài, sửa `data.js`, thêm thẻ vào `index.html` và một dòng `<script src=".../data.js">` trong trang quản lý.

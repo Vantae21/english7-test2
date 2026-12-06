@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Confusing words & false friends 1 · Ms. Kim Anh's IELTS Vocabulary</title>
+<title>IELTS Vocabulary · Ms. Kim Anh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
@@ -210,6 +210,11 @@ footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20p
 .lang button{border:0;background:transparent;border-radius:999px;padding:5px 10px;font-weight:700;font-size:13px;color:var(--muted)}
 .lang button.on{background:var(--coral-d);color:#fff}
 .privacy{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+.gamelink{display:flex;align-items:center;gap:14px;margin-top:22px;padding:14px 18px;border-radius:20px;background:linear-gradient(120deg,var(--blush),var(--pink));text-decoration:none;color:var(--ink);box-shadow:0 4px 0 rgba(201,80,94,.18);transition:.15s}
+.gamelink:hover{transform:translateY(-3px)}
+.gamelink>span:first-child{font-size:32px}
+.gamelink div{flex:1}.gamelink b{display:block;font-family:"Baloo 2";font-size:18px}.gamelink small{color:var(--muted)}
+.gamelink .arr{font-size:22px;color:var(--rose)}
 .sentok{text-align:center;color:var(--ok);font-weight:700;margin:12px 0 0;font-size:14px}
 @media(max-width:520px){header.top{flex-wrap:wrap}.brand small{display:none}}
 </style>
@@ -241,12 +246,12 @@ footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20p
   <section id="start" class="card">
     <div class="hero">
       <div>
-        <span class="kicker">🎀 Unit 1 · Confusing words</span>
+        <span class="kicker" id="kicker"></span>
         <h1 data-i="h1"></h1>
         <p class="lead" data-i="lead"></p>
       </div>
       <div class="stack" aria-hidden="true">
-        <span class="w w1">affect</span><span class="w w2">effect?</span><span class="w w3">advice ✓</span>
+        <span class="w w1" id="st1"></span><span class="w w2" id="st2"></span><span class="w w3" id="st3"></span>
       </div>
     </div>
 
@@ -267,6 +272,7 @@ footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20p
       <button class="btn" id="startBtn" disabled data-i="startBtn"></button>
       <span class="hint" id="startHint"></span>
     </div>
+    <a class="gamelink" href="games.html"><span>🎮</span><div><b data-i="gamesT"></b><small data-i="gamesD"></small></div><span class="arr">→</span></a>
   </section>
 
   <!-- QUIZ -->
@@ -372,12 +378,15 @@ footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20p
 <script>
 (() => {
 const $ = id => document.getElementById(id);
-const SEC_PER_Q = 25, LESSON = "cw1", LESSON_NAME = "Confusing words & false friends 1";
+const L = window.LESSON, PAIRS = L.pairs, NOTES_EN = L.notesEn;
+const SEC_PER_Q = 25, LESSON = L.id, LESSON_NAME = L.name;
+document.title = L.name + " · Ms. Kim Anh's IELTS Vocabulary";
+$("kicker").textContent = "🎀 " + L.kicker; L.stack.forEach((w,i)=>$("st"+(i+1)).textContent=w);
 
 /* ---------- i18n ---------- */
 const T = {
 vi:{ theoryBtn:"📒 Thẻ ghi nhớ", h1:"Đừng để từ vựng <em>“lừa”</em> em nữa!",
-  lead:"Confusing words &amp; false friends 1 — 18 nhóm từ hay nhầm nhất: <b>affect / effect</b>, <b>advice / advise</b>, <b>damage / harm / injury</b>…",
+  lead:L.leadVi,
   note:"Đọc kỹ <b>cả câu</b> trước khi chọn nhé — từ loại (n / v / adj) và từ đi kèm chính là “chìa khoá”. Làm xong nhớ gửi kết quả cho cô!",
   nameLabel:"✏️ Tên của em", namePh:"VD: Nguyễn Minh Anh – 10A1",
   track:"🔒 Tên, điểm và thời gian nộp bài của em sẽ được gửi cho cô để theo dõi tiến bộ.",
@@ -399,7 +408,7 @@ vi:{ theoryBtn:"📒 Thẻ ghi nhớ", h1:"Đừng để từ vựng <em>“lừ
   msg2:"Làm tốt lắm {nm}! Chỉ cần xem lại vài câu sai bên dưới là em nắm chắc bài rồi.",
   msg3:"{nm} làm khá ổn rồi! Ôn lại các nhóm từ cô đánh dấu bên dưới rồi làm lại câu sai nhé.",
   msg4:"Không sao đâu {nm}! Em xem “Thẻ ghi nhớ” một lượt rồi làm lại — lần sau chắc chắn sẽ tốt hơn.",
-  what:"đã hoàn thành “{s}” · Confusing words &amp; false friends 1", date:"Ngày {d}",
+  what:"đã hoàn thành “{s}” · "+L.name, date:"Ngày {d}",
   stMark:"Điểm (thang 10)", stOk:"Câu đúng", stBad:"Sai / bỏ trống", stTime:"Thời gian làm",
   weak:"🎯 Nhóm từ em cần ôn lại:", wrongN:"sai {n}",
   copy:"📋 Sao chép kết quả gửi cô", retryWrong:"🔁 Làm lại câu sai", retryAll:"🏠 Chọn bài khác",
@@ -409,9 +418,9 @@ vi:{ theoryBtn:"📒 Thẻ ghi nhớ", h1:"Đừng để từ vựng <em>“lừ
   retrySuffix:" – làm lại câu sai", copied:"Đã sao chép! Em dán (Ctrl+V) vào Zalo / Messenger gửi cô nhé 💌",
   copyTxt:"🎀 IELTS Vocabulary – Ms. Kim Anh\nBài: {lesson} – {set}\nHọc sinh: {name}\nKết quả: {ok}/{n} câu đúng – Điểm: {mark}/10\nThời gian làm: {used}\nNộp lúc: {time}",
   theoryHint:"Chạm vào thẻ để lật xem nghĩa &amp; cách dùng. Tự đoán trước khi lật nhé!", flip:"Chạm để lật 🔄",
-  back:"← Quay lại", noTheory:"Đang làm bài — nộp bài xong rồi xem thẻ ghi nhớ nhé!" },
+  back:"← Quay lại", gamesT:"Trò chơi ôn tập từ vựng", gamesD:"Ghép thẻ · Thẻ ghi nhớ · Chọn nghĩa · Gõ từ · Đúng/Sai tốc độ", noTheory:"Đang làm bài — nộp bài xong rồi xem thẻ ghi nhớ nhé!" },
 en:{ theoryBtn:"📒 Flashcards", h1:"Don't let tricky words <em>fool</em> you!",
-  lead:"Confusing words &amp; false friends 1 — the 18 most commonly confused word groups: <b>affect / effect</b>, <b>advice / advise</b>, <b>damage / harm / injury</b>…",
+  lead:L.leadEn,
   note:"Read the <b>whole sentence</b> before you choose — the part of speech (n / v / adj) and the words around the gap are the key. Remember to send me your result when you finish!",
   nameLabel:"✏️ Your name", namePh:"e.g. Nguyen Minh Anh – 10A1",
   track:"🔒 Your name, score and submission time will be sent to your teacher to track your progress.",
@@ -433,7 +442,7 @@ en:{ theoryBtn:"📒 Flashcards", h1:"Don't let tricky words <em>fool</em> you!"
   msg2:"Great work, {nm}! Just review the few mistakes below and you've got it.",
   msg3:"Not bad, {nm}! Review the word groups marked below, then retry the wrong answers.",
   msg4:"Don't worry, {nm}! Go through the Flashcards once and try again — you'll do better next time.",
-  what:"has completed “{s}” · Confusing words &amp; false friends 1", date:"Date: {d}",
+  what:"has completed “{s}” · "+L.name, date:"Date: {d}",
   stMark:"Score (out of 10)", stOk:"Correct", stBad:"Wrong / blank", stTime:"Time taken",
   weak:"🎯 Word groups to review:", wrongN:"{n} wrong",
   copy:"📋 Copy result for teacher", retryWrong:"🔁 Retry wrong answers", retryAll:"🏠 Choose another set",
@@ -443,12 +452,12 @@ en:{ theoryBtn:"📒 Flashcards", h1:"Don't let tricky words <em>fool</em> you!"
   retrySuffix:" – retry", copied:"Copied! Paste it (Ctrl+V) into Zalo / Messenger to send to your teacher 💌",
   copyTxt:"🎀 IELTS Vocabulary – Ms. Kim Anh\nLesson: {lesson} – {set}\nStudent: {name}\nResult: {ok}/{n} correct – Score: {mark}/10\nTime taken: {used}\nSubmitted: {time}",
   theoryHint:"Tap a card to flip it and see the meaning &amp; usage. Guess first, then flip!", flip:"Tap to flip 🔄",
-  back:"← Back", noTheory:"You're in a test — check the flashcards after you submit!" }
+  back:"← Back", gamesT:"Vocabulary games", gamesD:"Match · Flashcards · Meanings · Spell · True/False speed run", noTheory:"You're in a test — check the flashcards after you submit!" }
 };
 let LANG = "vi";
 try { LANG = localStorage.getItem("ka_lang") || ((navigator.language||"").startsWith("vi") ? "vi" : "vi"); } catch(e){}
 const t = (k, p={}) => { let s = (T[LANG][k] ?? T.vi[k]); if (typeof s !== "string") return s; return s.replace(/\{(\w+)\}/g, (_,x) => p[x] ?? ""); };
-const noteOf = pair => LANG==="en" && window.NOTES_EN ? NOTES_EN[pair.id] : pair.note;
+const noteOf = pair => LANG==="en" && NOTES_EN ? NOTES_EN[pair.id] : pair.note;
 const locale = () => LANG==="en" ? "en-GB" : "vi-VN";
 
 function applyLang(){

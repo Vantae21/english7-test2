@@ -12,9 +12,10 @@ const SHEETS = {
   sub:    ['Thời gian nộp', 'Học sinh', 'Bài học', 'Phần', 'Số câu đúng', 'Tổng số câu', 'Điểm (/10)', 'Thời gian làm (giây)', 'Lần làm thứ', 'Hết giờ tự nộp', 'Bỏ trống', 'Nhóm từ sai', 'Nhóm từ đã làm', 'Mã câu đã làm', 'Ngôn ngữ', 'Thiết bị', 'Phiên'],
   review: ['Thời gian', 'Học sinh', 'Bài học', 'Nhóm từ (thẻ ghi nhớ)', 'Phiên'],
   visit:  ['Thời gian', 'Học sinh', 'Trang', 'Thiết bị', 'Ngôn ngữ', 'Phiên'],
-  online: ['Phiên', 'Học sinh', 'Trạng thái', 'Bài học', 'Lần cuối', 'Vào lúc', 'Thiết bị']
+  online: ['Phiên', 'Học sinh', 'Trạng thái', 'Bài học', 'Lần cuối', 'Vào lúc', 'Thiết bị'],
+  game:   ['Thời gian', 'Học sinh', 'Bài học', 'Trò chơi', 'Kết quả', 'Điểm / thành tích', 'Nhóm từ đã ôn', 'Thiết bị', 'Phiên']
 };
-const NAMES = { sub: 'Bài nộp', review: 'Ôn tập', visit: 'Truy cập', online: 'Online' };
+const NAMES = { sub: 'Bài nộp', review: 'Ôn tập', visit: 'Truy cập', online: 'Online', game: 'Trò chơi' };
 
 function sheet_(key) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -50,6 +51,9 @@ function doPost(e) {
       sh.appendRow([now, name, lesson, clip_(d.set, 80), +d.ok || 0, +d.n || 0, +d.mark || 0, +d.used || 0, attempt, d.timeUp ? 'Có' : '', +d.blank || 0,
         (d.wrong || []).join('; '), (d.pairs || []).join('; '), clip_((d.qids || []).join(','), 4000), clip_(d.lang, 4), clip_(d.device, 60), clip_(d.sid, 20)]);
       upsertOnline_(d, name, now);
+    } else if (d.type === 'game') {
+      sheet_('game').appendRow([now, name, clip_(d.lesson, 80), clip_(d.game, 40), clip_(d.result, 160), d.score == null ? '' : +d.score || 0, (d.pairs || []).join('; '), clip_(d.device, 60), clip_(d.sid, 20)]);
+      upsertOnline_(d, name, now);
     } else if (d.type === 'review') {
       sheet_('review').appendRow([now, name, clip_(d.lesson, 80), clip_(d.pair, 80), clip_(d.sid, 20)]);
     }
@@ -83,7 +87,7 @@ function doGet(e) {
   const now = new Date();
   const rows = key => { const sh = sheet_(key), n = sh.getLastRow() - 1; return n > 0 ? sh.getRange(2, 1, n, SHEETS[key].length).getValues() : []; };
   const students = {};
-  const stu = nm => { const k = norm_(nm); return students[k] = students[k] || { name: nm, attempts: 0, best: null, last: null, lastSubmit: null, lastSeen: null, firstSeen: null, visits: 0, pairs: {}, qids: {}, reviewed: 0, totalTime: 0 }; };
+  const stu = nm => { const k = norm_(nm); return students[k] = students[k] || { name: nm, attempts: 0, best: null, last: null, lastSubmit: null, lastSeen: null, firstSeen: null, visits: 0, pairs: {}, qids: {}, reviewed: 0, totalTime: 0, games: 0 }; };
   const seen = (s, t) => { t = new Date(t); if (!s.lastSeen || t > s.lastSeen) s.lastSeen = t; if (!s.firstSeen || t < s.firstSeen) s.firstSeen = t; };
 
   const subs = rows('sub').map(r => ({ time: r[0], name: r[1], lesson: r[2], set: r[3], ok: r[4], n: r[5], mark: r[6], used: r[7], attempt: r[8], timeUp: r[9], blank: r[10], wrong: r[11], pairs: r[12], qids: r[13], lang: r[14], device: r[15] }));
@@ -97,6 +101,8 @@ function doGet(e) {
     seen(x, s.time);
   });
   rows('review').forEach(r => { if (!r[1] || r[1] === '(chưa nhập tên)') return; const x = stu(r[1]); x.pairs[r[3]] = 1; x.reviewed++; seen(x, r[0]); });
+  const games = rows('game').map(r => ({ time: r[0], name: r[1], lesson: r[2], game: r[3], result: r[4], score: r[5] }));
+  rows('game').forEach(r => { if (!r[1] || r[1] === '(chưa nhập tên)') return; const x = stu(r[1]); x.games++; String(r[6] || '').split('; ').filter(String).forEach(pp => x.pairs[pp] = 1); seen(x, r[0]); });
   rows('visit').forEach(r => { if (!r[1] || r[1] === '(chưa nhập tên)') return; const x = stu(r[1]); x.visits++; seen(x, r[0]); });
   const online = [];
   rows('online').forEach(r => {
@@ -106,7 +112,7 @@ function doGet(e) {
   });
   const list = Object.keys(students).map(k => { const s = students[k]; return Object.assign({}, s, { pairs: Object.keys(s.pairs), qcount: Object.keys(s.qids).length, qids: undefined }); });
   subs.forEach(s => delete s.qids);
-  return out_(JSON.stringify({ now, online, students: list, submissions: subs.slice(-1000).reverse() }), true);
+  return out_(JSON.stringify({ now, online, students: list, submissions: subs.slice(-1500).reverse(), games: games.slice(-1500).reverse() }), true);
 }
 
 function out_(s, json) {

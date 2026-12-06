@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Vocabulary · Ms. Kim Anh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF2E1; --blush:#FFDCDC; --pink:#FFCDCD; --coral:#FF9494;
+  --coral-d:#E8707A; --rose:#C9505E; --ink:#4A2A31; --muted:#8C6A70; --paper:#FFFBF6;
+  --ok:#3E9B74; --ok-bg:#E2F5EA; --bad:#D9485A; --bad-bg:#FFE3E6;
+  --r:26px; --sh:0 4px 0 #F3C2C2, 0 14px 34px rgba(201,80,94,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Quicksand,system-ui,sans-serif;font-weight:600;color:var(--ink);line-height:1.55;min-height:100vh;
+  background:var(--cream);
+  background-image:radial-gradient(circle at 12% 18%,rgba(255,205,205,.55) 0 120px,transparent 121px),
+                   radial-gradient(circle at 92% 8%,rgba(255,148,148,.25) 0 90px,transparent 91px),
+                   radial-gradient(circle at 85% 88%,rgba(255,220,220,.8) 0 160px,transparent 161px),
+                   radial-gradient(rgba(255,148,148,.18) 1.5px,transparent 1.5px);
+  background-size:auto,auto,auto,22px 22px;background-attachment:fixed}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3,.baloo{font-family:"Baloo 2",Quicksand,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:18px 16px 70px;position:relative;z-index:1}
+
+/* floating decorations */
+.deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.deco span{position:absolute;font-size:26px;opacity:.55;animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(12deg)}}
+
+/* header */
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,var(--coral),var(--coral-d));color:#fff;display:grid;place-items:center;
+  font-family:"Dancing Script",cursive;font-size:24px;font-weight:700;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--pink);transform:rotate(-6deg)}
+.brand .sig{font-family:"Dancing Script",cursive;font-size:25px;line-height:1;color:var(--rose)}
+.brand small{display:block;font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.pillbtn{border:2px solid var(--pink);background:#fff;border-radius:999px;padding:8px 15px;font-size:14px;font-weight:700;color:var(--ink);transition:.15s}
+.pillbtn:hover{background:var(--blush);transform:translateY(-2px)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.card{background:var(--paper);border:2px solid #fff;border-radius:var(--r);box-shadow:var(--sh);padding:28px;position:relative}
+.hidden{display:none!important}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-bottom:6px}
+@media(max-width:620px){.hero{grid-template-columns:1fr}.hero .stack{display:none}}
+.kicker{display:inline-block;background:var(--blush);color:var(--rose);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:8px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h1 em{font-style:normal;color:var(--coral-d);position:relative;white-space:nowrap}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:var(--pink);z-index:-1;border-radius:6px}
+.lead{color:var(--muted);margin:0 0 4px;font-size:15.5px}
+.stack{position:relative;width:170px;height:130px}
+.stack .w{position:absolute;padding:8px 14px;border-radius:14px;font-family:"Baloo 2";font-weight:700;font-size:17px;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.stack .w1{background:var(--coral);color:#fff;top:4px;left:10px;transform:rotate(-8deg)}
+.stack .w2{background:#fff;color:var(--rose);top:46px;left:58px;transform:rotate(6deg);border:2px dashed var(--coral)}
+.stack .w3{background:var(--blush);color:var(--ink);top:88px;left:6px;transform:rotate(-3deg)}
+
+.note{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px dashed var(--pink);border-radius:18px;padding:12px 16px;margin:18px 0}
+.note .em{font-size:26px;line-height:1}
+.note p{margin:0;font-size:14.5px}
+.note .sign{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20px;display:block;margin-top:2px}
+
+label.field{display:block;font-weight:700;font-size:14px;margin:4px 0 6px}
+input[type=text]{width:100%;padding:13px 16px;border:2.5px solid var(--pink);border-radius:16px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input[type=text]:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 4px var(--blush)}
+
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
+.set{text-align:left;border:2.5px solid transparent;border-radius:22px;padding:18px;transition:.18s;position:relative;color:var(--ink);box-shadow:0 4px 0 rgba(201,80,94,.12)}
+.set:nth-child(1){background:var(--cream);border-color:#FBE3C6}
+.set:nth-child(2){background:var(--blush)}
+.set:nth-child(3){background:var(--pink)}
+.set:hover{transform:translateY(-4px) rotate(-.6deg)}
+.set.sel{border-color:var(--coral-d);box-shadow:0 4px 0 var(--coral-d)}
+.set.sel::after{content:"✓";position:absolute;top:12px;right:14px;width:28px;height:28px;border-radius:50%;background:var(--coral-d);color:#fff;display:grid;place-items:center;font-weight:800}
+.set .ico{font-size:30px;line-height:1}
+.set .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rose);margin-top:8px;display:block}
+.set h3{margin:0 0 2px;font-size:19px;line-height:1.2}
+.set p{margin:0;color:var(--muted);font-size:13.5px}
+
+.toggle{display:flex;align-items:center;gap:10px;font-size:14.5px;cursor:pointer;margin:4px 0 22px;user-select:none}
+.toggle input{display:none}
+.toggle .sw{width:46px;height:26px;border-radius:99px;background:#EBD3D3;position:relative;transition:.2s;flex:none}
+.toggle .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle input:checked+.sw{background:var(--coral-d)}
+.toggle input:checked+.sw::after{left:23px}
+
+.btn{border:0;border-radius:18px;padding:14px 26px;font-weight:700;font-size:16px;background:var(--coral-d);color:#fff;box-shadow:0 5px 0 var(--rose);transition:.12s;font-family:"Baloo 2";letter-spacing:.01em}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--rose)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--rose)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 0 var(--rose)}
+.btn.soft{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--pink);border:2px solid var(--pink)}
+.btn.soft:hover{box-shadow:0 7px 0 var(--pink)}
+.btn.soft:active{box-shadow:0 2px 0 var(--pink)}
+.hint{font-size:13.5px;color:var(--muted)}
+
+/* quiz */
+.qtop{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.qtop .info{flex:1}
+.counter{font-family:"Baloo 2";font-weight:800;font-size:20px}
+.counter span{color:var(--muted);font-weight:600;font-size:16px}
+.progress{height:14px;background:#fff;border:2px solid var(--pink);border-radius:99px;overflow:hidden;margin-top:6px;position:relative}
+.progress i{display:block;height:100%;width:0;border-radius:99px;transition:width .4s;
+  background:repeating-linear-gradient(-45deg,var(--coral) 0 10px,var(--coral-d) 10px 20px)}
+.streak{font-size:13px;font-weight:700;color:var(--rose);margin-top:5px;min-height:20px}
+.timer{width:78px;height:78px;position:relative;flex:none}
+.timer svg{transform:rotate(-90deg)}
+.timer .tv{position:absolute;inset:0;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.timer.warn .tv{color:#C77A12}
+.timer.danger{animation:pulse 1s infinite}
+.timer.danger .tv{color:var(--bad)}
+@keyframes pulse{50%{transform:scale(1.08)}}
+
+.qcard{overflow:hidden}
+.qcard::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;background:linear-gradient(90deg,var(--cream),var(--blush),var(--pink),var(--coral))}
+.chip{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:700;color:var(--rose);background:var(--blush);padding:5px 12px;border-radius:99px;margin:4px 0 14px}
+.chip.book{background:var(--cream);color:#A0602A;border:1.5px solid #F6D9B5}
+.sentence{font-family:"Baloo 2";font-weight:600;font-size:clamp(20px,3.2vw,26px);line-height:1.5;margin:0 0 22px}
+.blank{display:inline-block;min-width:120px;text-align:center;padding:0 10px;margin:0 2px;border-radius:12px;background:var(--cream);border:2.5px dashed var(--coral);color:var(--coral-d);line-height:1.35}
+.blank.ok{background:var(--ok-bg);border:2.5px solid var(--ok);color:var(--ok);animation:pop .35s}
+.blank.bad{background:var(--bad-bg);border:2.5px solid var(--bad);color:var(--bad)}
+.choices{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.choice{display:flex;align-items:center;gap:12px;text-align:left;border:2.5px solid var(--pink);background:#fff;border-radius:18px;padding:14px 16px;font-size:18px;font-weight:700;color:var(--ink);transition:.14s;box-shadow:0 4px 0 var(--pink)}
+.choice:hover:not(:disabled){transform:translateY(-3px);background:var(--cream)}
+.choice .k{width:32px;height:32px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-size:14px;color:var(--rose);flex:none;font-family:"Baloo 2"}
+.choice.picked{border-color:var(--coral-d);background:var(--blush);box-shadow:0 4px 0 var(--coral-d)}
+.choice.picked .k{background:var(--coral-d);color:#fff}
+.choice.correct{border-color:var(--ok);background:var(--ok-bg);box-shadow:0 4px 0 var(--ok);animation:pop .35s}
+.choice.correct .k{background:var(--ok);color:#fff}
+.choice.wrong{border-color:var(--bad);background:var(--bad-bg);box-shadow:0 4px 0 var(--bad);animation:shake .4s}
+.choice.wrong .k{background:var(--bad);color:#fff}
+.choice:disabled{cursor:default}
+@keyframes pop{40%{transform:scale(1.06)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.fb{margin-top:18px;border-radius:18px;padding:14px 16px 14px 60px;font-size:14.5px;position:relative;animation:slide .3s}
+@keyframes slide{from{opacity:0;transform:translateY(8px)}}
+.fb::before{position:absolute;left:14px;top:12px;font-size:30px;line-height:1}
+.fb.ok{background:var(--ok-bg)} .fb.ok::before{content:"🌷"}
+.fb.bad{background:var(--bad-bg)} .fb.bad::before{content:"💡"}
+.fb strong{display:block;margin-bottom:4px;font-size:16px;font-family:"Baloo 2"}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.dots{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;padding-top:16px;border-top:2px dashed var(--blush)}
+.dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--pink);background:#fff;font-size:12.5px;font-weight:700;color:var(--muted);transition:.12s}
+.dot:hover{transform:scale(1.1)}
+.dot.done{background:var(--blush);color:var(--rose);border-color:var(--coral)}
+.dot.okd{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.badd{background:var(--bad);border-color:var(--bad);color:#fff}
+.dot.cur{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--coral-d)}
+
+/* result – certificate */
+.cert{text-align:center;border:3px solid var(--coral);outline:2px dashed var(--coral);outline-offset:-12px;border-radius:30px;padding:34px 22px 26px;background:
+  radial-gradient(circle at 0 0,var(--blush) 0 70px,transparent 71px),radial-gradient(circle at 100% 100%,var(--blush) 0 90px,transparent 91px),var(--paper)}
+.cert .ribbon{display:inline-block;background:var(--coral-d);color:#fff;font-family:"Baloo 2";font-weight:800;letter-spacing:.12em;padding:6px 22px;border-radius:8px;font-size:14px;box-shadow:0 4px 0 var(--rose)}
+.cert .who{font-family:"Dancing Script",cursive;font-size:clamp(34px,6vw,48px);color:var(--rose);margin:12px 0 0;line-height:1.1}
+.cert .what{color:var(--muted);margin:4px 0 14px}
+.medal{font-size:58px;line-height:1;margin:6px 0;animation:pop .6s}
+.bigscore{font-family:"Baloo 2";font-weight:800;font-size:56px;line-height:1;color:var(--ink)}
+.bigscore small{font-size:22px;color:var(--muted)}
+.cert .msg{max-width:520px;margin:12px auto 0;font-size:15.5px}
+.cert .signrow{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;padding:0 10px;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:10px}
+.cert .signrow .sig{font-family:"Dancing Script",cursive;font-size:28px;color:var(--rose);line-height:1;border-bottom:2px solid var(--pink);padding:0 10px 2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border-radius:20px;padding:14px;text-align:center}
+.stat:nth-child(1){background:var(--cream)} .stat:nth-child(2){background:var(--ok-bg)} .stat:nth-child(3){background:var(--bad-bg)} .stat:nth-child(4){background:var(--blush)}
+.stat b{display:block;font-size:26px;font-family:"Baloo 2";line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted)}
+.weak{background:#fff;border:2px dashed var(--pink);border-radius:18px;padding:12px 16px;margin-bottom:18px}
+.weak .pill{display:inline-block;margin:6px 6px 0 0;padding:5px 12px;border-radius:99px;background:var(--blush);color:var(--rose);font-size:13px;font-weight:700}
+h2{font-size:22px;margin:30px 0 10px}
+.rv{border-radius:18px;padding:14px 16px;margin-bottom:10px;background:#fff;border:2px solid var(--blush)}
+.rv.ok{border-left:8px solid var(--ok)}
+.rv.bad{border-left:8px solid var(--bad)}
+.rv .s{font-family:"Baloo 2";font-weight:600;font-size:17px}
+.rv .a{font-size:13.5px;margin-top:4px}
+.rv details{font-size:13.5px;margin-top:6px;font-weight:500}
+.rv summary{cursor:pointer;color:var(--coral-d);font-weight:700}
+.filter{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.filter button{border:2px solid var(--pink);background:#fff;border-radius:99px;padding:6px 14px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.filter button.on{background:var(--coral-d);color:#fff;border-color:var(--coral-d)}
+
+/* theory flashcards */
+.theory{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.flip{perspective:900px;height:190px;cursor:pointer;background:none;border:0;padding:0;font:inherit;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:22px;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 4px 0 rgba(201,80,94,.15)}
+.flip .f{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.flip:nth-child(4n+1) .f{background:var(--cream)} .flip:nth-child(4n+2) .f{background:var(--blush)}
+.flip:nth-child(4n+3) .f{background:var(--pink)} .flip:nth-child(4n) .f{background:#FFB3B3}
+.flip .f b{font-family:"Baloo 2";font-size:22px;line-height:1.2;color:var(--ink)}
+.flip .f small{color:var(--rose);margin-top:6px;font-size:12px}
+.flip .b{background:#fff;border:2.5px solid var(--coral);transform:rotateY(180deg);font-size:13.5px;font-weight:500;overflow:auto}
+
+.modal{position:fixed;inset:0;background:rgba(74,42,49,.4);display:grid;place-items:center;z-index:50;padding:16px;backdrop-filter:blur(3px)}
+.modal .card{max-width:420px;width:100%;text-align:center}
+.modal .big{font-size:48px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:99px;font-size:14.5px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:92vw;text-align:center}
+.bubble{position:fixed;right:18px;bottom:22px;z-index:45;background:#fff;border:2.5px solid var(--coral);border-radius:22px 22px 6px 22px;padding:10px 16px;font-weight:700;box-shadow:var(--sh);animation:slide .3s;max-width:260px}
+.bubble .sign{font-family:"Dancing Script",cursive;color:var(--rose);font-size:18px;display:block}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20px}
+
+.lang{display:flex;background:#fff;border:2px solid var(--pink);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;border-radius:999px;padding:5px 10px;font-weight:700;font-size:13px;color:var(--muted)}
+.lang button.on{background:var(--coral-d);color:#fff}
+.privacy{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+.gamelink{display:flex;align-items:center;gap:14px;margin-top:22px;padding:14px 18px;border-radius:20px;background:linear-gradient(120deg,var(--blush),var(--pink));text-decoration:none;color:var(--ink);box-shadow:0 4px 0 rgba(201,80,94,.18);transition:.15s}
+.gamelink:hover{transform:translateY(-3px)}
+.gamelink>span:first-child{font-size:32px}
+.gamelink div{flex:1}.gamelink b{display:block;font-family:"Baloo 2";font-size:18px}.gamelink small{color:var(--muted)}
+.gamelink .arr{font-size:22px;color:var(--rose)}
+.sentok{text-align:center;color:var(--ok);font-weight:700;margin:12px 0 0;font-size:14px}
+@media(max-width:520px){header.top{flex-wrap:wrap}.brand small{display:none}}
+</style>
+</head>
+<body>
+<div class="deco" aria-hidden="true">
+  <span style="left:4%;top:30%">🌸</span><span style="left:92%;top:40%;animation-delay:-3s">💗</span>
+  <span style="left:8%;top:78%;animation-delay:-5s">✨</span><span style="left:88%;top:80%;animation-delay:-2s">🌷</span>
+  <span style="left:50%;top:4%;animation-delay:-6s;font-size:20px">🎀</span>
+</div>
+<canvas id="confetti"></canvas>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../">
+      <div class="avatar">KA</div>
+      <div><span class="sig">Ms. Kim Anh</span><small>IELTS Vocabulary Corner</small></div>
+    </a>
+    <div class="row">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="vi">🇻🇳 VI</button><button data-lang="en">🇬🇧 EN</button>
+      </div>
+      <button class="pillbtn" id="theoryBtn" data-i="theoryBtn"></button>
+      <button class="pillbtn" id="soundBtn" title="Sound on/off">🔊</button>
+    </div>
+  </header>
+
+  <!-- START -->
+  <section id="start" class="card">
+    <div class="hero">
+      <div>
+        <span class="kicker" id="kicker"></span>
+        <h1 data-i="h1"></h1>
+        <p class="lead" data-i="lead"></p>
+      </div>
+      <div class="stack" aria-hidden="true">
+        <span class="w w1" id="st1"></span><span class="w w2" id="st2"></span><span class="w w3" id="st3"></span>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="em">💌</span>
+      <p><span data-i="note"></span><span class="sign">— Ms. Kim Anh</span></p>
+    </div>
+
+    <label class="field" for="name" data-i="nameLabel"></label>
+    <input type="text" id="name" autocomplete="name">
+    <p class="privacy hidden" id="privacy" data-i="track"></p>
+
+    <div class="sets" id="sets"></div>
+
+    <label class="toggle"><input type="checkbox" id="instant" checked><span class="sw"></span> <span data-i="instant"></span></label>
+
+    <div class="row">
+      <button class="btn" id="startBtn" disabled data-i="startBtn"></button>
+      <span class="hint" id="startHint"></span>
+    </div>
+    <a class="gamelink" href="games.html"><span>🎮</span><div><b data-i="gamesT"></b><small data-i="gamesD"></small></div><span class="arr">→</span></a>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="qtop">
+      <div class="info">
+        <div class="counter" id="counter"></div>
+        <div class="progress"><i id="pbar"></i></div>
+        <div class="streak" id="streak"></div>
+      </div>
+      <div class="timer" id="timer">
+        <svg width="78" height="78"><circle cx="39" cy="39" r="33" fill="#fff" stroke="#FFDCDC" stroke-width="8"/>
+          <circle id="tring" cx="39" cy="39" r="33" fill="none" stroke="#E8707A" stroke-width="8" stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="0" style="transition:stroke-dashoffset 1s linear,stroke .3s"/></svg>
+        <div class="tv" id="tval">00:00</div>
+      </div>
+    </div>
+    <div class="card qcard">
+      <div id="chip" class="chip"></div>
+      <div class="sentence" id="sentence"></div>
+      <div class="choices" id="choices"></div>
+      <div id="fb"></div>
+      <div class="nav">
+        <button class="btn soft" id="prevBtn" data-i="prev"></button>
+        <div class="row">
+          <button class="btn soft" id="submitBtn" data-i="submit"></button>
+          <button class="btn" id="nextBtn"></button>
+        </div>
+      </div>
+      <div class="dots" id="dots"></div>
+      <p class="hint" style="margin:12px 0 0" data-i="keys"></p>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="cert">
+        <span class="ribbon" id="ribbon"></span>
+        <div class="medal" id="medal">🏆</div>
+        <div class="who" id="who"></div>
+        <div class="what" id="what"></div>
+        <div class="bigscore"><span id="scoreTxt">0</span><small>/10</small></div>
+        <p class="msg" id="resMsg"></p>
+        <div class="signrow">
+          <span id="dateTxt"></span>
+          <span><span class="sig">Ms. Kim Anh</span></span>
+        </div>
+      </div>
+      <p class="sentok hidden" id="sentOk"></p>
+
+      <div class="stats">
+        <div class="stat"><b id="sMark">0</b><span data-i="stMark"></span></div>
+        <div class="stat"><b id="sOk" style="color:var(--ok)">0</b><span data-i="stOk"></span></div>
+        <div class="stat"><b id="sBad" style="color:var(--bad)">0</b><span data-i="stBad"></span></div>
+        <div class="stat"><b id="sTime">0:00</b><span data-i="stTime"></span></div>
+      </div>
+      <div id="weakBox"></div>
+      <div class="row">
+        <button class="btn" id="copyBtn" data-i="copy"></button>
+        <button class="btn soft" id="retryWrong" data-i="retryWrong"></button>
+        <button class="btn soft" id="retryAll" data-i="retryAll"></button>
+      </div>
+
+      <h2 data-i="reviewH"></h2>
+      <div class="filter">
+        <button class="on" data-f="all" data-i="fAll"></button>
+        <button data-f="bad" data-i="fBad"></button>
+        <button data-f="ok" data-i="fOk"></button>
+      </div>
+      <div id="review"></div>
+    </div>
+  </section>
+
+  <!-- THEORY -->
+  <section id="theory" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        <h1 style="font-size:32px;margin:0" data-i="theoryBtn"></h1>
+        <button class="btn soft" id="closeTheory" data-i="back"></button>
+      </div>
+      <p class="hint" style="margin:0 0 16px" data-i="theoryHint"></p>
+      <div class="theory" id="theoryList"></div>
+    </div>
+  </section>
+
+  <footer>Made with 💗 by <span class="sig">Ms. Kim Anh</span> · IELTS Vocabulary</footer>
+</div>
+
+<div class="modal hidden" id="modal"><div class="card">
+  <div class="big">📮</div>
+  <h3 style="margin:4px 0 6px;font-size:24px" data-i="mTitle"></h3>
+  <p id="mText" class="hint" style="font-size:15px"></p>
+  <div class="row" style="justify-content:center;margin-top:14px">
+    <button class="btn soft" id="mNo" data-i="mNo"></button>
+    <button class="btn" id="mYes" data-i="submit"></button>
+  </div>
+</div></div>
+
+<script src="../config.js"></script>
+<script src="../tracker.js"></script>
+<script src="../sound.js"></script>
+<script src="data.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const L = window.LESSON, PAIRS = L.pairs, NOTES_EN = L.notesEn;
+const SEC_PER_Q = 25, LESSON = L.id, LESSON_NAME = L.name;
+document.title = L.name + " · Ms. Kim Anh's IELTS Vocabulary";
+$("kicker").textContent = "🎀 " + L.kicker; L.stack.forEach((w,i)=>$("st"+(i+1)).textContent=w);
+
+/* ---------- i18n ---------- */
+const T = {
+vi:{ theoryBtn:"📒 Thẻ ghi nhớ", h1:"Đừng để từ vựng <em>“lừa”</em> em nữa!",
+  lead:L.leadVi,
+  note:"Đọc kỹ <b>cả câu</b> trước khi chọn nhé — từ loại (n / v / adj) và từ đi kèm chính là “chìa khoá”. Làm xong nhớ gửi kết quả cho cô!",
+  nameLabel:"✏️ Tên của em", namePh:"VD: Nguyễn Minh Anh – 10A1",
+  track:"🔒 Tên, điểm và thời gian nộp bài của em sẽ được gửi cho cô để theo dõi tiến bộ.",
+  instant:"Hiện đáp án &amp; giải thích ngay sau mỗi câu", startBtn:"Bắt đầu thôi! 🚀",
+  hintStart:"Nhập tên và chọn một bài để bắt đầu.", hintReady:"⏱ {m} phút · hết giờ bài sẽ tự nộp.",
+  set_book:"Câu hỏi trong sách", set_extra:"Luyện tập mở rộng", set_mix:"Kiểm tra tổng hợp",
+  setTag:"Bài {n}", desc:"{n} câu · {m} phút", mixNote:" · đề mới mỗi lần",
+  counter:"Câu {i} <span>/ {n}</span>", streak:"🔥 Chuỗi {n} câu đúng liên tiếp!",
+  chipBook:"📖 Trong sách · ", chipExtra:"✏️ Luyện thêm · ",
+  prev:"← Câu trước", submit:"Nộp bài", next:"Câu tiếp →", nextLast:"Nộp bài 📮",
+  keys:"⌨️ Phím <b>A B C</b> (hoặc 1 2 3) để chọn · <b>Enter</b> hoặc <b>→</b> sang câu tiếp",
+  cheers:["Giỏi quá! 🌟","Chuẩn luôn! 💯","Xuất sắc! 🎉","Em đang rất ổn đó! 💪","Đúng rồi, tiếp nào! 🚀","Yay! 🌷"],
+  wrongFb:"Chưa đúng rồi — đáp án là “{a}”", streakBubble:"🔥 {n} câu đúng liên tiếp! Cô tự hào về em!",
+  oneMin:"⏰ Còn 1 phút thôi, cố lên em!", timeUp:"⏰ Hết giờ! Bài đã được nộp tự động.",
+  mTitle:"Nộp bài nhé?", mBlank:"Em còn {n} câu chưa làm — câu bỏ trống sẽ tính là sai đó. Em chắc chắn muốn nộp chưa?",
+  mAll:"Em đã làm hết tất cả các câu rồi. Nộp bài để xem kết quả nhé!", mNo:"Làm tiếp",
+  rib1:"GIẤY KHEN", rib2:"CỐ GẮNG", rib3:"CỐ LÊN NÀO",
+  msg1:"Tuyệt vời quá {nm} ơi! Em phân biệt các từ cực kỳ chắc chắn. Cô rất tự hào về em! 💗",
+  msg2:"Làm tốt lắm {nm}! Chỉ cần xem lại vài câu sai bên dưới là em nắm chắc bài rồi.",
+  msg3:"{nm} làm khá ổn rồi! Ôn lại các nhóm từ cô đánh dấu bên dưới rồi làm lại câu sai nhé.",
+  msg4:"Không sao đâu {nm}! Em xem “Thẻ ghi nhớ” một lượt rồi làm lại — lần sau chắc chắn sẽ tốt hơn.",
+  what:"đã hoàn thành “{s}” · "+L.name, date:"Ngày {d}",
+  stMark:"Điểm (thang 10)", stOk:"Câu đúng", stBad:"Sai / bỏ trống", stTime:"Thời gian làm",
+  weak:"🎯 Nhóm từ em cần ôn lại:", wrongN:"sai {n}",
+  copy:"📋 Sao chép kết quả gửi cô", retryWrong:"🔁 Làm lại câu sai", retryAll:"🏠 Chọn bài khác",
+  sent:"✅ Kết quả đã được gửi cho cô lúc {t}.",
+  reviewH:"📝 Xem lại bài làm", fAll:"Tất cả", fBad:"Câu sai", fOk:"Câu đúng",
+  rvOk:"✅ Em chọn đúng", rvBlank:"⚪ Em bỏ trống", rvPick:"❌ Em chọn:", rvAns:"Đáp án", rvExp:"Giải thích của cô", none:"Không có câu nào.",
+  retrySuffix:" – làm lại câu sai", copied:"Đã sao chép! Em dán (Ctrl+V) vào Zalo / Messenger gửi cô nhé 💌",
+  copyTxt:"🎀 IELTS Vocabulary – Ms. Kim Anh\nBài: {lesson} – {set}\nHọc sinh: {name}\nKết quả: {ok}/{n} câu đúng – Điểm: {mark}/10\nThời gian làm: {used}\nNộp lúc: {time}",
+  theoryHint:"Chạm vào thẻ để lật xem nghĩa &amp; cách dùng. Tự đoán trước khi lật nhé!", flip:"Chạm để lật 🔄",
+  back:"← Quay lại", gamesT:"Trò chơi ôn tập từ vựng", gamesD:"Ghép thẻ · Thẻ ghi nhớ · Chọn nghĩa · Gõ từ · Đúng/Sai tốc độ", noTheory:"Đang làm bài — nộp bài xong rồi xem thẻ ghi nhớ nhé!" },
+en:{ theoryBtn:"📒 Flashcards", h1:"Don't let tricky words <em>fool</em> you!",
+  lead:L.leadEn,
+  note:"Read the <b>whole sentence</b> before you choose — the part of speech (n / v / adj) and the words around the gap are the key. Remember to send me your result when you finish!",
+  nameLabel:"✏️ Your name", namePh:"e.g. Nguyen Minh Anh – 10A1",
+  track:"🔒 Your name, score and submission time will be sent to your teacher to track your progress.",
+  instant:"Show the answer &amp; explanation after each question", startBtn:"Let's go! 🚀",
+  hintStart:"Enter your name and choose a set to start.", hintReady:"⏱ {m} minutes · the test is submitted automatically when time runs out.",
+  set_book:"Questions from the book", set_extra:"Extra practice", set_mix:"Mixed test",
+  setTag:"Set {n}", desc:"{n} questions · {m} min", mixNote:" · new questions every time",
+  counter:"Question {i} <span>/ {n}</span>", streak:"🔥 {n} correct in a row!",
+  chipBook:"📖 From the book · ", chipExtra:"✏️ Extra practice · ",
+  prev:"← Back", submit:"Submit", next:"Next →", nextLast:"Submit 📮",
+  keys:"⌨️ Press <b>A B C</b> (or 1 2 3) to choose · <b>Enter</b> or <b>→</b> for the next question",
+  cheers:["Great job! 🌟","Spot on! 💯","Excellent! 🎉","You're doing great! 💪","Correct — keep going! 🚀","Yay! 🌷"],
+  wrongFb:"Not quite — the answer is “{a}”", streakBubble:"🔥 {n} in a row! I'm so proud of you!",
+  oneMin:"⏰ Only 1 minute left — you can do it!", timeUp:"⏰ Time's up! Your test has been submitted.",
+  mTitle:"Ready to submit?", mBlank:"You still have {n} unanswered question(s) — blanks count as wrong. Are you sure you want to submit?",
+  mAll:"You've answered every question. Submit to see your result!", mNo:"Keep working",
+  rib1:"CERTIFICATE", rib2:"WELL DONE", rib3:"KEEP GOING",
+  msg1:"Amazing, {nm}! You can tell these words apart with total confidence. I'm so proud of you! 💗",
+  msg2:"Great work, {nm}! Just review the few mistakes below and you've got it.",
+  msg3:"Not bad, {nm}! Review the word groups marked below, then retry the wrong answers.",
+  msg4:"Don't worry, {nm}! Go through the Flashcards once and try again — you'll do better next time.",
+  what:"has completed “{s}” · "+L.name, date:"Date: {d}",
+  stMark:"Score (out of 10)", stOk:"Correct", stBad:"Wrong / blank", stTime:"Time taken",
+  weak:"🎯 Word groups to review:", wrongN:"{n} wrong",
+  copy:"📋 Copy result for teacher", retryWrong:"🔁 Retry wrong answers", retryAll:"🏠 Choose another set",
+  sent:"✅ Your result was sent to your teacher at {t}.",
+  reviewH:"📝 Review your answers", fAll:"All", fBad:"Wrong", fOk:"Correct",
+  rvOk:"✅ Correct", rvBlank:"⚪ No answer", rvPick:"❌ Your answer:", rvAns:"Answer", rvExp:"Teacher's explanation", none:"Nothing here.",
+  retrySuffix:" – retry", copied:"Copied! Paste it (Ctrl+V) into Zalo / Messenger to send to your teacher 💌",
+  copyTxt:"🎀 IELTS Vocabulary – Ms. Kim Anh\nLesson: {lesson} – {set}\nStudent: {name}\nResult: {ok}/{n} correct – Score: {mark}/10\nTime taken: {used}\nSubmitted: {time}",
+  theoryHint:"Tap a card to flip it and see the meaning &amp; usage. Guess first, then flip!", flip:"Tap to flip 🔄",
+  back:"← Back", gamesT:"Vocabulary games", gamesD:"Match · Flashcards · Meanings · Spell · True/False speed run", noTheory:"You're in a test — check the flashcards after you submit!" }
+};
+let LANG = "vi";
+try { LANG = localStorage.getItem("ka_lang") || ((navigator.language||"").startsWith("vi") ? "vi" : "vi"); } catch(e){}
+const t = (k, p={}) => { let s = (T[LANG][k] ?? T.vi[k]); if (typeof s !== "string") return s; return s.replace(/\{(\w+)\}/g, (_,x) => p[x] ?? ""); };
+const noteOf = pair => LANG==="en" && NOTES_EN ? NOTES_EN[pair.id] : pair.note;
+const locale = () => LANG==="en" ? "en-GB" : "vi-VN";
+
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-i]").forEach(el => el.innerHTML = t(el.dataset.i));
+  $("name").placeholder = t("namePh");
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang===LANG));
+  buildSets(); checkStart(); buildTheory();
+  if (S && !$("quiz").classList.contains("hidden")) render();
+  if (S && S.done && !$("result").classList.contains("hidden")) paintResult();
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => {
+  LANG = b.dataset.lang; try{localStorage.setItem("ka_lang",LANG);}catch(e){} SFX.play("click"); applyLang(); track();
+});
+
+/* ---------- Question bank ---------- */
+const BANK = [];
+PAIRS.forEach(p => {
+  [["b","book"],["e","extra"]].forEach(([k,src]) => (p[k]||[]).forEach((q,i) => {
+    BANK.push({ id:`${p.id}${k}${i}`, pair:p, src, text:q[0], ans:q[1], opts:q[2] || p.words.slice() });
+  }));
+});
+const SETS = [
+  { key:"book",  ico:"📖", pick:()=>BANK.filter(q=>q.src==="book"), shuffle:false },
+  { key:"extra", ico:"✏️", pick:()=>BANK.filter(q=>q.src==="extra"), shuffle:true },
+  { key:"mix",   ico:"🎯", pick:()=>shuffle(BANK.slice()).slice(0,30), shuffle:true, n:30 },
+];
+SETS.forEach(s => { s.count = s.n || s.pick().length; s.mins = Math.ceil(s.count*SEC_PER_Q/60); });
+const setTitle = (key, lang=LANG) => T[lang]["set_"+key];
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const needsCap = text => { const pre = text.split("___")[0]; return pre.trim()==="" || /[.!?]\s*$/.test(pre); };
+const show = q => w => needsCap(q.text) ? cap(w) : w;
+const pickOne = a => a[Math.floor(Math.random()*a.length)];
+
+/* ---------- Sound ---------- */
+function paintSound(){ $("soundBtn").textContent = SFX.on ? "🔊" : "🔇"; }
+$("soundBtn").onclick = () => { SFX.toggle(); paintSound(); SFX.play("click"); };
+paintSound();
+
+/* ---------- Tracking (status for teacher, always in Vietnamese) ---------- */
+function statusText(){
+  if (!$("quiz").classList.contains("hidden") && S) return `Đang làm: ${setTitle(S.key,"vi")}${S.retry?" (làm lại câu sai)":""} · câu ${S.i+1}/${S.qs.length} · đã làm ${S.qs.filter(q=>q.pick!==null).length}`;
+  if (!$("result").classList.contains("hidden") && lastResult) return `Xem kết quả: ${setTitle(S.key,"vi")} · ${lastResult.mark}/10`;
+  if (!$("theory").classList.contains("hidden")) return "Đang xem thẻ ghi nhớ";
+  return "Trang chọn bài";
+}
+function track(){ KATrack.set({ lesson: LESSON_NAME, status: statusText(), lang: LANG }); KATrack.send("ping"); }
+KATrack.set({ lesson: LESSON_NAME, status: "Trang chọn bài", lang: LANG });
+if (KATrack.enabled) $("privacy").classList.remove("hidden");
+
+/* ---------- Start ---------- */
+let chosen = null;
+try { $("name").value = localStorage.getItem("ka_name") || ""; } catch(e){}
+function buildSets(){
+  $("sets").innerHTML = SETS.map((s,i) => `<button class="set${chosen&&chosen.key===s.key?" sel":""}" data-k="${s.key}"><div class="ico">${s.ico}</div><span class="tag">${t("setTag",{n:i+1})}</span><h3>${setTitle(s.key)}</h3><p>${t("desc",{n:s.count,m:s.mins})}${s.key==="mix"?t("mixNote"):""}</p></button>`).join("");
+  $("sets").querySelectorAll(".set").forEach(b => b.onclick = () => {
+    chosen = SETS.find(s => s.key === b.dataset.k);
+    $("sets").querySelectorAll(".set").forEach(x => x.classList.toggle("sel", x===b));
+    SFX.play("pop"); checkStart();
+  });
+}
+let nameT;
+$("name").oninput = () => { checkStart(); clearTimeout(nameT); nameT = setTimeout(() => { try{localStorage.setItem("ka_name",$("name").value.trim());}catch(e){} track(); }, 1200); };
+$("instant").onchange = () => SFX.play("click");
+function checkStart(){
+  const ok = $("name").value.trim().length >= 2 && chosen;
+  $("startBtn").disabled = !ok;
+  $("startHint").textContent = ok ? t("hintReady",{m:chosen.mins}) : t("hintStart");
+}
+$("startBtn").onclick = () => {
+  try { localStorage.setItem("ka_name", $("name").value.trim()); } catch(e){}
+  let qs = chosen.pick(); if (chosen.shuffle) qs = shuffle(qs.slice());
+  begin(qs, chosen.key, false);
+};
+
+/* ---------- Quiz ---------- */
+let S = null, timerId = null;
+function begin(questions, key, retry){
+  S = { key, retry, instant: $("instant").checked,
+    qs: questions.map(q => ({...q, shown: shuffle(q.opts.slice()), pick:null})),
+    i:0, total: questions.length*SEC_PER_Q, left: questions.length*SEC_PER_Q, t0: Date.now(), done:false, streak:0, best:0 };
+  showView("quiz"); SFX.play("start"); render(); startTimer();
+  KATrack.send("start", { set: setTitle(key,"vi") + (retry?" (làm lại câu sai)":""), n: S.qs.length });
+}
+function startTimer(){
+  clearInterval(timerId); paintTimer();
+  timerId = setInterval(() => {
+    S.left--; paintTimer();
+    if (S.left <= 10 && S.left > 0) SFX.play(S.left % 2 ? "tick" : "tock");
+    if (S.left === 60) bubble(t("oneMin"));
+    if (S.left <= 0){ clearInterval(timerId); SFX.play("timeup"); toast(t("timeUp")); setTimeout(finish, 1200); }
+  }, 1000);
+}
+function fmt(s){ s=Math.max(0,s); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
+function paintTimer(){
+  $("tval").textContent = fmt(S.left);
+  const ring = $("tring");
+  ring.style.strokeDashoffset = 207.3*(1-S.left/S.total);
+  ring.style.stroke = S.left<=15 ? "#D9485A" : S.left<=60 ? "#F2A33A" : "#E8707A";
+  const tm = $("timer"); tm.classList.toggle("warn", S.left<=60 && S.left>15); tm.classList.toggle("danger", S.left<=15);
+}
+function render(){
+  const q = S.qs[S.i], n = S.qs.length, f = show(q);
+  $("counter").innerHTML = t("counter",{i:S.i+1,n});
+  $("pbar").style.width = (S.qs.filter(x=>x.pick!==null).length / n * 100) + "%";
+  $("streak").textContent = S.instant && S.streak>=2 ? t("streak",{n:S.streak}) : "";
+  $("chip").className = "chip" + (q.src==="book" ? " book" : "");
+  $("chip").textContent = (q.src==="book" ? t("chipBook") : t("chipExtra")) + q.pair.words.join(" / ");
+  const locked = S.instant && q.pick !== null;
+  let blankCls = "blank", blankTxt = "&nbsp;?&nbsp;";
+  if (q.pick !== null){ blankTxt = esc(f(q.pick)); if (locked) blankCls += q.pick===q.ans ? " ok" : " bad"; }
+  $("sentence").innerHTML = esc(q.text).replace("___", `<span class="${blankCls}">${blankTxt}</span>`);
+  $("choices").innerHTML = q.shown.map((w,k) => {
+    let c = "choice";
+    if (locked){ if (w===q.ans) c+=" correct"; else if (w===q.pick) c+=" wrong"; }
+    else if (w===q.pick) c+=" picked";
+    return `<button class="${c}" data-w="${esc(w)}" ${locked?"disabled":""}><span class="k">${"ABC"[k]}</span>${esc(f(w))}</button>`;
+  }).join("");
+  $("choices").querySelectorAll(".choice").forEach(b => b.onclick = () => choose(b.dataset.w));
+  $("fb").innerHTML = locked ? feedback(q) : "";
+  $("prevBtn").disabled = S.i === 0;
+  $("nextBtn").textContent = S.i === n-1 ? t("nextLast") : t("next");
+  $("dots").innerHTML = S.qs.map((x,k) => {
+    let c = "dot";
+    if (x.pick!==null) c += S.instant ? (x.pick===x.ans ? " okd" : " badd") : " done";
+    if (k===S.i) c += " cur";
+    return `<button class="${c}" data-k="${k}">${k+1}</button>`;
+  }).join("");
+  $("dots").querySelectorAll(".dot").forEach(b => b.onclick = () => { S.i = +b.dataset.k; SFX.play("click"); render(); });
+}
+function feedback(q){
+  const ok = q.pick === q.ans, f = show(q);
+  if (!q.cheer) q.cheer = pickOne(t("cheers"));
+  return `<div class="fb ${ok?"ok":"bad"}"><strong>${ok ? q.cheer : esc(t("wrongFb",{a:f(q.ans)}))}</strong>${noteOf(q.pair)}</div>`;
+}
+function choose(w){
+  const q = S.qs[S.i];
+  if (S.instant && q.pick !== null) return;
+  q.pick = w;
+  if (S.instant){
+    if (w===q.ans){
+      S.streak++; S.best = Math.max(S.best,S.streak);
+      if (S.streak%5===0){ SFX.play("streak"); bubble(t("streakBubble",{n:S.streak})); miniBurst(); }
+      else SFX.play("correct");
+    } else { S.streak = 0; SFX.play("wrong"); }
+  } else SFX.play("pop");
+  render();
+  if (!S.instant && S.i < S.qs.length-1) setTimeout(() => { if(S && !S.done && S.qs[S.i]===q){ S.i++; render(); } }, 380);
+}
+$("prevBtn").onclick = () => { if (S.i>0){ S.i--; SFX.play("click"); render(); } };
+$("nextBtn").onclick = () => { if (S.i < S.qs.length-1){ S.i++; SFX.play("click"); render(); } else askSubmit(); };
+$("submitBtn").onclick = askSubmit;
+function askSubmit(){
+  const blank = S.qs.filter(q=>q.pick===null).length;
+  $("mText").textContent = blank ? t("mBlank",{n:blank}) : t("mAll");
+  $("modal").classList.remove("hidden"); SFX.play("pop");
+}
+$("mNo").onclick = () => { $("modal").classList.add("hidden"); SFX.play("click"); };
+$("mYes").onclick = () => { $("modal").classList.add("hidden"); finish(); };
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden") || !$("modal").classList.contains("hidden")) return;
+  if (e.target.tagName === "INPUT") return;
+  const q = S.qs[S.i];
+  const idx = "123".indexOf(e.key) > -1 ? "123".indexOf(e.key) : "abc".indexOf(e.key.toLowerCase());
+  if (e.key.length===1 && idx > -1 && q.shown[idx]) choose(q.shown[idx]);
+  else if (e.key==="ArrowRight" || e.key==="Enter") $("nextBtn").click();
+  else if (e.key==="ArrowLeft") $("prevBtn").click();
+});
+
+/* ---------- Result ---------- */
+let lastResult = null;
+function finish(){
+  if (!S || S.done) return;
+  S.done = true; clearInterval(timerId);
+  const n = S.qs.length, ok = S.qs.filter(q=>q.pick===q.ans).length;
+  const used = Math.min(S.total, Math.round((Date.now()-S.t0)/1000));
+  const pct = ok/n, mark = Math.round(pct*100)/10;
+  const name = $("name").value.trim();
+  lastResult = { name, ok, n, mark, used, pct, at: new Date() };
+  showView("result"); paintResult();
+  if (pct>=.8){ SFX.play("fanfare"); confetti(); } else SFX.play("soft");
+  // send to teacher
+  const wrongPairs = [...new Set(S.qs.filter(q=>q.pick!==null&&q.pick!==q.ans).map(q=>q.pair.words.join(" / ")))];
+  const donePairs  = [...new Set(S.qs.filter(q=>q.pick!==null).map(q=>q.pair.words.join(" / ")))];
+  KATrack.send("submit", { set: setTitle(S.key,"vi") + (S.retry?" (làm lại câu sai)":""), ok, n, mark, used, blank: S.qs.filter(q=>q.pick===null).length,
+    wrong: wrongPairs, pairs: donePairs, qids: S.qs.filter(q=>q.pick!==null).map(q=>LESSON+":"+q.id), timeUp: S.left<=0 });
+  track();
+  if (KATrack.enabled){ $("sentOk").textContent = t("sent",{t:lastResult.at.toLocaleTimeString(locale(),{hour:"2-digit",minute:"2-digit"})}); $("sentOk").classList.remove("hidden"); }
+}
+function paintResult(){
+  const r = lastResult, pct = r.pct;
+  const nm = r.name.split(/[-–,]/)[0].trim().split(/\s+/).pop() || "";
+  const lvl = pct>=.9 ? 1 : pct>=.75 ? 2 : pct>=.5 ? 3 : 4;
+  $("ribbon").textContent = t(lvl<=2 ? "rib1" : lvl===3 ? "rib2" : "rib3");
+  $("medal").textContent = ["","🏆","🌟","🌷","💪"][lvl];
+  $("resMsg").textContent = t("msg"+lvl,{nm});
+  $("who").textContent = r.name;
+  $("what").innerHTML = t("what",{s: esc(setTitle(S.key) + (S.retry?t("retrySuffix"):""))});
+  $("scoreTxt").textContent = String(r.mark);
+  $("dateTxt").textContent = t("date",{d:r.at.toLocaleDateString(locale())});
+  $("sMark").textContent = String(r.mark);
+  $("sOk").textContent = `${r.ok}/${r.n}`; $("sBad").textContent = r.n-r.ok; $("sTime").textContent = fmt(r.used);
+  const weak = {};
+  S.qs.filter(q=>q.pick!==q.ans).forEach(q => { const k=q.pair.words.join(" / "); weak[k]=(weak[k]||0)+1; });
+  const wk = Object.entries(weak).sort((a,b)=>b[1]-a[1]);
+  $("weakBox").innerHTML = wk.length ? `<div class="weak"><b>${t("weak")}</b><br>${wk.map(([k,c])=>`<span class="pill">${esc(k)} · ${t("wrongN",{n:c})}</span>`).join("")}</div>` : "";
+  $("retryWrong").classList.toggle("hidden", r.ok===r.n);
+  renderReview(curFilter);
+}
+let curFilter = "all";
+function renderReview(f){
+  curFilter = f;
+  document.querySelectorAll(".filter button").forEach(b=>b.classList.toggle("on", b.dataset.f===f));
+  $("review").innerHTML = S.qs.map((q,k)=>({q,k})).filter(({q}) => f==="all" || (f==="ok") === (q.pick===q.ans)).map(({q,k}) => {
+    const ok = q.pick===q.ans, s = show(q);
+    const sent = esc(q.text).replace("___", `<b style="color:${ok?'var(--ok)':'var(--bad)'}">${esc(s(q.ans))}</b>`);
+    return `<div class="rv ${ok?"ok":"bad"}"><div class="s">${k+1}. ${sent}</div>
+      <div class="a">${ok ? t("rvOk") : (q.pick===null ? t("rvBlank") : `${t("rvPick")} <s>${esc(s(q.pick))}</s>`)} · ${t("rvAns")}: <b>${esc(s(q.ans))}</b></div>
+      <details ${ok?"":"open"}><summary>${t("rvExp")}</summary>${noteOf(q.pair)}</details></div>`;
+  }).join("") || `<p class="hint">${t("none")}</p>`;
+}
+document.querySelectorAll(".filter button").forEach(b => b.onclick = () => { SFX.play("click"); renderReview(b.dataset.f); });
+$("retryWrong").onclick = () => begin(shuffle(S.qs.filter(q=>q.pick!==q.ans).map(q=>({...q, cheer:null}))), S.key, true);
+$("retryAll").onclick = () => { SFX.play("click"); showView("start"); };
+$("copyBtn").onclick = () => {
+  const r = lastResult;
+  const txt = t("copyTxt",{ lesson:LESSON_NAME, set:setTitle(S.key)+(S.retry?t("retrySuffix"):""), name:r.name, ok:r.ok, n:r.n, mark:r.mark, used:fmt(r.used),
+    time: r.at.toLocaleDateString(locale())+" "+r.at.toLocaleTimeString(locale(),{hour:"2-digit",minute:"2-digit"}) }).replace(/&amp;/g,"&");
+  const done = () => { SFX.play("pop"); toast(t("copied")); };
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, () => fallbackCopy(txt, done)); else fallbackCopy(txt, done);
+};
+function fallbackCopy(x, cb){ const a=document.createElement("textarea"); a.value=x; document.body.appendChild(a); a.select(); try{document.execCommand("copy");}catch(e){} a.remove(); cb(); }
+
+/* ---------- Flashcards ---------- */
+const flipped = new Set();
+function buildTheory(){
+  $("theoryList").innerHTML = PAIRS.map(p => `<button class="flip" data-id="${p.id}"><div class="in"><div class="f"><b>${p.words.join(" / ")}</b><small>${t("flip")}</small></div><div class="b">${noteOf(p)}</div></div></button>`).join("");
+  $("theoryList").querySelectorAll(".flip").forEach(c => c.onclick = () => {
+    c.classList.toggle("on"); SFX.play("flip");
+    const p = PAIRS.find(x => x.id == c.dataset.id);
+    if (c.classList.contains("on") && !flipped.has(p.id)){ flipped.add(p.id); KATrack.send("review", { pair: p.words.join(" / ") }); }
+  });
+}
+let backTo = "start";
+$("theoryBtn").onclick = () => {
+  if (!$("quiz").classList.contains("hidden")) { toast(t("noTheory")); return; }
+  backTo = $("result").classList.contains("hidden") ? "start" : "result";
+  SFX.play("click"); showView("theory");
+};
+$("closeTheory").onclick = () => { SFX.play("click"); showView(backTo); };
+
+/* ---------- Helpers ---------- */
+function showView(v){ ["start","quiz","result","theory"].forEach(x => $(x).classList.toggle("hidden", x!==v)); window.scrollTo({top:0,behavior:"smooth"}); setTimeout(track, 50); }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+let toastT; function toast(m){ let x=document.querySelector(".toast"); if(!x){x=document.createElement("div");x.className="toast";document.body.appendChild(x);} x.textContent=m; x.style.display="block"; clearTimeout(toastT); toastT=setTimeout(()=>x.style.display="none",3200); }
+let bubT; function bubble(m){ let b=document.querySelector(".bubble"); if(!b){b=document.createElement("div");b.className="bubble";document.body.appendChild(b);} b.innerHTML=`${esc(m)}<span class="sign">— Ms. Kim Anh</span>`; b.style.display="block"; b.style.animation="none"; b.offsetHeight; b.style.animation=""; clearTimeout(bubT); bubT=setTimeout(()=>b.style.display="none",3500); }
+function confetti(count=170, frames=240){
+  const c=$("confetti"), x=c.getContext("2d"); c.width=innerWidth; c.height=innerHeight;
+  const cols=["#FF9494","#FFCDCD","#E8707A","#FFDCDC","#F2A33A","#3E9B74","#FFF2E1"];
+  const P=Array.from({length:count},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,r:4+Math.random()*6,c:cols[Math.random()*cols.length|0],vy:2+Math.random()*3,vx:-1.5+Math.random()*3,a:Math.random()*6,h:Math.random()<.25}));
+  let f=0; (function loop(){ x.clearRect(0,0,c.width,c.height); P.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;
+    if(p.h){x.font=`${p.r*3}px serif`;x.fillText("♥",0,0);} else x.fillRect(-p.r,-p.r/2,p.r*2,p.r); x.restore();}); if(++f<frames) requestAnimationFrame(loop); else x.clearRect(0,0,c.width,c.height); })();
+}
+function miniBurst(){ confetti(60, 120); }
+window.addEventListener("beforeunload", e => { if (S && !S.done && !$("quiz").classList.contains("hidden")) { e.preventDefault(); e.returnValue=""; } });
+
+applyLang();
+})();
+</script>
+</body>
+</html>

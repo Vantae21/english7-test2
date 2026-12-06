@@ -34,8 +34,9 @@ input:focus,select:focus{outline:none;border-color:var(--coral)}
 .login input{width:100%;margin:14px 0}
 .err{color:var(--bad);font-size:14px;min-height:20px}
 /* tiles */
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
-@media(max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:16px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile:nth-child(5){background:#FFE6D5}
 .tile{border-radius:20px;padding:16px 18px;box-shadow:0 4px 0 rgba(201,80,94,.12)}
 .tile:nth-child(1){background:var(--ok-bg)} .tile:nth-child(2){background:var(--cream);border:2px solid #FBE3C6} .tile:nth-child(3){background:var(--blush)} .tile:nth-child(4){background:var(--pink)}
 .tile b{display:block;font-family:"Baloo 2";font-size:32px;line-height:1.1}
@@ -80,6 +81,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
   <header>
     <a class="brand" href="./"><div class="avatar">KA</div><div><span class="sig">Ms. Kim Anh</span><small>Trang quản lý lớp</small></div></a>
     <div class="row hidden" id="tools">
+      <select id="lessonSel" title="Chọn bài"></select>
       <span class="muted" id="updated" style="font-size:13px"></span>
       <button class="btn soft" id="refresh">🔄 Làm mới</button>
       <button class="btn soft" id="csv">⬇️ Xuất Excel (CSV)</button>
@@ -119,6 +121,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
       <div class="tile"><b id="tOnline">0</b><span>🟢 Đang online</span></div>
       <div class="tile"><b id="tStu">0</b><span>👩‍🎓 Học sinh đã truy cập</span></div>
       <div class="tile"><b id="tSub">0</b><span>📮 Lượt nộp bài</span></div>
+      <div class="tile"><b id="tGame">0</b><span>🎮 Lượt chơi trò chơi</span></div>
       <div class="tile"><b id="tAvg">–</b><span>⭐ Điểm trung bình</span></div>
     </div>
     <div class="grid2">
@@ -134,7 +137,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
         <div class="tblwrap"><table id="stuTbl">
           <thead><tr>
             <th data-k="name">Học sinh</th><th data-k="attempts">Số lần làm</th><th data-k="best">Cao nhất</th><th data-k="last">Gần nhất</th>
-            <th data-k="words">Từ đã ôn</th><th data-k="lastSubmit">Nộp gần nhất</th><th data-k="lastSeen">Truy cập cuối</th>
+            <th data-k="gamesN">Trò chơi</th><th data-k="words">Từ đã ôn</th><th data-k="lastSubmit">Nộp gần nhất</th><th data-k="lastSeen">Truy cập cuối</th>
           </tr></thead><tbody></tbody></table></div>
         <p class="muted" style="font-size:12.5px;margin:8px 0 0">Bấm vào một học sinh để xem chi tiết từng lần nộp và nhóm từ đã / chưa ôn. Bấm tiêu đề cột để sắp xếp.</p>
       </div>
@@ -146,7 +149,16 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
         <select id="setFilter"><option value="">Tất cả các phần</option></select>
       </div>
       <div class="tblwrap"><table id="subTbl">
-        <thead><tr><th>Nộp lúc</th><th>Học sinh</th><th>Phần</th><th>Lần thứ</th><th>Đúng</th><th>Điểm</th><th>Thời gian làm</th><th>Nhóm từ sai</th></tr></thead>
+        <thead><tr><th>Nộp lúc</th><th>Học sinh</th><th>Bài</th><th>Phần</th><th>Lần thứ</th><th>Đúng</th><th>Điểm</th><th>Thời gian làm</th><th>Nhóm từ sai</th></tr></thead>
+        <tbody></tbody></table></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <h2 style="margin:0">🎮 Lịch sử trò chơi ôn tập</h2>
+        <select id="gameFilter"><option value="">Tất cả trò chơi</option></select>
+      </div>
+      <div class="tblwrap"><table id="gameTbl">
+        <thead><tr><th>Thời gian</th><th>Học sinh</th><th>Bài</th><th>Trò chơi</th><th>Kết quả</th></tr></thead>
         <tbody></tbody></table></div>
     </div>
   </section>
@@ -155,15 +167,14 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
 
 <script src="config.js"></script>
 <script src="confusing-words-1/data.js"></script>
+<script src="confusing-words-2/data.js"></script>
 <script>
 (() => {
 const $ = id => document.getElementById(id);
 const URL = (window.KA_CONFIG && KA_CONFIG.SCRIPT_URL || "").trim();
-const ALL_PAIRS = PAIRS.map(p => p.words.join(" / "));
-const ALL_WORDS = [...new Set(PAIRS.flatMap(p => p.words.map(w => w.toLowerCase())))];
-const ALL_Q = PAIRS.reduce((a,p) => a + (p.b||[]).length + (p.e||[]).length, 0);
-let KEY = "", DATA = null, demo = false, sortK = "lastSeen", sortDir = -1, openName = null, timer = null;
-try { KEY = localStorage.getItem("ka_teacher_key") || ""; } catch(e){}
+const LESSONS = Object.values(window.LESSONS || {}).sort((a,b) => a.unit - b.unit);
+let KEY = "", DATA = null, demo = false, sortK = "lastSeen", sortDir = -1, openName = null, timer = null, LSEL = "";
+try { KEY = localStorage.getItem("ka_teacher_key") || ""; LSEL = localStorage.getItem("ka_teacher_lesson") || ""; } catch(e){}
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const D = x => x ? new Date(x) : null;
@@ -173,7 +184,22 @@ const dur = s => { s = +s||0; return Math.floor(s/60)+":"+String(Math.round(s%60
 const scoreCls = m => m===null||m===undefined||m==="" ? "" : m>=8 ? "s-hi" : m>=5 ? "s-mid" : "s-lo";
 const sc = m => m===null||m===undefined||m==="" ? "–" : `<span class="score ${scoreCls(m)}">${+m}</span>`;
 const initials = n => esc(String(n).split(/[-–,]/)[0].trim().split(/\s+/).pop().charAt(0).toUpperCase());
-function wordsOf(pairs){ const s = new Set(); pairs.forEach(p => p.split(" / ").forEach(w => s.add(w.toLowerCase()))); return [...s].filter(w => ALL_WORDS.includes(w)).length; }
+const norm = s => String(s||"").trim().replace(/\s+/g," ").toLowerCase();
+const unitOf = name => { const l = LESSONS.find(x => x.name === name); return l ? "Unit " + l.unit : (name || "–"); };
+
+/* scope = selected lesson(s) */
+function scope(){
+  const ls = LSEL ? LESSONS.filter(l => l.id === LSEL) : LESSONS;
+  const pairs = ls.flatMap(l => l.pairs.map(p => p.words.join(" / ")));
+  const words = [...new Set(ls.flatMap(l => l.pairs.flatMap(p => p.words.map(w => w.toLowerCase()))))];
+  const names = new Set(ls.map(l => l.name));
+  return { ls, pairs, words, inLesson: n => !LSEL || names.has(n) };
+}
+function wordsOf(pairs, S){ const set = new Set(); pairs.forEach(p => { if (S.pairs.includes(p)) p.split(" / ").forEach(w => set.add(w.toLowerCase())); }); return set.size; }
+
+$("lessonSel").innerHTML = `<option value="">📚 Tất cả các bài</option>` + LESSONS.map(l => `<option value="${l.id}">Unit ${l.unit} · ${esc(l.name)}</option>`).join("");
+$("lessonSel").value = LSEL;
+$("lessonSel").onchange = () => { LSEL = $("lessonSel").value; try{ localStorage.setItem("ka_teacher_lesson", LSEL); }catch(e){} openName = null; paint(); };
 
 function show(v){ ["setup","login","dash"].forEach(x => $(x).classList.toggle("hidden", x!==v)); $("tools").classList.toggle("hidden", v!=="dash"); }
 
@@ -182,73 +208,100 @@ async function load(){
   try {
     const r = await fetch(URL + (URL.includes("?")?"&":"?") + "key=" + encodeURIComponent(KEY) + "&_=" + Date.now());
     const j = await r.json();
-    if (j.error){ show("login"); $("err").textContent = "Sai mật khẩu, cô kiểm tra lại TEACHER_KEY nhé."; clearInterval(timer); return; }
+    if (j.error){ show("login"); $("err").textContent = "Sai mật khẩu, cô kiểm tra lại nhé."; clearInterval(timer); return; }
+    j.games = j.games || [];
     DATA = j; try{ localStorage.setItem("ka_teacher_key", KEY); }catch(e){}
     show("dash"); paint();
   } catch(e){
-    $("updated").textContent = "⚠️ Không tải được dữ liệu — kiểm tra mạng hoặc URL Apps Script.";
-    if ($("dash").classList.contains("hidden")){ show("login"); $("err").textContent = "Không kết nối được tới Google Apps Script. Kiểm tra lại SCRIPT_URL và quyền truy cập “Bất kỳ ai”."; }
+    $("updated").textContent = "⚠️ Không tải được dữ liệu — kiểm tra mạng.";
+    if ($("dash").classList.contains("hidden")){ show("login"); $("err").textContent = "Không kết nối được tới Google Apps Script."; }
   }
 }
 function start(){ load(); clearInterval(timer); timer = setInterval(load, 30000); }
 
 function paint(){
-  const d = DATA;
+  const d = DATA, S = scope();
+  const subs = d.submissions.filter(x => S.inLesson(x.lesson)), games = d.games.filter(x => S.inLesson(x.lesson));
   $("demoNote").classList.toggle("hidden", !demo);
   $("updated").textContent = "Cập nhật lúc " + new Date().toLocaleTimeString("vi-VN");
   $("tOnline").textContent = d.online.length;
   $("tStu").textContent = d.students.length;
-  $("tSub").textContent = d.submissions.length;
-  $("tAvg").textContent = d.submissions.length ? (d.submissions.reduce((a,s)=>a+(+s.mark||0),0)/d.submissions.length).toFixed(1) : "–";
-  $("online").innerHTML = d.online.length ? d.online.sort((a,b)=>D(b.last)-D(a.last)).map(o => `<div class="on"><div class="av">${initials(o.name)}</div><div><b>${esc(o.name)}</b><small>${esc(o.status)}</small><small>${esc(o.device||"")} · vào từ ${fmtDT(o.since).split(" ")[1]||""} · ${ago(o.last)}</small></div></div>`).join("") : `<div class="empty">Chưa có học sinh nào đang online 🌙</div>`;
-  paintStudents(); paintSubs();
+  $("tSub").textContent = subs.length;
+  $("tGame").textContent = games.length;
+  $("tAvg").textContent = subs.length ? (subs.reduce((a,s)=>a+(+s.mark||0),0)/subs.length).toFixed(1) : "–";
+  $("online").innerHTML = d.online.length ? d.online.slice().sort((a,b)=>D(b.last)-D(a.last)).map(o => `<div class="on"><div class="av">${initials(o.name)}</div><div><b>${esc(o.name)}</b><small>${esc(unitOf(o.lesson))} · ${esc(o.status)}</small><small>${esc(o.device||"")} · vào từ ${(fmtDT(o.since).split(" ")[1])||""} · ${ago(o.last)}</small></div></div>`).join("") : `<div class="empty">Chưa có học sinh nào đang online 🌙</div>`;
+  paintStudents(); paintSubs(); paintGames();
+}
+function studentRows(){
+  const S = scope(), q = $("q").value.trim().toLowerCase();
+  return DATA.students.map(s => {
+    const k = norm(s.name);
+    const subs = DATA.submissions.filter(x => norm(x.name)===k && S.inLesson(x.lesson));
+    const games = DATA.games.filter(x => norm(x.name)===k && S.inLesson(x.lesson));
+    return Object.assign({}, s, {
+      subs, gamesList: games, attempts: subs.length, gamesN: games.length,
+      best: subs.length ? Math.max(...subs.map(x => +x.mark||0)) : null,
+      last: subs.length ? subs[0].mark : null, lastSubmit: subs.length ? subs[0].time : null,
+      words: wordsOf(s.pairs, S), S });
+  }).filter(s => !q || s.name.toLowerCase().includes(q))
+    .sort((a,b) => { let x=a[sortK], y=b[sortK]; if (sortK==="lastSeen"||sortK==="lastSubmit"){x=D(x)||0;y=D(y)||0;} if (sortK==="name"){return sortDir*String(x).localeCompare(String(y),"vi");} x=x??-1; y=y??-1; return sortDir*(x-y); });
 }
 function paintStudents(){
-  const q = $("q").value.trim().toLowerCase();
-  const rows = DATA.students.map(s => Object.assign({}, s, { words: wordsOf(s.pairs) }))
-    .filter(s => !q || s.name.toLowerCase().includes(q))
-    .sort((a,b) => { let x=a[sortK], y=b[sortK]; if (sortK==="lastSeen"||sortK==="lastSubmit"){x=D(x)||0;y=D(y)||0;} if (sortK==="name"){return sortDir*String(x).localeCompare(String(y),"vi");} x=x??-1; y=y??-1; return sortDir*(x-y); });
-  const onlineNames = new Set(DATA.online.map(o => String(o.name).toLowerCase()));
+  const S = scope(), rows = studentRows();
+  const onlineNames = new Set(DATA.online.map(o => norm(o.name)));
   document.querySelectorAll("#stuTbl th").forEach(th => { th.textContent = th.textContent.replace(/ [▲▼]$/,""); if (th.dataset.k===sortK) th.textContent += sortDir>0?" ▲":" ▼"; });
   $("stuTbl").querySelector("tbody").innerHTML = rows.length ? rows.map(s => {
-    const pct = Math.round(s.words/ALL_WORDS.length*100);
-    let h = `<tr class="stu" data-n="${esc(s.name)}"><td><span class="dot ${onlineNames.has(s.name.toLowerCase())?"g":""}"></span><b>${esc(s.name)}</b></td>
-      <td>${s.attempts}</td><td>${sc(s.best)}</td><td>${sc(s.last)}</td>
-      <td><div style="display:flex;gap:8px;align-items:center"><div class="bar"><i style="width:${pct}%"></i></div><span style="font-size:12.5px;white-space:nowrap">${s.words}/${ALL_WORDS.length}</span></div></td>
+    const pct = Math.round(s.words/S.words.length*100);
+    let h = `<tr class="stu" data-n="${esc(s.name)}"><td><span class="dot ${onlineNames.has(norm(s.name))?"g":""}"></span><b>${esc(s.name)}</b></td>
+      <td>${s.attempts}</td><td>${sc(s.best)}</td><td>${sc(s.last)}</td><td>${s.gamesN}</td>
+      <td><div style="display:flex;gap:8px;align-items:center"><div class="bar"><i style="width:${pct}%"></i></div><span style="font-size:12.5px;white-space:nowrap">${s.words}/${S.words.length}</span></div></td>
       <td>${s.lastSubmit ? fmtDT(s.lastSubmit) : "–"}</td><td>${ago(s.lastSeen)}</td></tr>`;
-    if (openName === s.name) h += detail(s);
+    if (openName === s.name) h += detail(s, S);
     return h;
-  }).join("") : `<tr><td colspan="7" class="empty">Chưa có dữ liệu học sinh.</td></tr>`;
+  }).join("") : `<tr><td colspan="8" class="empty">Chưa có dữ liệu học sinh.</td></tr>`;
   $("stuTbl").querySelectorAll("tr.stu").forEach(tr => tr.onclick = () => { openName = openName===tr.dataset.n ? null : tr.dataset.n; paintStudents(); });
 }
-function detail(s){
-  const mine = DATA.submissions.filter(x => String(x.name).toLowerCase()===s.name.toLowerCase());
+function detail(s, S){
   const done = new Set(s.pairs);
-  return `<tr class="detail"><td colspan="7">
-    <div class="row" style="gap:22px;margin-bottom:8px;font-size:13.5px">
-      <span>📚 Nhóm từ đã ôn: <b>${ALL_PAIRS.filter(p=>done.has(p)).length}/${ALL_PAIRS.length}</b></span>
-      <span>✏️ Câu đã làm: <b>${s.qcount}/${ALL_Q}</b></span>
-      <span>📒 Thẻ ghi nhớ đã lật: <b>${s.reviewed}</b></span>
+  const pairBlock = S.ls.map(l => {
+    const ps = l.pairs.map(p => p.words.join(" / "));
+    return `<div style="margin-bottom:8px"><small class="muted">Unit ${l.unit} · ${esc(l.name)} — đã ôn ${ps.filter(p=>done.has(p)).length}/${ps.length} nhóm từ</small><br>${ps.map(p => `<span class="pp ${done.has(p)?"done":"todo"}">${done.has(p)?"✓ ":""}${esc(p)}</span>`).join("")}</div>`;
+  }).join("");
+  return `<tr class="detail"><td colspan="8">
+    <div class="row" style="gap:22px;margin-bottom:10px;font-size:13.5px">
+      <span>✏️ Câu đã làm (tất cả bài): <b>${s.qcount}</b></span>
+      <span>📒 Thẻ đã lật: <b>${s.reviewed}</b></span>
+      <span>🎮 Lượt chơi: <b>${s.gamesN}</b></span>
       <span>⏱ Tổng thời gian làm bài: <b>${dur(s.totalTime)}</b></span>
       <span>🚪 Số lần truy cập: <b>${s.visits}</b></span>
       <span>📅 Lần đầu: <b>${fmtDT(s.firstSeen)}</b></span>
     </div>
-    <div style="margin-bottom:10px">${ALL_PAIRS.map(p => `<span class="pp ${done.has(p)?"done":"todo"}">${done.has(p)?"✓ ":""}${esc(p)}</span>`).join("")}</div>
-    ${mine.length ? `<table><thead><tr><th>Nộp lúc</th><th>Phần</th><th>Lần thứ</th><th>Đúng</th><th>Điểm</th><th>Thời gian làm</th><th>Nhóm từ sai</th></tr></thead><tbody>${
-      mine.map(x => `<tr><td>${fmtDT(x.time)}</td><td>${esc(x.set)}</td><td>${x.attempt}</td><td>${x.ok}/${x.n}${x.blank?` <small class="muted">(${x.blank} trống)</small>`:""}</td><td>${sc(x.mark)}</td><td>${dur(x.used)}${x.timeUp?" ⏰":""}</td><td style="font-size:12.5px">${esc(x.wrong)||"—"}</td></tr>`).join("")
-    }</tbody></table>` : `<span class="muted">Chưa nộp bài lần nào.</span>`}
+    ${pairBlock}
+    ${s.subs.length ? `<table style="margin-top:6px"><thead><tr><th>Nộp lúc</th><th>Bài</th><th>Phần</th><th>Lần thứ</th><th>Đúng</th><th>Điểm</th><th>Thời gian làm</th><th>Nhóm từ sai</th></tr></thead><tbody>${
+      s.subs.map(x => `<tr><td>${fmtDT(x.time)}</td><td>${esc(unitOf(x.lesson))}</td><td>${esc(x.set)}</td><td>${x.attempt}</td><td>${x.ok}/${x.n}${x.blank?` <small class="muted">(${x.blank} trống)</small>`:""}</td><td>${sc(x.mark)}</td><td>${dur(x.used)}${x.timeUp?" ⏰":""}</td><td style="font-size:12.5px">${esc(x.wrong)||"—"}</td></tr>`).join("")
+    }</tbody></table>` : `<p class="muted" style="margin:6px 0">Chưa nộp bài lần nào.</p>`}
+    ${s.gamesList.length ? `<table style="margin-top:10px"><thead><tr><th>Chơi lúc</th><th>Bài</th><th>Trò chơi</th><th>Kết quả</th></tr></thead><tbody>${
+      s.gamesList.slice(0,30).map(g => `<tr><td>${fmtDT(g.time)}</td><td>${esc(unitOf(g.lesson))}</td><td>${esc(g.game)}</td><td>${esc(g.result)}</td></tr>`).join("") }</tbody></table>` : ""}
   </td></tr>`;
 }
 function paintSubs(){
-  const sets = [...new Set(DATA.submissions.map(s=>s.set))];
-  const cur = $("setFilter").value;
+  const S = scope(), all = DATA.submissions.filter(x => S.inLesson(x.lesson));
+  const sets = [...new Set(all.map(s=>s.set))], cur = $("setFilter").value;
   $("setFilter").innerHTML = `<option value="">Tất cả các phần</option>` + sets.map(s => `<option ${s===cur?"selected":""}>${esc(s)}</option>`).join("");
-  const rows = DATA.submissions.filter(s => !cur || s.set===cur);
-  $("subTbl").querySelector("tbody").innerHTML = rows.length ? rows.slice(0,300).map(x => `<tr><td>${fmtDT(x.time)}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.set)}</td><td>${x.attempt}</td><td>${x.ok}/${x.n}${x.blank?` <small class="muted">(${x.blank} trống)</small>`:""}</td><td>${sc(x.mark)}</td><td>${dur(x.used)}${x.timeUp?" ⏰":""}</td><td style="font-size:12.5px;max-width:260px">${esc(x.wrong)||"—"}</td></tr>`).join("") : `<tr><td colspan="8" class="empty">Chưa có bài nộp.</td></tr>`;
+  const rows = all.filter(s => !cur || s.set===cur);
+  $("subTbl").querySelector("tbody").innerHTML = rows.length ? rows.slice(0,300).map(x => `<tr><td>${fmtDT(x.time)}</td><td><b>${esc(x.name)}</b></td><td>${esc(unitOf(x.lesson))}</td><td>${esc(x.set)}</td><td>${x.attempt}</td><td>${x.ok}/${x.n}${x.blank?` <small class="muted">(${x.blank} trống)</small>`:""}</td><td>${sc(x.mark)}</td><td>${dur(x.used)}${x.timeUp?" ⏰":""}</td><td style="font-size:12.5px;max-width:260px">${esc(x.wrong)||"—"}</td></tr>`).join("") : `<tr><td colspan="9" class="empty">Chưa có bài nộp.</td></tr>`;
+}
+function paintGames(){
+  const S = scope(), all = DATA.games.filter(x => S.inLesson(x.lesson));
+  const kinds = [...new Set(all.map(g=>g.game))], cur = $("gameFilter").value;
+  $("gameFilter").innerHTML = `<option value="">Tất cả trò chơi</option>` + kinds.map(k => `<option ${k===cur?"selected":""}>${esc(k)}</option>`).join("");
+  const rows = all.filter(g => !cur || g.game===cur);
+  $("gameTbl").querySelector("tbody").innerHTML = rows.length ? rows.slice(0,300).map(g => `<tr><td>${fmtDT(g.time)}</td><td><b>${esc(g.name)}</b></td><td>${esc(unitOf(g.lesson))}</td><td>${esc(g.game)}</td><td>${esc(g.result)}</td></tr>`).join("") : `<tr><td colspan="5" class="empty">Chưa có lượt chơi nào.</td></tr>`;
 }
 document.querySelectorAll("#stuTbl th").forEach(th => th.onclick = () => { const k = th.dataset.k; if (sortK===k) sortDir*=-1; else { sortK=k; sortDir = k==="name"?1:-1; } paintStudents(); });
 $("q").oninput = paintStudents;
 $("setFilter").onchange = paintSubs;
+$("gameFilter").onchange = paintGames;
 $("refresh").onclick = load;
 $("logout").onclick = () => { try{localStorage.removeItem("ka_teacher_key");}catch(e){} KEY=""; demo=false; clearInterval(timer); URL ? show("login") : show("setup"); };
 $("loginBtn").onclick = () => { KEY = $("key").value.trim(); $("err").textContent = ""; if (KEY) start(); };
@@ -256,34 +309,42 @@ $("key").onkeydown = e => { if (e.key==="Enter") $("loginBtn").click(); };
 const goDemo = () => { demo = true; show("dash"); start(); };
 $("demoBtn").onclick = goDemo; $("demoBtn2").onclick = goDemo;
 $("csv").onclick = () => {
+  const S = scope();
+  const q = v => `"${String(v??"").replace(/"/g,'""')}"`;
   const head = ["Nộp lúc","Học sinh","Bài học","Phần","Lần làm thứ","Số câu đúng","Tổng số câu","Điểm","Thời gian làm (giây)","Hết giờ","Bỏ trống","Nhóm từ sai"];
-  const lines = [head].concat(DATA.submissions.map(s => [fmtDT(s.time), s.name, s.lesson, s.set, s.attempt, s.ok, s.n, s.mark, s.used, s.timeUp, s.blank, s.wrong]));
-  const csv = "﻿" + lines.map(r => r.map(v => `"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  const lines = [head].concat(DATA.submissions.filter(s => S.inLesson(s.lesson)).map(s => [fmtDT(s.time), s.name, s.lesson, s.set, s.attempt, s.ok, s.n, s.mark, s.used, s.timeUp, s.blank, s.wrong]));
+  lines.push([], ["TRÒ CHƠI"], ["Thời gian","Học sinh","Bài học","Trò chơi","Kết quả"]);
+  DATA.games.filter(g => S.inLesson(g.lesson)).forEach(g => lines.push([fmtDT(g.time), g.name, g.lesson, g.game, g.result]));
+  const csv = "﻿" + lines.map(r => r.map(q).join(",")).join("\r\n");
   const a = document.createElement("a"); a.href = window.URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download = "ket-qua-ielts-vocabulary.csv"; a.click();
 };
 
 function demoData(){
   const names = ["Minh Anh – 10A1","Gia Huy – 10A1","Bảo Ngọc – 10A2","Khánh Linh – 10A2","Đức Thịnh – 10A1","Thu Trang – 10A3","Quang Minh – 10A3","Hà My – 10A2"];
-  const sets = ["Câu hỏi trong sách","Luyện tập mở rộng","Kiểm tra tổng hợp"];
+  const sets = ["Câu hỏi trong sách","Luyện tập mở rộng","Kiểm tra tổng hợp"], gk = ["Ghép thẻ","Thẻ ghi nhớ","Chọn nghĩa","Gõ từ","Đúng hay Sai"];
   let seed = 3; const rnd = () => (seed = (seed*9301+49297)%233280)/233280;
-  const now = Date.now(), subs = [], students = [];
+  const now = Date.now(), subs = [], games = [], students = [];
   names.forEach((nm,i) => {
-    const k = 1 + Math.floor(rnd()*4), pairs = new Set(); let best=null,last=null,lastT=null,tot=0;
-    for (let a=1;a<=k;a++){
-      const set = sets[Math.floor(rnd()*3)], n = set===sets[0]?35:set===sets[1]?81:30, ok = Math.round(n*(.45+rnd()*.55)), mark = Math.round(ok/n*100)/10;
-      const time = new Date(now - (k-a)*86400000*rnd()*2 - rnd()*7200000), used = Math.round(n*(10+rnd()*12));
-      const wrong = ALL_PAIRS.filter(()=>rnd()<.15).slice(0,4);
-      ALL_PAIRS.forEach(p => { if (rnd()<.75) pairs.add(p); });
-      subs.push({ time, name:nm, lesson:"Confusing words & false friends 1", set, ok, n, mark, used, attempt:a, timeUp: rnd()<.1?"Có":"", wrong: wrong.join("; ") });
-      best = best===null?mark:Math.max(best,mark); if (!lastT || time>lastT){lastT=time; last=mark;} tot+=used;
-    }
-    students.push({ name:nm, attempts:k, best, last, lastSubmit:lastT, lastSeen:new Date(now - rnd()*(i<3?90000:86400000)), firstSeen:new Date(now-4*86400000), visits:k+2, pairs:[...pairs], qcount:Math.min(ALL_Q, k*30), reviewed:Math.floor(rnd()*18), totalTime:tot });
+    const pairs = new Set(); let tot = 0, cnt = 0;
+    LESSONS.forEach(L => {
+      const PS = L.pairs.map(p => p.words.join(" / ")), k = Math.floor(rnd()*3) + (L.unit===1?1:0);
+      for (let a=1;a<=k;a++){
+        const set = sets[Math.floor(rnd()*3)], n = 20 + Math.floor(rnd()*40), ok = Math.round(n*(.45+rnd()*.55)), mark = Math.round(ok/n*100)/10;
+        const time = new Date(now - rnd()*3*86400000), used = Math.round(n*(10+rnd()*12));
+        PS.forEach(p => { if (rnd()<.7) pairs.add(p); });
+        subs.push({ time, name:nm, lesson:L.name, set, ok, n, mark, used, attempt:a, timeUp: rnd()<.1?"Có":"", blank:0, wrong: PS.filter(()=>rnd()<.15).slice(0,3).join("; ") });
+        tot += used; cnt++;
+      }
+      for (let g=0; g<Math.floor(rnd()*4); g++){ const game = gk[Math.floor(rnd()*5)];
+        games.push({ time:new Date(now - rnd()*3*86400000), name:nm, lesson:L.name, game, result: game==="Ghép thẻ" ? `6 cặp · ${(8+rnd()*20).toFixed(1)}s · sai ${Math.floor(rnd()*4)}` : game==="Đúng hay Sai" ? `${Math.floor(10+rnd()*20)}/${Math.floor(30+rnd()*5)} câu đúng` : `đúng ${Math.floor(5+rnd()*6)}/10` }); }
+    });
+    students.push({ name:nm, lastSeen:new Date(now - rnd()*(i<3?90000:86400000)), firstSeen:new Date(now-4*86400000), visits:cnt+2, pairs:[...pairs], qcount:cnt*25, reviewed:Math.floor(rnd()*18), totalTime:tot });
   });
   const online = [
-    { name:names[0], status:"Đang làm: Luyện tập mở rộng · câu 23/81 · đã làm 22", device:"Điện thoại · Android", last:new Date(now-20000), since:new Date(now-600000) },
-    { name:names[1], status:"Đang xem thẻ ghi nhớ", device:"Máy tính · Windows", last:new Date(now-50000), since:new Date(now-300000) },
-    { name:names[2], status:"Xem kết quả: Kiểm tra tổng hợp · 8.7/10", device:"Điện thoại · iOS", last:new Date(now-70000), since:new Date(now-900000) } ];
-  return { now:new Date(), online, students, submissions: subs.sort((a,b)=>b.time-a.time) };
+    { name:names[0], lesson:LESSONS[1] ? LESSONS[1].name : LESSONS[0].name, status:"Đang chơi: Ghép thẻ", device:"Điện thoại · Android", last:new Date(now-20000), since:new Date(now-600000) },
+    { name:names[1], lesson:LESSONS[0].name, status:"Đang làm: Luyện tập mở rộng · câu 23/81 · đã làm 22", device:"Máy tính · Windows", last:new Date(now-50000), since:new Date(now-300000) },
+    { name:names[2], lesson:LESSONS[0].name, status:"Xem kết quả: Kiểm tra tổng hợp · 8.7/10", device:"Điện thoại · iOS", last:new Date(now-70000), since:new Date(now-900000) } ];
+  return { now:new Date(), online, students, submissions: subs.sort((a,b)=>b.time-a.time), games: games.sort((a,b)=>b.time-a.time) };
 }
 
 if (/[?&]demo/.test(location.search)) goDemo();

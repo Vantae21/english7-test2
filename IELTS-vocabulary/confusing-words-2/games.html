@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Vocabulary · Ms. Kim Anh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF2E1; --blush:#FFDCDC; --pink:#FFCDCD; --coral:#FF9494;
+  --coral-d:#E8707A; --rose:#C9505E; --ink:#4A2A31; --muted:#8C6A70; --paper:#FFFBF6;
+  --ok:#3E9B74; --ok-bg:#E2F5EA; --bad:#D9485A; --bad-bg:#FFE3E6;
+  --r:26px; --sh:0 4px 0 #F3C2C2, 0 14px 34px rgba(201,80,94,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Quicksand,system-ui,sans-serif;font-weight:600;color:var(--ink);line-height:1.55;min-height:100vh;
+  background:var(--cream);
+  background-image:radial-gradient(circle at 12% 18%,rgba(255,205,205,.55) 0 120px,transparent 121px),
+                   radial-gradient(circle at 92% 8%,rgba(255,148,148,.25) 0 90px,transparent 91px),
+                   radial-gradient(circle at 85% 88%,rgba(255,220,220,.8) 0 160px,transparent 161px),
+                   radial-gradient(rgba(255,148,148,.18) 1.5px,transparent 1.5px);
+  background-size:auto,auto,auto,22px 22px;background-attachment:fixed}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3,.baloo{font-family:"Baloo 2",Quicksand,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:18px 16px 70px;position:relative;z-index:1}
+
+/* floating decorations */
+.deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.deco span{position:absolute;font-size:26px;opacity:.55;animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(12deg)}}
+
+/* header */
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,var(--coral),var(--coral-d));color:#fff;display:grid;place-items:center;
+  font-family:"Dancing Script",cursive;font-size:24px;font-weight:700;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--pink);transform:rotate(-6deg)}
+.brand .sig{font-family:"Dancing Script",cursive;font-size:25px;line-height:1;color:var(--rose)}
+.brand small{display:block;font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.pillbtn{border:2px solid var(--pink);background:#fff;border-radius:999px;padding:8px 15px;font-size:14px;font-weight:700;color:var(--ink);transition:.15s}
+.pillbtn:hover{background:var(--blush);transform:translateY(-2px)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.card{background:var(--paper);border:2px solid #fff;border-radius:var(--r);box-shadow:var(--sh);padding:28px;position:relative}
+.hidden{display:none!important}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-bottom:6px}
+@media(max-width:620px){.hero{grid-template-columns:1fr}.hero .stack{display:none}}
+.kicker{display:inline-block;background:var(--blush);color:var(--rose);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:8px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h1 em{font-style:normal;color:var(--coral-d);position:relative;white-space:nowrap}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:var(--pink);z-index:-1;border-radius:6px}
+.lead{color:var(--muted);margin:0 0 4px;font-size:15.5px}
+.stack{position:relative;width:170px;height:130px}
+.stack .w{position:absolute;padding:8px 14px;border-radius:14px;font-family:"Baloo 2";font-weight:700;font-size:17px;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.stack .w1{background:var(--coral);color:#fff;top:4px;left:10px;transform:rotate(-8deg)}
+.stack .w2{background:#fff;color:var(--rose);top:46px;left:58px;transform:rotate(6deg);border:2px dashed var(--coral)}
+.stack .w3{background:var(--blush);color:var(--ink);top:88px;left:6px;transform:rotate(-3deg)}
+
+.note{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px dashed var(--pink);border-radius:18px;padding:12px 16px;margin:18px 0}
+.note .em{font-size:26px;line-height:1}
+.note p{margin:0;font-size:14.5px}
+.note .sign{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20px;display:block;margin-top:2px}
+
+label.field{display:block;font-weight:700;font-size:14px;margin:4px 0 6px}
+input[type=text]{width:100%;padding:13px 16px;border:2.5px solid var(--pink);border-radius:16px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input[type=text]:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 4px var(--blush)}
+
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
+.set{text-align:left;border:2.5px solid transparent;border-radius:22px;padding:18px;transition:.18s;position:relative;color:var(--ink);box-shadow:0 4px 0 rgba(201,80,94,.12)}
+.set:nth-child(1){background:var(--cream);border-color:#FBE3C6}
+.set:nth-child(2){background:var(--blush)}
+.set:nth-child(3){background:var(--pink)}
+.set:hover{transform:translateY(-4px) rotate(-.6deg)}
+.set.sel{border-color:var(--coral-d);box-shadow:0 4px 0 var(--coral-d)}
+.set.sel::after{content:"✓";position:absolute;top:12px;right:14px;width:28px;height:28px;border-radius:50%;background:var(--coral-d);color:#fff;display:grid;place-items:center;font-weight:800}
+.set .ico{font-size:30px;line-height:1}
+.set .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rose);margin-top:8px;display:block}
+.set h3{margin:0 0 2px;font-size:19px;line-height:1.2}
+.set p{margin:0;color:var(--muted);font-size:13.5px}
+
+.toggle{display:flex;align-items:center;gap:10px;font-size:14.5px;cursor:pointer;margin:4px 0 22px;user-select:none}
+.toggle input{display:none}
+.toggle .sw{width:46px;height:26px;border-radius:99px;background:#EBD3D3;position:relative;transition:.2s;flex:none}
+.toggle .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle input:checked+.sw{background:var(--coral-d)}
+.toggle input:checked+.sw::after{left:23px}
+
+.btn{border:0;border-radius:18px;padding:14px 26px;font-weight:700;font-size:16px;background:var(--coral-d);color:#fff;box-shadow:0 5px 0 var(--rose);transition:.12s;font-family:"Baloo 2";letter-spacing:.01em}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--rose)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--rose)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 0 var(--rose)}
+.btn.soft{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--pink);border:2px solid var(--pink)}
+.btn.soft:hover{box-shadow:0 7px 0 var(--pink)}
+.btn.soft:active{box-shadow:0 2px 0 var(--pink)}
+.hint{font-size:13.5px;color:var(--muted)}
+
+/* quiz */
+.qtop{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.qtop .info{flex:1}
+.counter{font-family:"Baloo 2";font-weight:800;font-size:20px}
+.counter span{color:var(--muted);font-weight:600;font-size:16px}
+.progress{height:14px;background:#fff;border:2px solid var(--pink);border-radius:99px;overflow:hidden;margin-top:6px;position:relative}
+.progress i{display:block;height:100%;width:0;border-radius:99px;transition:width .4s;
+  background:repeating-linear-gradient(-45deg,var(--coral) 0 10px,var(--coral-d) 10px 20px)}
+.streak{font-size:13px;font-weight:700;color:var(--rose);margin-top:5px;min-height:20px}
+.timer{width:78px;height:78px;position:relative;flex:none}
+.timer svg{transform:rotate(-90deg)}
+.timer .tv{position:absolute;inset:0;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.timer.warn .tv{color:#C77A12}
+.timer.danger{animation:pulse 1s infinite}
+.timer.danger .tv{color:var(--bad)}
+@keyframes pulse{50%{transform:scale(1.08)}}
+
+.qcard{overflow:hidden}
+.qcard::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;background:linear-gradient(90deg,var(--cream),var(--blush),var(--pink),var(--coral))}
+.chip{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:700;color:var(--rose);background:var(--blush);padding:5px 12px;border-radius:99px;margin:4px 0 14px}
+.chip.book{background:var(--cream);color:#A0602A;border:1.5px solid #F6D9B5}
+.sentence{font-family:"Baloo 2";font-weight:600;font-size:clamp(20px,3.2vw,26px);line-height:1.5;margin:0 0 22px}
+.blank{display:inline-block;min-width:120px;text-align:center;padding:0 10px;margin:0 2px;border-radius:12px;background:var(--cream);border:2.5px dashed var(--coral);color:var(--coral-d);line-height:1.35}
+.blank.ok{background:var(--ok-bg);border:2.5px solid var(--ok);color:var(--ok);animation:pop .35s}
+.blank.bad{background:var(--bad-bg);border:2.5px solid var(--bad);color:var(--bad)}
+.choices{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.choice{display:flex;align-items:center;gap:12px;text-align:left;border:2.5px solid var(--pink);background:#fff;border-radius:18px;padding:14px 16px;font-size:18px;font-weight:700;color:var(--ink);transition:.14s;box-shadow:0 4px 0 var(--pink)}
+.choice:hover:not(:disabled){transform:translateY(-3px);background:var(--cream)}
+.choice .k{width:32px;height:32px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-size:14px;color:var(--rose);flex:none;font-family:"Baloo 2"}
+.choice.picked{border-color:var(--coral-d);background:var(--blush);box-shadow:0 4px 0 var(--coral-d)}
+.choice.picked .k{background:var(--coral-d);color:#fff}
+.choice.correct{border-color:var(--ok);background:var(--ok-bg);box-shadow:0 4px 0 var(--ok);animation:pop .35s}
+.choice.correct .k{background:var(--ok);color:#fff}
+.choice.wrong{border-color:var(--bad);background:var(--bad-bg);box-shadow:0 4px 0 var(--bad);animation:shake .4s}
+.choice.wrong .k{background:var(--bad);color:#fff}
+.choice:disabled{cursor:default}
+@keyframes pop{40%{transform:scale(1.06)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.fb{margin-top:18px;border-radius:18px;padding:14px 16px 14px 60px;font-size:14.5px;position:relative;animation:slide .3s}
+@keyframes slide{from{opacity:0;transform:translateY(8px)}}
+.fb::before{position:absolute;left:14px;top:12px;font-size:30px;line-height:1}
+.fb.ok{background:var(--ok-bg)} .fb.ok::before{content:"🌷"}
+.fb.bad{background:var(--bad-bg)} .fb.bad::before{content:"💡"}
+.fb strong{display:block;margin-bottom:4px;font-size:16px;font-family:"Baloo 2"}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.dots{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;padding-top:16px;border-top:2px dashed var(--blush)}
+.dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--pink);background:#fff;font-size:12.5px;font-weight:700;color:var(--muted);transition:.12s}
+.dot:hover{transform:scale(1.1)}
+.dot.done{background:var(--blush);color:var(--rose);border-color:var(--coral)}
+.dot.okd{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.badd{background:var(--bad);border-color:var(--bad);color:#fff}
+.dot.cur{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--coral-d)}
+
+/* result – certificate */
+.cert{text-align:center;border:3px solid var(--coral);outline:2px dashed var(--coral);outline-offset:-12px;border-radius:30px;padding:34px 22px 26px;background:
+  radial-gradient(circle at 0 0,var(--blush) 0 70px,transparent 71px),radial-gradient(circle at 100% 100%,var(--blush) 0 90px,transparent 91px),var(--paper)}
+.cert .ribbon{display:inline-block;background:var(--coral-d);color:#fff;font-family:"Baloo 2";font-weight:800;letter-spacing:.12em;padding:6px 22px;border-radius:8px;font-size:14px;box-shadow:0 4px 0 var(--rose)}
+.cert .who{font-family:"Dancing Script",cursive;font-size:clamp(34px,6vw,48px);color:var(--rose);margin:12px 0 0;line-height:1.1}
+.cert .what{color:var(--muted);margin:4px 0 14px}
+.medal{font-size:58px;line-height:1;margin:6px 0;animation:pop .6s}
+.bigscore{font-family:"Baloo 2";font-weight:800;font-size:56px;line-height:1;color:var(--ink)}
+.bigscore small{font-size:22px;color:var(--muted)}
+.cert .msg{max-width:520px;margin:12px auto 0;font-size:15.5px}
+.cert .signrow{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;padding:0 10px;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:10px}
+.cert .signrow .sig{font-family:"Dancing Script",cursive;font-size:28px;color:var(--rose);line-height:1;border-bottom:2px solid var(--pink);padding:0 10px 2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border-radius:20px;padding:14px;text-align:center}
+.stat:nth-child(1){background:var(--cream)} .stat:nth-child(2){background:var(--ok-bg)} .stat:nth-child(3){background:var(--bad-bg)} .stat:nth-child(4){background:var(--blush)}
+.stat b{display:block;font-size:26px;font-family:"Baloo 2";line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted)}
+.weak{background:#fff;border:2px dashed var(--pink);border-radius:18px;padding:12px 16px;margin-bottom:18px}
+.weak .pill{display:inline-block;margin:6px 6px 0 0;padding:5px 12px;border-radius:99px;background:var(--blush);color:var(--rose);font-size:13px;font-weight:700}
+h2{font-size:22px;margin:30px 0 10px}
+.rv{border-radius:18px;padding:14px 16px;margin-bottom:10px;background:#fff;border:2px solid var(--blush)}
+.rv.ok{border-left:8px solid var(--ok)}
+.rv.bad{border-left:8px solid var(--bad)}
+.rv .s{font-family:"Baloo 2";font-weight:600;font-size:17px}
+.rv .a{font-size:13.5px;margin-top:4px}
+.rv details{font-size:13.5px;margin-top:6px;font-weight:500}
+.rv summary{cursor:pointer;color:var(--coral-d);font-weight:700}
+.filter{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.filter button{border:2px solid var(--pink);background:#fff;border-radius:99px;padding:6px 14px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.filter button.on{background:var(--coral-d);color:#fff;border-color:var(--coral-d)}
+
+/* theory flashcards */
+.theory{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.flip{perspective:900px;height:190px;cursor:pointer;background:none;border:0;padding:0;font:inherit;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:22px;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 4px 0 rgba(201,80,94,.15)}
+.flip .f{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.flip:nth-child(4n+1) .f{background:var(--cream)} .flip:nth-child(4n+2) .f{background:var(--blush)}
+.flip:nth-child(4n+3) .f{background:var(--pink)} .flip:nth-child(4n) .f{background:#FFB3B3}
+.flip .f b{font-family:"Baloo 2";font-size:22px;line-height:1.2;color:var(--ink)}
+.flip .f small{color:var(--rose);margin-top:6px;font-size:12px}
+.flip .b{background:#fff;border:2.5px solid var(--coral);transform:rotateY(180deg);font-size:13.5px;font-weight:500;overflow:auto}
+
+.modal{position:fixed;inset:0;background:rgba(74,42,49,.4);display:grid;place-items:center;z-index:50;padding:16px;backdrop-filter:blur(3px)}
+.modal .card{max-width:420px;width:100%;text-align:center}
+.modal .big{font-size:48px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:99px;font-size:14.5px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:92vw;text-align:center}
+.bubble{position:fixed;right:18px;bottom:22px;z-index:45;background:#fff;border:2.5px solid var(--coral);border-radius:22px 22px 6px 22px;padding:10px 16px;font-weight:700;box-shadow:var(--sh);animation:slide .3s;max-width:260px}
+.bubble .sign{font-family:"Dancing Script",cursive;color:var(--rose);font-size:18px;display:block}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20px}
+
+.lang{display:flex;background:#fff;border:2px solid var(--pink);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;border-radius:999px;padding:5px 10px;font-weight:700;font-size:13px;color:var(--muted)}
+.lang button.on{background:var(--coral-d);color:#fff}
+.privacy{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+.gamelink{display:flex;align-items:center;gap:14px;margin-top:22px;padding:14px 18px;border-radius:20px;background:linear-gradient(120deg,var(--blush),var(--pink));text-decoration:none;color:var(--ink);box-shadow:0 4px 0 rgba(201,80,94,.18);transition:.15s}
+.gamelink:hover{transform:translateY(-3px)}
+.gamelink>span:first-child{font-size:32px}
+.gamelink div{flex:1}.gamelink b{display:block;font-family:"Baloo 2";font-size:18px}.gamelink small{color:var(--muted)}
+.gamelink .arr{font-size:22px;color:var(--rose)}
+.sentok{text-align:center;color:var(--ok);font-weight:700;margin:12px 0 0;font-size:14px}
+@media(max-width:520px){header.top{flex-wrap:wrap}.brand small{display:none}}
+
+/* ===== games ===== */
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
+.game{text-align:left;border:2.5px solid #fff;border-radius:22px;padding:18px;color:var(--ink);box-shadow:0 4px 0 rgba(201,80,94,.15);transition:.18s;position:relative}
+.game:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 7px 0 rgba(201,80,94,.2)}
+.game .gi{font-size:34px;line-height:1}
+.game h3{margin:8px 0 4px;font-size:20px}
+.game p{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
+.game .gb{display:inline-block;font-size:12px;font-weight:700;color:var(--rose);background:rgba(255,255,255,.75);padding:3px 10px;border-radius:99px}
+.btn.small{padding:9px 14px;font-size:14px}
+.gbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.gtitle{flex:1;font-family:"Baloo 2";font-weight:800;font-size:22px}
+.gstat{font-family:"Baloo 2";font-weight:700;font-size:17px;background:#fff;border:2px solid var(--pink);border-radius:99px;padding:6px 14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.linkbtn{background:none;border:0;color:var(--coral-d);font-weight:700;font-size:14px;padding:4px 8px;cursor:pointer}
+.linkbtn:hover{text-decoration:underline}
+/* match */
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:640px){.mgrid{grid-template-columns:repeat(3,1fr);gap:8px}}
+.tile{min-height:104px;border-radius:18px;border:2.5px solid var(--pink);background:#fff;font-weight:700;font-size:15px;color:var(--ink);padding:10px;box-shadow:0 4px 0 var(--pink);transition:transform .12s,opacity .3s,background .15s;line-height:1.3}
+.tile.w{font-family:"Baloo 2";font-size:20px;background:var(--cream)}
+.tile:hover{transform:translateY(-3px)}
+.tile.sel{border-color:var(--coral-d);background:var(--blush);box-shadow:0 4px 0 var(--coral-d);transform:translateY(-3px)}
+.tile.ok{border-color:var(--ok);background:var(--ok-bg);box-shadow:0 4px 0 var(--ok);animation:pop .3s}
+.tile.bad{border-color:var(--bad);background:var(--bad-bg);box-shadow:0 4px 0 var(--bad);animation:shake .4s}
+.tile.gone{opacity:0;pointer-events:none;transform:scale(.85)}
+/* flashcards */
+.fprog{height:8px;border-radius:99px;background:var(--blush);overflow:hidden;margin-bottom:16px}
+.fprog i{display:block;height:100%;background:var(--coral-d);border-radius:99px;transition:width .3s}
+.fcard{display:block;width:100%;height:300px;perspective:1100px;border:0;background:none;padding:0;cursor:pointer;font:inherit}
+.fcard .in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,1.2,.5,1);transform-style:preserve-3d}
+.fcard.on .in{transform:rotateY(180deg)}
+.fcard .f,.fcard .b{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;box-shadow:0 6px 0 rgba(201,80,94,.18)}
+.fcard .f{background:linear-gradient(150deg,var(--cream),var(--blush))}
+.fcard .f b{font-family:"Baloo 2";font-size:clamp(34px,7vw,52px);line-height:1.1;color:var(--ink)}
+.fcard .pos{color:var(--rose);font-weight:700;margin-bottom:4px}
+.fcard .tap{position:absolute;bottom:14px;color:var(--muted);font-size:12px}
+.fcard .b{background:#fff;border:3px solid var(--coral);transform:rotateY(180deg)}
+.fcard .b .mn{font-family:"Baloo 2";font-size:clamp(22px,4vw,28px);line-height:1.25}
+.fcard .alt{color:var(--muted);font-size:14px;margin-top:4px}
+.fcard .ex{font-size:14.5px;margin:12px 0 0;font-weight:500;max-width:560px}
+.fcard .grp{position:absolute;top:14px;right:16px;font-size:11.5px;color:var(--rose);background:var(--blush);padding:3px 10px;border-radius:99px}
+.fnav{justify-content:center;margin-top:18px}
+/* learn */
+.lword{font-family:"Baloo 2";font-weight:700;font-size:clamp(24px,4.5vw,34px);line-height:1.25;margin:6px 0 20px;padding:18px;border-radius:20px;background:var(--cream);text-align:center}
+.lchoices{grid-template-columns:1fr 1fr}
+@media(max-width:560px){.lchoices{grid-template-columns:1fr}}
+.lword small{font-size:16px;color:var(--muted)}
+/* spell */
+.spellrow{display:flex;gap:10px;margin-top:8px}
+.spellrow input{flex:1;padding:13px 16px;border:2.5px solid var(--pink);border-radius:16px;font:inherit;font-size:18px;background:#fff;color:var(--ink)}
+.spellrow input:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 4px var(--blush)}
+.shake{animation:shake .4s}
+/* true / false */
+.countdown{font-family:"Baloo 2";font-weight:800;font-size:72px;text-align:center;padding:60px 0;color:var(--coral-d);animation:pop .5s}
+.tfbar{height:12px;border-radius:99px;background:var(--blush);overflow:hidden}
+.tfbar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#F2A33A,var(--bad));background-size:300% 100%;transition:width 1s linear;border-radius:99px}
+.tfcard{margin:14px auto 6px;max-width:600px;border-radius:24px;padding:26px 20px;text-align:center;background:linear-gradient(150deg,var(--cream),var(--blush));border:3px solid #fff;box-shadow:0 5px 0 rgba(201,80,94,.18);transition:background .15s}
+.tfcard b{display:block;font-family:"Baloo 2";font-size:clamp(30px,6vw,44px);line-height:1.1}
+.tfcard span{display:block;color:var(--rose);font-weight:800;margin:4px 0}
+.tfcard em{font-style:normal;font-size:clamp(17px,3vw,21px);font-weight:700}
+.tfcard.ok{background:var(--ok-bg);border-color:var(--ok);animation:pop .25s}
+.tfcard.bad{background:var(--bad-bg);border-color:var(--bad);animation:shake .4s}
+.tfcombo{text-align:center;font-weight:800;color:var(--rose);min-height:24px}
+.tfbtns{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:600px;margin:8px auto}
+.tfb{border:0;border-radius:20px;padding:20px;font-family:"Baloo 2";font-weight:800;font-size:22px;color:#fff;transition:.1s}
+.tfb.yes{background:var(--ok);box-shadow:0 6px 0 #2B7A58}
+.tfb.no{background:var(--bad);box-shadow:0 6px 0 #A8303F}
+.tfb:active{transform:translateY(4px);box-shadow:none}
+</style>
+</head>
+<body>
+<div class="deco" aria-hidden="true">
+  <span style="left:4%;top:30%">🌸</span><span style="left:92%;top:40%;animation-delay:-3s">💗</span>
+  <span style="left:8%;top:78%;animation-delay:-5s">✨</span><span style="left:88%;top:80%;animation-delay:-2s">🌷</span>
+</div>
+<canvas id="confetti"></canvas>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../">
+      <div class="avatar">KA</div>
+      <div><span class="sig">Ms. Kim Anh</span><small>IELTS Vocabulary Corner</small></div>
+    </a>
+    <div class="row">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="vi">🇻🇳 VI</button><button data-lang="en">🇬🇧 EN</button>
+      </div>
+      <a class="pillbtn" href="index.html" data-i="toQuiz" style="text-decoration:none"></a>
+      <button class="pillbtn" id="soundBtn" title="Sound on/off">🔊</button>
+    </div>
+  </header>
+
+  <!-- MENU -->
+  <section id="menu" class="card">
+    <span class="kicker" id="kicker"></span>
+    <h1 data-i="menuH"></h1>
+    <p class="lead" data-i="menuLead"></p>
+    <div id="nameRow" class="hidden" style="margin:14px 0 4px">
+      <label class="field" for="name" data-i="nameLabel"></label>
+      <input type="text" id="name" autocomplete="name">
+    </div>
+    <div class="games" id="games"></div>
+  </section>
+
+  <!-- GAME AREA -->
+  <section id="play" class="hidden">
+    <div class="gbar">
+      <button class="btn soft small" id="quit" data-i="quit"></button>
+      <div class="gtitle" id="gtitle"></div>
+      <div class="gstat" id="gstat"></div>
+    </div>
+    <div class="card" id="stage"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="done" class="hidden">
+    <div class="card" style="text-align:center">
+      <div class="medal" id="dMedal">🏆</div>
+      <h1 id="dTitle" style="margin:6px 0 4px"></h1>
+      <div class="bigscore" id="dScore"></div>
+      <p class="lead" id="dSub" style="margin:8px auto 4px;max-width:520px"></p>
+      <p class="hint" id="dBest"></p>
+      <p class="sentok hidden" id="dSent"></p>
+      <div id="dReview" style="text-align:left;margin-top:14px"></div>
+      <div class="row" style="justify-content:center;margin-top:20px">
+        <button class="btn" id="again" data-i="again"></button>
+        <button class="btn soft" id="toMenu" data-i="otherGame"></button>
+      </div>
+    </div>
+  </section>
+
+  <footer>Made with 💗 by <span class="sig">Ms. Kim Anh</span> · IELTS Vocabulary</footer>
+</div>
+
+<script src="../config.js"></script>
+<script src="../tracker.js"></script>
+<script src="../sound.js"></script>
+<script src="data.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const L = window.LESSON;
+const T = {
+vi:{ toQuiz:"📝 Làm bài", menuH:"Trò chơi ôn tập 🎮", menuLead:"Chọn một trò chơi để ôn {n} từ của bài “{l}”. Chơi nhiều lần để nhớ lâu hơn nhé!",
+  nameLabel:"✏️ Tên của em (để cô biết em đã ôn bài)", namePh:"VD: Nguyễn Minh Anh – 10A1", needName:"Em nhập tên trước khi chơi nhé!",
+  quit:"← Thoát", again:"🔁 Chơi lại", otherGame:"🎮 Trò chơi khác",
+  g_match:"Ghép thẻ", g_match_d:"Ghép từ với nghĩa đúng nhanh nhất có thể. Ghép sai bị cộng 1 giây!",
+  g_flash:"Thẻ ghi nhớ", g_flash_d:"Lật thẻ, tự kiểm tra và đánh dấu từ đã thuộc / chưa thuộc.",
+  g_learn:"Chọn nghĩa", g_learn_d:"Chọn nghĩa đúng của từ (hoặc từ đúng của nghĩa). Sai thì sẽ gặp lại cho đến khi đúng.",
+  g_spell:"Gõ từ", g_spell_d:"Đọc câu và gõ từ còn thiếu. Có nút gợi ý chữ cái.",
+  g_tf:"Đúng hay Sai?", g_tf_d:"60 giây! Từ và nghĩa này có khớp không? Bấm thật nhanh để lập kỷ lục.",
+  best:"Kỷ lục: {v}", noBest:"Chưa có kỷ lục", time:"⏱ {v}", score:"⭐ {v}",
+  matchHint:"Chọn một từ, rồi chọn nghĩa của nó.", newBest:"🎉 Kỷ lục mới!", yourBest:"Kỷ lục của em: {v}",
+  matchDone:"Ghép xong!", matchSub:"Em đã ghép {n} cặp trong {t}. {p} lần ghép sai.",
+  flipHint:"Chạm vào thẻ để lật · ← → để chuyển · Space để lật", know:"😊 Đã thuộc", dontKnow:"😕 Chưa thuộc", shuffle:"🔀 Trộn thẻ",
+  flashDone:"Xong một lượt thẻ!", flashSub:"Em đã thuộc {k}/{n} từ.", reviewLeft:"🔁 Ôn lại {n} thẻ chưa thuộc",
+  example:"Ví dụ", learnQ1:"Nghĩa của từ này là gì?", learnQ2:"Từ nào có nghĩa này?", learnLeft:"Còn {n}",
+  learnDone:"Hoàn thành!", learnSub:"Đúng ngay lần đầu {k}/{n} từ.", correct:"Chính xác! 🌟", wrongAns:"Chưa đúng — đáp án: “{a}”",
+  spellQ:"Gõ từ còn thiếu vào chỗ trống", spellPh:"Gõ đáp án rồi bấm Enter…", check:"Kiểm tra", hint:"💡 Gợi ý", next:"Tiếp →", skip:"Bỏ qua",
+  spellDone:"Hoàn thành!", spellSub:"Em gõ đúng {k}/{n} câu.", hintFrom:"Từ cần dùng thuộc nhóm:",
+  tfQ:"Từ và nghĩa này có khớp nhau không?", yes:"✔ Đúng", no:"✘ Sai", tfKeys:"Phím ← = Đúng · → = Sai", combo:"🔥 Combo x{n}",
+  tfDone:"Hết giờ!", tfSub:"Em trả lời đúng {k}/{n} câu trong 60 giây.", ready:"Sẵn sàng…", go:"Bắt đầu!",
+  points:"điểm", sent:"✅ Kết quả đã được gửi cho cô.", wrongList:"Các từ cần ôn thêm:" },
+en:{ toQuiz:"📝 Practice test", menuH:"Vocabulary games 🎮", menuLead:"Choose a game to review the {n} words in “{l}”. Play again and again to remember them!",
+  nameLabel:"✏️ Your name (so your teacher knows you practised)", namePh:"e.g. Nguyen Minh Anh – 10A1", needName:"Please enter your name before playing!",
+  quit:"← Quit", again:"🔁 Play again", otherGame:"🎮 Another game",
+  g_match:"Match", g_match_d:"Match each word with its meaning as fast as you can. Wrong matches add 1 second!",
+  g_flash:"Flashcards", g_flash_d:"Flip the cards, test yourself and sort the words you know / don't know yet.",
+  g_learn:"Meanings", g_learn_d:"Pick the right meaning for each word (or the right word for each meaning). Mistakes come back until you get them right.",
+  g_spell:"Spell it", g_spell_d:"Read the sentence and type the missing word. Letter hints available.",
+  g_tf:"True or False?", g_tf_d:"60 seconds! Does the word match the meaning? Answer fast to set a record.",
+  best:"Best: {v}", noBest:"No record yet", time:"⏱ {v}", score:"⭐ {v}",
+  matchHint:"Choose a word, then choose its meaning.", newBest:"🎉 New record!", yourBest:"Your best: {v}",
+  matchDone:"All matched!", matchSub:"You matched {n} pairs in {t}. {p} wrong match(es).",
+  flipHint:"Tap the card to flip · ← → to move · Space to flip", know:"😊 I know it", dontKnow:"😕 Still learning", shuffle:"🔀 Shuffle",
+  flashDone:"Round complete!", flashSub:"You know {k}/{n} words.", reviewLeft:"🔁 Review {n} cards still learning",
+  example:"Example", learnQ1:"What does this word mean?", learnQ2:"Which word has this meaning?", learnLeft:"{n} left",
+  learnDone:"Complete!", learnSub:"Right on the first try: {k}/{n} words.", correct:"Correct! 🌟", wrongAns:"Not quite — the answer is “{a}”",
+  spellQ:"Type the missing word", spellPh:"Type your answer and press Enter…", check:"Check", hint:"💡 Hint", next:"Next →", skip:"Skip",
+  spellDone:"Complete!", spellSub:"You spelled {k}/{n} correctly.", hintFrom:"The word comes from:",
+  tfQ:"Does the word match the meaning?", yes:"✔ True", no:"✘ False", tfKeys:"Keys: ← = True · → = False", combo:"🔥 Combo x{n}",
+  tfDone:"Time's up!", tfSub:"You got {k}/{n} right in 60 seconds.", ready:"Ready…", go:"Go!",
+  points:"points", sent:"✅ Your result was sent to your teacher.", wrongList:"Words to review:" }
+};
+let LANG = "vi"; try { LANG = localStorage.getItem("ka_lang") || "vi"; } catch(e){}
+const t = (k,p={}) => String(T[LANG][k] ?? T.vi[k]).replace(/\{(\w+)\}/g,(_,x)=>p[x] ?? "");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pick = (a,n) => shuffle(a.slice()).slice(0,n);
+const fmtT = ms => (ms/1000).toFixed(1) + "s";
+
+/* words & pair lookup */
+const W = L.words.map(([w,pos,vi,en]) => {
+  const pr = L.pairs.find(p => p.words.some(x => x.toLowerCase()===w.toLowerCase()));
+  return { w, pos, vi, en, pair: pr ? pr.words.join(" / ") : w, pid: pr && pr.id };
+});
+const mean = x => LANG==="en" ? x.en : x.vi;
+const BANK = [];
+L.pairs.forEach(p => [...(p.b||[]), ...(p.e||[])].forEach(q => BANK.push({ text:q[0], ans:q[1], pair:p })));
+const exampleOf = x => { const q = BANK.find(b => b.ans.toLowerCase()===x.w.toLowerCase()); return q ? q.text.replace("___", `<b>${esc(needsCap(q.text)?cap(q.ans):q.ans)}</b>`) : ""; };
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const needsCap = text => { const pre = text.split("___")[0]; return pre.trim()==="" || /[.!?]\s*$/.test(pre); };
+
+/* best scores */
+const bestKey = g => `ka_best_${L.id}_${g}`;
+const getBest = g => { try { const v = localStorage.getItem(bestKey(g)); return v===null ? null : +v; } catch(e){ return null; } };
+const setBest = (g,v) => { try { localStorage.setItem(bestKey(g), v); } catch(e){} };
+const bestTxt = g => { const b = getBest(g); if (b===null) return t("noBest"); return t("best",{v: g==="match" ? fmtT(b) : (g==="flash" ? b+"/"+W.length : b)}); };
+
+/* i18n apply */
+const GAMES = [
+  { k:"match", ico:"🧩", bg:"var(--cream)" }, { k:"flash", ico:"📒", bg:"var(--blush)" },
+  { k:"learn", ico:"✅", bg:"var(--pink)" }, { k:"spell", ico:"⌨️", bg:"#FFE6D5" }, { k:"tf", ico:"⚡", bg:"#FFB3B3" } ];
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.title = "🎮 " + L.name + " · Ms. Kim Anh";
+  document.querySelectorAll("[data-i]").forEach(el => el.innerHTML = t(el.dataset.i));
+  $("kicker").textContent = "🎀 " + L.kicker;
+  document.querySelector('[data-i="menuLead"]').innerHTML = t("menuLead",{n:W.length,l:esc(L.name)});
+  $("name").placeholder = t("namePh");
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang===LANG));
+  $("games").innerHTML = GAMES.map(g => `<button class="game" data-g="${g.k}" style="background:${g.bg}"><span class="gi">${g.ico}</span><h3>${t("g_"+g.k)}</h3><p>${t("g_"+g.k+"_d")}</p><span class="gb">🏅 ${bestTxt(g.k)}</span></button>`).join("");
+  $("games").querySelectorAll(".game").forEach(b => b.onclick = () => startGame(b.dataset.g));
+  if (G && G.redraw && !$("play").classList.contains("hidden")) G.redraw();
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { LANG=b.dataset.lang; try{localStorage.setItem("ka_lang",LANG);}catch(e){} SFX.play("click"); applyLang(); });
+function paintSound(){ $("soundBtn").textContent = SFX.on ? "🔊" : "🔇"; }
+$("soundBtn").onclick = () => { SFX.toggle(); paintSound(); SFX.play("click"); }; paintSound();
+
+/* name (needed for tracking) */
+const getName = () => { try { return localStorage.getItem("ka_name") || ""; } catch(e){ return ""; } };
+if (!getName()) $("nameRow").classList.remove("hidden");
+$("name").oninput = () => { try{ localStorage.setItem("ka_name", $("name").value.trim()); }catch(e){} };
+
+/* tracking */
+const GNAME_VI = { match:"Ghép thẻ", flash:"Thẻ ghi nhớ", learn:"Chọn nghĩa", spell:"Gõ từ", tf:"Đúng hay Sai" };
+function status(s){ KATrack.set({ lesson:L.name, status:s, lang:LANG }); KATrack.send("ping"); }
+status("Trang trò chơi");
+
+/* view helpers */
+let G = null, tick = null;
+function show(v){ ["menu","play","done"].forEach(x => $(x).classList.toggle("hidden", x!==v)); window.scrollTo({top:0,behavior:"smooth"}); }
+function startGame(k){
+  if (KATrack.enabled && !getName() && $("name").value.trim().length < 2){ toast(t("needName")); $("name").focus(); return; }
+  clearInterval(tick); SFX.play("start"); const cv=$("confetti"); cv.getContext("2d").clearRect(0,0,cv.width,cv.height);
+  $("gtitle").textContent = GAMES.find(g=>g.k===k).ico + " " + t("g_"+k);
+  show("play"); G = GAMEFN[k](); G.k = k; status("Đang chơi: " + GNAME_VI[k]);
+}
+$("quit").onclick = () => { clearInterval(tick); G = null; SFX.play("click"); applyLang(); show("menu"); status("Trang trò chơi"); };
+$("toMenu").onclick = () => { SFX.play("click"); applyLang(); show("menu"); status("Trang trò chơi"); };
+$("again").onclick = () => startGame(G.k);
+
+function finish({ title, score, sub, best, betterIsLower, raw, medal, wrong, detail, words }){
+  clearInterval(tick);
+  const k = G.k, old = getBest(k);
+  let isNew = false;
+  if (raw !== undefined && (old===null || (betterIsLower ? raw < old : raw > old))) { setBest(k, raw); isNew = true; }
+  $("dMedal").textContent = medal || "🏆";
+  $("dTitle").textContent = title; $("dScore").innerHTML = score; $("dSub").textContent = sub;
+  $("dBest").textContent = isNew ? t("newBest") : (getBest(k)===null ? "" : t("yourBest",{v: k==="match"?fmtT(getBest(k)):getBest(k)}));
+  $("dReview").innerHTML = wrong && wrong.length ? `<div class="weak"><b>${t("wrongList")}</b><br>${wrong.map(x=>`<span class="pill">${esc(x.w)} — ${esc(mean(x))}</span>`).join("")}</div>` : "";
+  show("done");
+  if (isNew || (medal==="🏆")) { SFX.play("fanfare"); confetti(); } else SFX.play("soft");
+  KATrack.send("game", { game: GNAME_VI[k], result: detail, score: raw, pairs: [...new Set((words||[]).map(x=>x.pair))] });
+  status("Xem kết quả trò chơi: " + GNAME_VI[k]);
+  if (KATrack.enabled){ $("dSent").textContent = t("sent"); $("dSent").classList.remove("hidden"); }
+}
+
+/* ===== GAME 1: MATCH ===== */
+function gMatch(){
+  const n = Math.min(6, W.length), words = pick(W, n);
+  let tiles = shuffle(words.flatMap((x,i) => [{id:i, side:"w", txt:x.w}, {id:i, side:"m", txt:null}]));
+  let sel = null, left = n, wrongN = 0, penalty = 0, t0 = Date.now(), busy = false;
+  const st = $("stage");
+  function draw(){
+    st.innerHTML = `<p class="hint" style="margin:0 0 14px;text-align:center">${t("matchHint")}</p><div class="mgrid">${tiles.map((x,i) =>
+      `<button class="tile ${x.side} ${x.gone?"gone":""}" data-i="${i}">${esc(x.side==="w" ? x.txt : mean(words[x.id]))}</button>`).join("")}</div>`;
+    st.querySelectorAll(".tile").forEach(b => b.onclick = () => clickTile(+b.dataset.i, b));
+  }
+  function clickTile(i, b){
+    const x = tiles[i]; if (busy || x.gone) return;
+    if (sel === null){ sel = i; b.classList.add("sel"); SFX.play("pop"); return; }
+    if (sel === i){ b.classList.remove("sel"); sel = null; return; }
+    const a = tiles[sel], ba = $("stage").querySelector(`.tile[data-i="${sel}"]`);
+    if (a.id === x.id && a.side !== x.side){
+      a.gone = x.gone = true; left--; SFX.play("correct");
+      ba.classList.add("ok"); b.classList.add("ok");
+      setTimeout(() => { ba.classList.add("gone"); b.classList.add("gone"); if (!left) end(); }, 280);
+    } else {
+      wrongN++; penalty += 1000; SFX.play("wrong"); busy = true;
+      ba.classList.add("bad"); b.classList.add("bad");
+      setTimeout(() => { ba.classList.remove("bad","sel"); b.classList.remove("bad"); busy = false; }, 450);
+    }
+    sel = null;
+  }
+  function stat(){ $("gstat").textContent = t("time",{v: fmtT(Date.now()-t0+penalty)}) + (penalty?`  (+${penalty/1000}s)`:""); }
+  function end(){
+    const ms = Date.now()-t0+penalty;
+    finish({ title:t("matchDone"), score:fmtT(ms), sub:t("matchSub",{n, t:fmtT(ms), p:wrongN}), raw:ms, betterIsLower:true,
+      medal: wrongN===0 ? "🏆" : "🌟", detail:`${n} cặp · ${fmtT(ms)} · sai ${wrongN}`, words });
+  }
+  tick = setInterval(stat, 100); draw(); stat();
+  return { redraw: draw };
+}
+
+/* ===== GAME 2: FLASHCARDS ===== */
+function gFlash(list){
+  let deck = shuffle((list || W).slice()), i = 0, flipped = false;
+  const known = new Set(), unknown = new Set();
+  const st = $("stage");
+  function draw(){
+    const x = deck[i];
+    $("gstat").textContent = `${i+1} / ${deck.length}`;
+    st.innerHTML = `
+      <div class="fprog"><i style="width:${(i)/deck.length*100}%"></i></div>
+      <button class="fcard ${flipped?"on":""}" id="fc"><div class="in">
+        <div class="f"><small class="pos">${esc(x.pos)}</small><b>${esc(x.w)}</b><small class="tap">${t("flipHint")}</small></div>
+        <div class="b"><b class="mn">${esc(mean(x))}</b><span class="alt">${esc(LANG==="en"?x.vi:x.en)}</span>${exampleOf(x)?`<p class="ex"><small>${t("example")}:</small><br>${exampleOf(x)}</p>`:""}<small class="grp">${esc(x.pair)}</small></div>
+      </div></button>
+      <div class="row fnav">
+        <button class="btn soft small" id="fPrev">←</button>
+        <button class="btn soft" id="fNo">${t("dontKnow")}</button>
+        <button class="btn" id="fYes">${t("know")}</button>
+        <button class="btn soft small" id="fNext">→</button>
+      </div>
+      <div style="text-align:center;margin-top:10px"><button class="linkbtn" id="fShuf">${t("shuffle")}</button></div>`;
+    $("fc").onclick = flip;
+    $("fPrev").onclick = () => move(-1); $("fNext").onclick = () => move(1);
+    $("fYes").onclick = () => mark(true); $("fNo").onclick = () => mark(false);
+    $("fShuf").onclick = () => { deck = shuffle(deck); i = 0; flipped = false; SFX.play("flip"); draw(); };
+  }
+  function flip(){ flipped = !flipped; $("fc").classList.toggle("on", flipped); SFX.play("flip"); }
+  function move(d){ const ni = i + d; if (ni < 0 || ni >= deck.length) return; i = ni; flipped = false; SFX.play("click"); draw(); }
+  function mark(ok){
+    const x = deck[i]; (ok ? known : unknown).add(x.w); (ok ? unknown : known).delete(x.w);
+    SFX.play(ok ? "correct" : "pop");
+    if (i < deck.length-1){ i++; flipped = false; draw(); } else end();
+  }
+  function end(){
+    const k = known.size, n = deck.length, rest = deck.filter(x => !known.has(x.w));
+    finish({ title:t("flashDone"), score:`${k}<small>/${n}</small>`, sub:t("flashSub",{k,n}), raw: list ? undefined : k,
+      medal: k===n ? "🏆" : "📒", wrong: rest, detail:`thuộc ${k}/${n}`, words: deck });
+    if (rest.length){ const b = document.createElement("button"); b.className="btn"; b.textContent = t("reviewLeft",{n:rest.length});
+      b.onclick = () => { SFX.play("start"); show("play"); G = gFlash(rest); G.k = "flash"; }; $("again").before(b); setTimeout(()=>{ const x=b; $("toMenu").addEventListener("click",()=>x.remove(),{once:true}); $("again").addEventListener("click",()=>x.remove(),{once:true}); },0); }
+  }
+  G = { redraw: draw }; keyH = e => {
+    if (e.key===" "){ e.preventDefault(); flip(); } else if (e.key==="ArrowLeft") move(-1); else if (e.key==="ArrowRight") move(1);
+  };
+  draw(); return G;
+}
+
+/* ===== GAME 3: LEARN (multiple choice, mistakes come back) ===== */
+function gLearn(){
+  const words = pick(W, Math.min(12, W.length));
+  let queue = words.map(x => ({ x, rev: Math.random() < .4 })), firstOk = new Set(), missed = new Set(), cur = null, locked = false;
+  const st = $("stage");
+  function next(){
+    if (!queue.length) return end();
+    cur = queue.shift(); locked = false;
+    const pool = shuffle(W.filter(o => o.w !== cur.x.w));
+    cur.opts = shuffle([cur.x, ...pool.slice(0,3)]);
+    draw();
+  }
+  function draw(){
+    const { x, rev } = cur;
+    $("gstat").textContent = t("learnLeft",{n: queue.length + 1});
+    st.innerHTML = `<p class="hint" style="margin:0 0 8px">${rev ? t("learnQ2") : t("learnQ1")}</p>
+      <div class="lword">${rev ? esc(mean(x)) : `${esc(x.w)} <small>(${esc(x.pos)})</small>`}</div>
+      <div class="choices lchoices">${cur.opts.map((o,k) => `<button class="choice" data-k="${k}"><span class="k">${"ABCD"[k]}</span>${esc(rev ? o.w : mean(o))}</button>`).join("")}</div>
+      <div id="lfb"></div>`;
+    st.querySelectorAll(".choice").forEach(b => b.onclick = () => answer(+b.dataset.k));
+  }
+  function answer(k){
+    if (locked) return; locked = true;
+    const o = cur.opts[k], ok = o.w === cur.x.w, btns = $("stage").querySelectorAll(".choice");
+    btns.forEach((b,j) => { b.disabled = true; if (cur.opts[j].w === cur.x.w) b.classList.add("correct"); else if (j===k) b.classList.add("wrong"); });
+    if (ok){ if (!missed.has(cur.x.w)) firstOk.add(cur.x.w); SFX.play("correct"); setTimeout(next, 700); }
+    else {
+      missed.add(cur.x.w); SFX.play("wrong");
+      queue.splice(Math.min(queue.length, 2 + Math.floor(Math.random()*2)), 0, { x:cur.x, rev:!cur.rev });
+      $("lfb").innerHTML = `<div class="fb bad"><strong>${esc(t("wrongAns",{a: cur.rev ? cur.x.w : mean(cur.x)}))}</strong>${esc(cur.x.w)} (${esc(cur.x.pos)}) = ${esc(mean(cur.x))}</div><div style="text-align:right;margin-top:10px"><button class="btn" id="lnext">${t("next")}</button></div>`;
+      $("lnext").onclick = next;
+    }
+  }
+  function end(){
+    const k = firstOk.size, n = words.length;
+    finish({ title:t("learnDone"), score:`${k}<small>/${n}</small>`, sub:t("learnSub",{k,n}), raw:k,
+      medal: k===n ? "🏆" : k>=n*.7 ? "🌟" : "💪", wrong: words.filter(x => missed.has(x.w)), detail:`đúng lần đầu ${k}/${n}`, words });
+  }
+  keyH = e => { const i = "1234".indexOf(e.key) > -1 ? "1234".indexOf(e.key) : "abcd".indexOf(e.key.toLowerCase());
+    if (e.key.length===1 && i > -1 && !locked) answer(i); else if (e.key==="Enter" && $("lnext")) $("lnext").click(); };
+  next(); return { redraw: draw };
+}
+
+/* ===== GAME 4: SPELL ===== */
+function gSpell(){
+  const qs = pick(BANK, Math.min(10, BANK.length));
+  let i = 0, okN = 0, hints = 0, score = 0, shown = 0, state = "ask";
+  const wrong = [];
+  const st = $("stage");
+  function draw(){
+    const q = qs[i];
+    $("gstat").textContent = `${i+1} / ${qs.length} · ${t("score",{v:score})}`;
+    const ans = needsCap(q.text) ? cap(q.ans) : q.ans;
+    const hintStr = ans.slice(0, shown) + ans.slice(shown).replace(/[^ ]/g, "_");
+    st.innerHTML = `<p class="hint" style="margin:0 0 6px">${t("spellQ")}</p>
+      <div class="sentence">${esc(q.text).replace("___", `<span class="blank" id="sblank">${shown?esc(hintStr):"&nbsp;?&nbsp;"}</span>`)}</div>
+      <p class="hint">${t("hintFrom")} <b>${esc(q.pair.words.join(" / "))}</b> · ${ans.length} ${LANG==="en"?"letters":"ký tự"}</p>
+      <div class="spellrow"><input type="text" id="sin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t("spellPh")}"><button class="btn" id="scheck">${t("check")}</button></div>
+      <div class="row" style="margin-top:10px"><button class="linkbtn" id="shint">${t("hint")}</button><button class="linkbtn" id="sskip">${t("skip")}</button></div>
+      <div id="sfb"></div>`;
+    $("sin").focus();
+    $("scheck").onclick = check; $("shint").onclick = hint; $("sskip").onclick = () => reveal(false);
+    $("sin").onkeydown = e => { if (e.key==="Enter"){ e.preventDefault(); state==="ask" ? check() : nextQ(); } };
+  }
+  function hint(){ const q = qs[i]; if (shown < q.ans.length - 1){ shown++; hints++; SFX.play("pop"); const v=$("sin").value; draw(); $("sin").value=v; } }
+  function check(){
+    const q = qs[i], v = $("sin").value.trim().toLowerCase().replace(/\s+/g," ");
+    if (!v) return;
+    if (v === q.ans.toLowerCase()){
+      okN++; const pts = Math.max(2, 10 - shown*3); score += pts; SFX.play("correct");
+      reveal(true, pts);
+    } else { SFX.play("wrong"); $("sin").classList.remove("shake"); void $("sin").offsetWidth; $("sin").classList.add("shake");
+      if (!$("sin").dataset.tried){ $("sin").dataset.tried = 1; $("sfb").innerHTML = `<p class="hint" style="color:var(--bad)">✘ ${LANG==="en"?"Try again or use a hint!":"Thử lại hoặc dùng gợi ý nhé!"}</p>`; }
+      else reveal(false);
+    }
+  }
+  function reveal(ok, pts){
+    const q = qs[i], ans = needsCap(q.text) ? cap(q.ans) : q.ans; state = "shown";
+    if (!ok) wrong.push(q);
+    $("sblank").textContent = ans; $("sblank").className = "blank " + (ok ? "ok" : "bad");
+    $("sin").disabled = true; $("scheck").textContent = t("next"); $("scheck").onclick = nextQ;
+    $("shint").remove(); $("sskip").remove();
+    const note = LANG==="en" ? L.notesEn[q.pair.id] : q.pair.note;
+    $("sfb").innerHTML = `<div class="fb ${ok?"ok":"bad"}"><strong>${ok ? t("correct") + ` +${pts}` : esc(t("wrongAns",{a:ans}))}</strong>${note}</div>`;
+    setTimeout(() => $("scheck").focus(), 50);
+  }
+  function nextQ(){ i++; shown = 0; state = "ask"; if (i >= qs.length) return end(); draw(); }
+  function end(){
+    finish({ title:t("spellDone"), score:`${score} <small>${t("points")}</small>`, sub:t("spellSub",{k:okN,n:qs.length}), raw:score,
+      medal: okN===qs.length ? "🏆" : okN>=7 ? "🌟" : "💪",
+      wrong: [...new Map(wrong.map(q => { const x = W.find(w=>w.w.toLowerCase()===q.ans.toLowerCase()) || W.find(w=>q.pair.words.includes(w.w)); return [x.w, x]; })).values()],
+      detail:`đúng ${okN}/${qs.length} · ${score} điểm · ${hints} gợi ý`, words: qs.map(q => ({ pair: q.pair.words.join(" / ") })) });
+  }
+  draw(); return { redraw: () => { const v=$("sin")&&$("sin").value; draw(); if(v) $("sin").value=v; } };
+}
+
+/* ===== GAME 5: TRUE / FALSE SPEED RUN ===== */
+function gTF(){
+  const DUR = 60; let left = DUR, score = 0, total = 0, combo = 0, cur = null, started = false, locked = false;
+  const seen = [], wrong = new Map();
+  const st = $("stage");
+  function newQ(){
+    const x = W[Math.floor(Math.random()*W.length)], truth = Math.random() < .5;
+    const m = truth ? x : shuffle(W.filter(o => o.w !== x.w))[0];
+    cur = { x, m, truth }; seen.push(x); locked = false; draw();
+  }
+  function draw(){
+    $("gstat").innerHTML = `⏱ <b>${left}s</b> · ${t("score",{v:score})}`;
+    if (!started){ st.innerHTML = `<div class="countdown" id="cd">${t("ready")}</div>`; return; }
+    st.innerHTML = `<div class="tfbar"><i style="width:${left/DUR*100}%"></i></div>
+      <p class="hint" style="text-align:center;margin:10px 0 0">${t("tfQ")}</p>
+      <div class="tfcard" id="tfc"><b>${esc(cur.x.w)}</b><span>=</span><em>${esc(mean(cur.m))}</em></div>
+      <div class="tfcombo">${combo>=3 ? t("combo",{n:combo}) : "&nbsp;"}</div>
+      <div class="tfbtns"><button class="tfb yes" id="tyes">${t("yes")}</button><button class="tfb no" id="tno">${t("no")}</button></div>
+      <p class="hint" style="text-align:center">${t("tfKeys")}</p>`;
+    $("tyes").onclick = () => answer(true); $("tno").onclick = () => answer(false);
+  }
+  function answer(v){
+    if (!started || locked || left <= 0) return; locked = true; total++;
+    const ok = v === cur.truth, c = $("tfc");
+    if (ok){ score++; combo++; SFX.play(combo>0 && combo%10===0 ? "streak" : "correct"); c.classList.add("ok"); }
+    else { combo = 0; SFX.play("wrong"); c.classList.add("bad"); wrong.set(cur.x.w, cur.x); }
+    setTimeout(newQ, ok ? 220 : 650);
+  }
+  let n = 3;
+  const cd = setInterval(() => {
+    const el = $("cd"); if (!el){ clearInterval(cd); return; }
+    if (n > 0){ el.textContent = n; SFX.play("tick"); n--; }
+    else { clearInterval(cd); el.textContent = t("go"); started = true; SFX.play("start");
+      setTimeout(() => { newQ();
+        tick = setInterval(() => { left--; if (left <= 5 && left > 0) SFX.play("tock");
+          if (left <= 0){ clearInterval(tick); SFX.play("timeup"); setTimeout(end, 700); }
+          const b = document.querySelector(".tfbar i"); if (b) b.style.width = (left/DUR*100)+"%";
+          $("gstat").innerHTML = `⏱ <b>${Math.max(0,left)}s</b> · ${t("score",{v:score})}`; }, 1000);
+      }, 500); }
+  }, 800);
+  function end(){
+    finish({ title:t("tfDone"), score:`${score} <small>${t("points")}</small>`, sub:t("tfSub",{k:score,n:total}), raw:score,
+      medal: score>=25 ? "🏆" : score>=15 ? "🌟" : "💪", wrong:[...wrong.values()], detail:`${score}/${total} câu đúng`, words: seen });
+  }
+  keyH = e => { if (e.key==="ArrowLeft"){ e.preventDefault(); answer(true); } else if (e.key==="ArrowRight"){ e.preventDefault(); answer(false); } };
+  draw(); return { redraw: draw };
+}
+
+let keyH = null;
+const GAMEFN = { match: () => { keyH = null; return gMatch(); }, flash: () => gFlash(), learn: () => gLearn(), spell: () => { keyH = null; return gSpell(); }, tf: () => gTF() };
+document.addEventListener("keydown", e => { if ($("play").classList.contains("hidden") || !keyH || e.target.tagName==="INPUT") return; keyH(e); });
+
+/* helpers */
+let toastT; function toast(m){ let x=document.querySelector(".toast"); if(!x){x=document.createElement("div");x.className="toast";document.body.appendChild(x);} x.textContent=m; x.style.display="block"; clearTimeout(toastT); toastT=setTimeout(()=>x.style.display="none",3000); }
+function confetti(count=150, frames=220){
+  const c=$("confetti"), x=c.getContext("2d"); c.width=innerWidth; c.height=innerHeight;
+  const cols=["#FF9494","#FFCDCD","#E8707A","#FFDCDC","#F2A33A","#3E9B74","#FFF2E1"];
+  const P=Array.from({length:count},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,r:4+Math.random()*6,c:cols[Math.random()*cols.length|0],vy:2+Math.random()*3,vx:-1.5+Math.random()*3,a:Math.random()*6,h:Math.random()<.25}));
+  let f=0; (function loop(){ x.clearRect(0,0,c.width,c.height); P.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;
+    if(p.h){x.font=`${p.r*3}px serif`;x.fillText("♥",0,0);} else x.fillRect(-p.r,-p.r/2,p.r*2,p.r); x.restore();}); if(++f<frames) requestAnimationFrame(loop); else x.clearRect(0,0,c.width,c.height); })();
+}
+try { $("name").value = getName(); } catch(e){}
+applyLang();
+const q = new URLSearchParams(location.search).get("g"); if (q && GAMEFN[q] && (getName() || !KATrack.enabled)) startGame(q);
+})();
+</script>
+</body>
+</html>
