@@ -1,12 +1,12 @@
-# IELTS Vocabulary – Lớp học của Ms. Kim Anh
+# IELTS Vocabulary – Ms. Kim Anh
 
-Bài tập từ vựng IELTS làm trực tuyến, có đồng hồ đếm ngược, chấm điểm tự động và âm thanh.
+Bài tập từ vựng IELTS làm trực tuyến: đồng hồ đếm ngược, chấm điểm tự động, âm thanh, giao diện Tiếng Việt / English.
 
-| Bài | Nội dung |
+| Đường dẫn | Nội dung |
 |---|---|
-| `confusing-words-1/` | Confusing words & false friends 1 – 18 nhóm từ dễ nhầm (câu trong sách + câu luyện thêm) |
+| `confusing-words-1/` | Confusing words & false friends 1 (câu trong sách + câu luyện thêm) |
+| `teacher.html` | Trang quản lý cho giáo viên (cần bật theo dõi – xem `HUONG-DAN-THEO-DOI.md`) |
+| `sounds/` | Hiệu ứng âm thanh |
+| `config.js` | Dán URL Google Apps Script để bật theo dõi |
 
-## Sửa / thêm câu hỏi
-Mở `confusing-words-1/data.js`. Mỗi nhóm từ có:
-- `b`: câu trong sách, `e`: câu luyện thêm
-- mỗi câu: `["câu có ___", "đáp án", (tùy chọn) ["lựa chọn 1", "lựa chọn 2"]]`
+Sửa / thêm câu hỏi: `confusing-words-1/data.js` (`b` = câu trong sách, `e` = câu luyện thêm; mỗi câu `["câu có ___", "đáp án", (tùy chọn) ["lựa chọn"...]]`).

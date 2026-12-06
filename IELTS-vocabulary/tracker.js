@@ -1,0 +1,25 @@
+/* Ms. Kim Anh – IELTS Vocabulary: sends visits, activity and results to the teacher's Google Sheet */
+(function () {
+  const URL = (window.KA_CONFIG && window.KA_CONFIG.SCRIPT_URL || "").trim();
+  let sid = "";
+  try { sid = sessionStorage.getItem("ka_sid") || ""; } catch (e) {}
+  if (!sid) { sid = Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-5); try { sessionStorage.setItem("ka_sid", sid); } catch (e) {} }
+  const state = { lesson: "", status: "Trang chủ", lang: "vi" };
+  const name = () => { try { return localStorage.getItem("ka_name") || ""; } catch (e) { return ""; } };
+  function device() {
+    const u = navigator.userAgent;
+    const os = /iPhone|iPad/.test(u) ? "iOS" : /Android/.test(u) ? "Android" : /Windows/.test(u) ? "Windows" : /Mac/.test(u) ? "Mac" : /CrOS/.test(u) ? "Chromebook" : "Khác";
+    return (/Mobi|iPhone|Android/.test(u) ? "Điện thoại" : "Máy tính") + " · " + os;
+  }
+  function send(type, data) {
+    if (!URL) return;
+    const body = JSON.stringify(Object.assign({ type, sid, name: name(), lesson: state.lesson, status: state.status, lang: state.lang, page: location.pathname, device: device(), clientTime: new Date().toISOString() }, data || {}));
+    try { fetch(URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body }).catch(() => {}); } catch (e) {}
+  }
+  window.KATrack = { enabled: !!URL, sid, send, set(s) { Object.assign(state, s); } };
+  if (!URL) return;
+  setTimeout(() => send("visit"), 400);
+  setInterval(() => { if (!document.hidden) send("ping"); }, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) send("ping"); });
+  window.addEventListener("pagehide", () => send("leave"));
+})();

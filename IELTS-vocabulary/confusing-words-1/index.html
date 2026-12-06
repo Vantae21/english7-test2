@@ -205,6 +205,13 @@ h2{font-size:22px;margin:30px 0 10px}
 canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
 footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20px}
+
+.lang{display:flex;background:#fff;border:2px solid var(--pink);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;border-radius:999px;padding:5px 10px;font-weight:700;font-size:13px;color:var(--muted)}
+.lang button.on{background:var(--coral-d);color:#fff}
+.privacy{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+.sentok{text-align:center;color:var(--ok);font-weight:700;margin:12px 0 0;font-size:14px}
+@media(max-width:520px){header.top{flex-wrap:wrap}.brand small{display:none}}
 </style>
 </head>
 <body>
@@ -222,8 +229,11 @@ footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20p
       <div><span class="sig">Ms. Kim Anh</span><small>IELTS Vocabulary Corner</small></div>
     </a>
     <div class="row">
-      <button class="pillbtn" id="theoryBtn">📒 Thẻ ghi nhớ</button>
-      <button class="pillbtn" id="soundBtn" title="Bật/tắt âm thanh">🔊</button>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="vi">🇻🇳 VI</button><button data-lang="en">🇬🇧 EN</button>
+      </div>
+      <button class="pillbtn" id="theoryBtn" data-i="theoryBtn"></button>
+      <button class="pillbtn" id="soundBtn" title="Sound on/off">🔊</button>
     </div>
   </header>
 
@@ -232,8 +242,8 @@ footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20p
     <div class="hero">
       <div>
         <span class="kicker">🎀 Unit 1 · Confusing words</span>
-        <h1>Đừng để từ vựng <em>“lừa”</em> em nữa!</h1>
-        <p class="lead">Confusing words &amp; false friends 1 — 18 nhóm từ hay nhầm nhất: <b>affect / effect</b>, <b>advice / advise</b>, <b>damage / harm / injury</b>…</p>
+        <h1 data-i="h1"></h1>
+        <p class="lead" data-i="lead"></p>
       </div>
       <div class="stack" aria-hidden="true">
         <span class="w w1">affect</span><span class="w w2">effect?</span><span class="w w3">advice ✓</span>
@@ -242,20 +252,20 @@ footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20p
 
     <div class="note">
       <span class="em">💌</span>
-      <p>Đọc kỹ <b>cả câu</b> trước khi chọn nhé — từ loại (n / v / adj) và từ đi kèm chính là “chìa khoá”. Làm xong nhớ gửi kết quả cho cô!
-        <span class="sign">— Ms. Kim Anh</span></p>
+      <p><span data-i="note"></span><span class="sign">— Ms. Kim Anh</span></p>
     </div>
 
-    <label class="field" for="name">✏️ Tên của em</label>
-    <input type="text" id="name" placeholder="VD: Nguyễn Minh Anh – 10A1" autocomplete="name">
+    <label class="field" for="name" data-i="nameLabel"></label>
+    <input type="text" id="name" autocomplete="name">
+    <p class="privacy hidden" id="privacy" data-i="track"></p>
 
     <div class="sets" id="sets"></div>
 
-    <label class="toggle"><input type="checkbox" id="instant" checked><span class="sw"></span> Hiện đáp án &amp; giải thích ngay sau mỗi câu</label>
+    <label class="toggle"><input type="checkbox" id="instant" checked><span class="sw"></span> <span data-i="instant"></span></label>
 
     <div class="row">
-      <button class="btn" id="startBtn" disabled>Bắt đầu thôi! 🚀</button>
-      <span class="hint" id="startHint">Nhập tên và chọn một bài để bắt đầu.</span>
+      <button class="btn" id="startBtn" disabled data-i="startBtn"></button>
+      <span class="hint" id="startHint"></span>
     </div>
   </section>
 
@@ -263,7 +273,7 @@ footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20p
   <section id="quiz" class="hidden">
     <div class="qtop">
       <div class="info">
-        <div class="counter" id="counter">Câu 1 <span>/ 10</span></div>
+        <div class="counter" id="counter"></div>
         <div class="progress"><i id="pbar"></i></div>
         <div class="streak" id="streak"></div>
       </div>
@@ -279,14 +289,14 @@ footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20p
       <div class="choices" id="choices"></div>
       <div id="fb"></div>
       <div class="nav">
-        <button class="btn soft" id="prevBtn">← Câu trước</button>
+        <button class="btn soft" id="prevBtn" data-i="prev"></button>
         <div class="row">
-          <button class="btn soft" id="submitBtn">Nộp bài</button>
-          <button class="btn" id="nextBtn">Câu tiếp →</button>
+          <button class="btn soft" id="submitBtn" data-i="submit"></button>
+          <button class="btn" id="nextBtn"></button>
         </div>
       </div>
       <div class="dots" id="dots"></div>
-      <p class="hint" style="margin:12px 0 0">⌨️ Phím <b>A B C</b> (hoặc 1 2 3) để chọn · <b>Enter</b> hoặc <b>→</b> sang câu tiếp</p>
+      <p class="hint" style="margin:12px 0 0" data-i="keys"></p>
     </div>
   </section>
 
@@ -294,36 +304,37 @@ footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20p
   <section id="result" class="hidden">
     <div class="card">
       <div class="cert">
-        <span class="ribbon" id="ribbon">GIẤY KHEN</span>
+        <span class="ribbon" id="ribbon"></span>
         <div class="medal" id="medal">🏆</div>
-        <div class="who" id="who">Học sinh</div>
+        <div class="who" id="who"></div>
         <div class="what" id="what"></div>
-        <div class="bigscore"><span id="scoreTxt">0</span><small id="scoreOf">/10</small></div>
+        <div class="bigscore"><span id="scoreTxt">0</span><small>/10</small></div>
         <p class="msg" id="resMsg"></p>
         <div class="signrow">
           <span id="dateTxt"></span>
           <span><span class="sig">Ms. Kim Anh</span></span>
         </div>
       </div>
+      <p class="sentok hidden" id="sentOk"></p>
 
       <div class="stats">
-        <div class="stat"><b id="sMark">0</b><span>Điểm (thang 10)</span></div>
-        <div class="stat"><b id="sOk" style="color:var(--ok)">0</b><span>Câu đúng</span></div>
-        <div class="stat"><b id="sBad" style="color:var(--bad)">0</b><span>Sai / bỏ trống</span></div>
-        <div class="stat"><b id="sTime">0:00</b><span>Thời gian làm</span></div>
+        <div class="stat"><b id="sMark">0</b><span data-i="stMark"></span></div>
+        <div class="stat"><b id="sOk" style="color:var(--ok)">0</b><span data-i="stOk"></span></div>
+        <div class="stat"><b id="sBad" style="color:var(--bad)">0</b><span data-i="stBad"></span></div>
+        <div class="stat"><b id="sTime">0:00</b><span data-i="stTime"></span></div>
       </div>
       <div id="weakBox"></div>
       <div class="row">
-        <button class="btn" id="copyBtn">📋 Sao chép kết quả gửi cô</button>
-        <button class="btn soft" id="retryWrong">🔁 Làm lại câu sai</button>
-        <button class="btn soft" id="retryAll">🏠 Chọn bài khác</button>
+        <button class="btn" id="copyBtn" data-i="copy"></button>
+        <button class="btn soft" id="retryWrong" data-i="retryWrong"></button>
+        <button class="btn soft" id="retryAll" data-i="retryAll"></button>
       </div>
 
-      <h2>📝 Xem lại bài làm</h2>
+      <h2 data-i="reviewH"></h2>
       <div class="filter">
-        <button class="on" data-f="all">Tất cả</button>
-        <button data-f="bad">Câu sai</button>
-        <button data-f="ok">Câu đúng</button>
+        <button class="on" data-f="all" data-i="fAll"></button>
+        <button data-f="bad" data-i="fBad"></button>
+        <button data-f="ok" data-i="fOk"></button>
       </div>
       <div id="review"></div>
     </div>
@@ -333,10 +344,10 @@ footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20p
   <section id="theory" class="hidden">
     <div class="card">
       <div class="row" style="justify-content:space-between;margin-bottom:6px">
-        <h1 style="font-size:32px;margin:0">📒 Thẻ ghi nhớ</h1>
-        <button class="btn soft" id="closeTheory">← Quay lại</button>
+        <h1 style="font-size:32px;margin:0" data-i="theoryBtn"></h1>
+        <button class="btn soft" id="closeTheory" data-i="back"></button>
       </div>
-      <p class="hint" style="margin:0 0 16px">Chạm vào thẻ để lật xem nghĩa &amp; cách dùng. Tự đoán trước khi lật nhé!</p>
+      <p class="hint" style="margin:0 0 16px" data-i="theoryHint"></p>
       <div class="theory" id="theoryList"></div>
     </div>
   </section>
@@ -346,19 +357,112 @@ footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20p
 
 <div class="modal hidden" id="modal"><div class="card">
   <div class="big">📮</div>
-  <h3 style="margin:4px 0 6px;font-size:24px">Nộp bài nhé?</h3>
+  <h3 style="margin:4px 0 6px;font-size:24px" data-i="mTitle"></h3>
   <p id="mText" class="hint" style="font-size:15px"></p>
   <div class="row" style="justify-content:center;margin-top:14px">
-    <button class="btn soft" id="mNo">Làm tiếp</button>
-    <button class="btn" id="mYes">Nộp bài</button>
+    <button class="btn soft" id="mNo" data-i="mNo"></button>
+    <button class="btn" id="mYes" data-i="submit"></button>
   </div>
 </div></div>
 
+<script src="../config.js"></script>
+<script src="../tracker.js"></script>
+<script src="../sound.js"></script>
 <script src="data.js"></script>
 <script>
 (() => {
 const $ = id => document.getElementById(id);
-const SEC_PER_Q = 25;
+const SEC_PER_Q = 25, LESSON = "cw1", LESSON_NAME = "Confusing words & false friends 1";
+
+/* ---------- i18n ---------- */
+const T = {
+vi:{ theoryBtn:"📒 Thẻ ghi nhớ", h1:"Đừng để từ vựng <em>“lừa”</em> em nữa!",
+  lead:"Confusing words &amp; false friends 1 — 18 nhóm từ hay nhầm nhất: <b>affect / effect</b>, <b>advice / advise</b>, <b>damage / harm / injury</b>…",
+  note:"Đọc kỹ <b>cả câu</b> trước khi chọn nhé — từ loại (n / v / adj) và từ đi kèm chính là “chìa khoá”. Làm xong nhớ gửi kết quả cho cô!",
+  nameLabel:"✏️ Tên của em", namePh:"VD: Nguyễn Minh Anh – 10A1",
+  track:"🔒 Tên, điểm và thời gian nộp bài của em sẽ được gửi cho cô để theo dõi tiến bộ.",
+  instant:"Hiện đáp án &amp; giải thích ngay sau mỗi câu", startBtn:"Bắt đầu thôi! 🚀",
+  hintStart:"Nhập tên và chọn một bài để bắt đầu.", hintReady:"⏱ {m} phút · hết giờ bài sẽ tự nộp.",
+  set_book:"Câu hỏi trong sách", set_extra:"Luyện tập mở rộng", set_mix:"Kiểm tra tổng hợp",
+  setTag:"Bài {n}", desc:"{n} câu · {m} phút", mixNote:" · đề mới mỗi lần",
+  counter:"Câu {i} <span>/ {n}</span>", streak:"🔥 Chuỗi {n} câu đúng liên tiếp!",
+  chipBook:"📖 Trong sách · ", chipExtra:"✏️ Luyện thêm · ",
+  prev:"← Câu trước", submit:"Nộp bài", next:"Câu tiếp →", nextLast:"Nộp bài 📮",
+  keys:"⌨️ Phím <b>A B C</b> (hoặc 1 2 3) để chọn · <b>Enter</b> hoặc <b>→</b> sang câu tiếp",
+  cheers:["Giỏi quá! 🌟","Chuẩn luôn! 💯","Xuất sắc! 🎉","Em đang rất ổn đó! 💪","Đúng rồi, tiếp nào! 🚀","Yay! 🌷"],
+  wrongFb:"Chưa đúng rồi — đáp án là “{a}”", streakBubble:"🔥 {n} câu đúng liên tiếp! Cô tự hào về em!",
+  oneMin:"⏰ Còn 1 phút thôi, cố lên em!", timeUp:"⏰ Hết giờ! Bài đã được nộp tự động.",
+  mTitle:"Nộp bài nhé?", mBlank:"Em còn {n} câu chưa làm — câu bỏ trống sẽ tính là sai đó. Em chắc chắn muốn nộp chưa?",
+  mAll:"Em đã làm hết tất cả các câu rồi. Nộp bài để xem kết quả nhé!", mNo:"Làm tiếp",
+  rib1:"GIẤY KHEN", rib2:"CỐ GẮNG", rib3:"CỐ LÊN NÀO",
+  msg1:"Tuyệt vời quá {nm} ơi! Em phân biệt các từ cực kỳ chắc chắn. Cô rất tự hào về em! 💗",
+  msg2:"Làm tốt lắm {nm}! Chỉ cần xem lại vài câu sai bên dưới là em nắm chắc bài rồi.",
+  msg3:"{nm} làm khá ổn rồi! Ôn lại các nhóm từ cô đánh dấu bên dưới rồi làm lại câu sai nhé.",
+  msg4:"Không sao đâu {nm}! Em xem “Thẻ ghi nhớ” một lượt rồi làm lại — lần sau chắc chắn sẽ tốt hơn.",
+  what:"đã hoàn thành “{s}” · Confusing words &amp; false friends 1", date:"Ngày {d}",
+  stMark:"Điểm (thang 10)", stOk:"Câu đúng", stBad:"Sai / bỏ trống", stTime:"Thời gian làm",
+  weak:"🎯 Nhóm từ em cần ôn lại:", wrongN:"sai {n}",
+  copy:"📋 Sao chép kết quả gửi cô", retryWrong:"🔁 Làm lại câu sai", retryAll:"🏠 Chọn bài khác",
+  sent:"✅ Kết quả đã được gửi cho cô lúc {t}.",
+  reviewH:"📝 Xem lại bài làm", fAll:"Tất cả", fBad:"Câu sai", fOk:"Câu đúng",
+  rvOk:"✅ Em chọn đúng", rvBlank:"⚪ Em bỏ trống", rvPick:"❌ Em chọn:", rvAns:"Đáp án", rvExp:"Giải thích của cô", none:"Không có câu nào.",
+  retrySuffix:" – làm lại câu sai", copied:"Đã sao chép! Em dán (Ctrl+V) vào Zalo / Messenger gửi cô nhé 💌",
+  copyTxt:"🎀 IELTS Vocabulary – Ms. Kim Anh\nBài: {lesson} – {set}\nHọc sinh: {name}\nKết quả: {ok}/{n} câu đúng – Điểm: {mark}/10\nThời gian làm: {used}\nNộp lúc: {time}",
+  theoryHint:"Chạm vào thẻ để lật xem nghĩa &amp; cách dùng. Tự đoán trước khi lật nhé!", flip:"Chạm để lật 🔄",
+  back:"← Quay lại", noTheory:"Đang làm bài — nộp bài xong rồi xem thẻ ghi nhớ nhé!" },
+en:{ theoryBtn:"📒 Flashcards", h1:"Don't let tricky words <em>fool</em> you!",
+  lead:"Confusing words &amp; false friends 1 — the 18 most commonly confused word groups: <b>affect / effect</b>, <b>advice / advise</b>, <b>damage / harm / injury</b>…",
+  note:"Read the <b>whole sentence</b> before you choose — the part of speech (n / v / adj) and the words around the gap are the key. Remember to send me your result when you finish!",
+  nameLabel:"✏️ Your name", namePh:"e.g. Nguyen Minh Anh – 10A1",
+  track:"🔒 Your name, score and submission time will be sent to your teacher to track your progress.",
+  instant:"Show the answer &amp; explanation after each question", startBtn:"Let's go! 🚀",
+  hintStart:"Enter your name and choose a set to start.", hintReady:"⏱ {m} minutes · the test is submitted automatically when time runs out.",
+  set_book:"Questions from the book", set_extra:"Extra practice", set_mix:"Mixed test",
+  setTag:"Set {n}", desc:"{n} questions · {m} min", mixNote:" · new questions every time",
+  counter:"Question {i} <span>/ {n}</span>", streak:"🔥 {n} correct in a row!",
+  chipBook:"📖 From the book · ", chipExtra:"✏️ Extra practice · ",
+  prev:"← Back", submit:"Submit", next:"Next →", nextLast:"Submit 📮",
+  keys:"⌨️ Press <b>A B C</b> (or 1 2 3) to choose · <b>Enter</b> or <b>→</b> for the next question",
+  cheers:["Great job! 🌟","Spot on! 💯","Excellent! 🎉","You're doing great! 💪","Correct — keep going! 🚀","Yay! 🌷"],
+  wrongFb:"Not quite — the answer is “{a}”", streakBubble:"🔥 {n} in a row! I'm so proud of you!",
+  oneMin:"⏰ Only 1 minute left — you can do it!", timeUp:"⏰ Time's up! Your test has been submitted.",
+  mTitle:"Ready to submit?", mBlank:"You still have {n} unanswered question(s) — blanks count as wrong. Are you sure you want to submit?",
+  mAll:"You've answered every question. Submit to see your result!", mNo:"Keep working",
+  rib1:"CERTIFICATE", rib2:"WELL DONE", rib3:"KEEP GOING",
+  msg1:"Amazing, {nm}! You can tell these words apart with total confidence. I'm so proud of you! 💗",
+  msg2:"Great work, {nm}! Just review the few mistakes below and you've got it.",
+  msg3:"Not bad, {nm}! Review the word groups marked below, then retry the wrong answers.",
+  msg4:"Don't worry, {nm}! Go through the Flashcards once and try again — you'll do better next time.",
+  what:"has completed “{s}” · Confusing words &amp; false friends 1", date:"Date: {d}",
+  stMark:"Score (out of 10)", stOk:"Correct", stBad:"Wrong / blank", stTime:"Time taken",
+  weak:"🎯 Word groups to review:", wrongN:"{n} wrong",
+  copy:"📋 Copy result for teacher", retryWrong:"🔁 Retry wrong answers", retryAll:"🏠 Choose another set",
+  sent:"✅ Your result was sent to your teacher at {t}.",
+  reviewH:"📝 Review your answers", fAll:"All", fBad:"Wrong", fOk:"Correct",
+  rvOk:"✅ Correct", rvBlank:"⚪ No answer", rvPick:"❌ Your answer:", rvAns:"Answer", rvExp:"Teacher's explanation", none:"Nothing here.",
+  retrySuffix:" – retry", copied:"Copied! Paste it (Ctrl+V) into Zalo / Messenger to send to your teacher 💌",
+  copyTxt:"🎀 IELTS Vocabulary – Ms. Kim Anh\nLesson: {lesson} – {set}\nStudent: {name}\nResult: {ok}/{n} correct – Score: {mark}/10\nTime taken: {used}\nSubmitted: {time}",
+  theoryHint:"Tap a card to flip it and see the meaning &amp; usage. Guess first, then flip!", flip:"Tap to flip 🔄",
+  back:"← Back", noTheory:"You're in a test — check the flashcards after you submit!" }
+};
+let LANG = "vi";
+try { LANG = localStorage.getItem("ka_lang") || ((navigator.language||"").startsWith("vi") ? "vi" : "vi"); } catch(e){}
+const t = (k, p={}) => { let s = (T[LANG][k] ?? T.vi[k]); if (typeof s !== "string") return s; return s.replace(/\{(\w+)\}/g, (_,x) => p[x] ?? ""); };
+const noteOf = pair => LANG==="en" && window.NOTES_EN ? NOTES_EN[pair.id] : pair.note;
+const locale = () => LANG==="en" ? "en-GB" : "vi-VN";
+
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-i]").forEach(el => el.innerHTML = t(el.dataset.i));
+  $("name").placeholder = t("namePh");
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang===LANG));
+  buildSets(); checkStart(); buildTheory();
+  if (S && !$("quiz").classList.contains("hidden")) render();
+  if (S && S.done && !$("result").classList.contains("hidden")) paintResult();
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => {
+  LANG = b.dataset.lang; try{localStorage.setItem("ka_lang",LANG);}catch(e){} SFX.play("click"); applyLang(); track();
+});
 
 /* ---------- Question bank ---------- */
 const BANK = [];
@@ -368,15 +472,12 @@ PAIRS.forEach(p => {
   }));
 });
 const SETS = [
-  { key:"book",  ico:"📖", tag:"Bài 1", title:"Câu hỏi trong sách", pick:()=>BANK.filter(q=>q.src==="book"), shuffle:false },
-  { key:"extra", ico:"✏️", tag:"Bài 2", title:"Luyện tập mở rộng",  pick:()=>BANK.filter(q=>q.src==="extra"), shuffle:true },
-  { key:"mix",   ico:"🎯", tag:"Bài 3", title:"Kiểm tra tổng hợp",  pick:()=>shuffle(BANK.slice()).slice(0,30), shuffle:true, n:30 },
+  { key:"book",  ico:"📖", pick:()=>BANK.filter(q=>q.src==="book"), shuffle:false },
+  { key:"extra", ico:"✏️", pick:()=>BANK.filter(q=>q.src==="extra"), shuffle:true },
+  { key:"mix",   ico:"🎯", pick:()=>shuffle(BANK.slice()).slice(0,30), shuffle:true, n:30 },
 ];
-SETS.forEach(s => {
-  const n = s.n || s.pick().length;
-  s.mins = Math.ceil(n*SEC_PER_Q/60);
-  s.desc = `${n} câu · ${s.mins} phút` + (s.key==="mix" ? " · đề mới mỗi lần" : "");
-});
+SETS.forEach(s => { s.count = s.n || s.pick().length; s.mins = Math.ceil(s.count*SEC_PER_Q/60); });
+const setTitle = (key, lang=LANG) => T[lang]["set_"+key];
 
 function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
@@ -384,91 +485,80 @@ const needsCap = text => { const pre = text.split("___")[0]; return pre.trim()==
 const show = q => w => needsCap(q.text) ? cap(w) : w;
 const pickOne = a => a[Math.floor(Math.random()*a.length)];
 
-/* ---------- Sound (Web Audio) ---------- */
-let soundOn = true, actx = null;
-try { soundOn = localStorage.getItem("ka_sound") !== "off"; } catch(e){}
-function ctx(){ if(!actx){ try{ actx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(actx && actx.state==="suspended") actx.resume(); return actx; }
-function tone(freq, start, dur, type="sine", vol=.18){
-  const c = ctx(); if(!c || !soundOn) return;
-  const o = c.createOscillator(), g = c.createGain();
-  o.type = type; o.frequency.value = freq;
-  const t = c.currentTime + start;
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(vol, t+0.015);
-  g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
-  o.connect(g).connect(c.destination); o.start(t); o.stop(t+dur+0.05);
-}
-const SFX = {
-  click:  () => tone(880,0,.06,"triangle",.10),
-  pop:    () => { tone(600,0,.05,"sine",.14); tone(900,.04,.07,"sine",.12); },
-  correct:() => { tone(784,0,.12,"sine",.2); tone(988,.08,.12,"sine",.2); tone(1319,.16,.28,"sine",.18); },
-  wrong:  () => { tone(330,0,.16,"triangle",.16); tone(247,.13,.3,"triangle",.16); },
-  streak: () => { [1047,1319,1568,2093].forEach((f,i)=>tone(f,i*.07,.16,"sine",.13)); },
-  tick:   () => tone(1200,0,.04,"square",.04),
-  timeup: () => { [784,659,523,392].forEach((f,i)=>tone(f,i*.17,.24,"triangle",.14)); },
-  start:  () => { [523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.16,"triangle",.15)); },
-  fanfare:() => { [523,659,784,1047,0,784,1047].forEach((f,i)=>f&&tone(f,i*.13,.26,"triangle",.17)); tone(1319,.95,.5,"sine",.15); },
-  soft:   () => { tone(523,0,.22,"sine",.14); tone(659,.16,.22,"sine",.14); tone(784,.32,.35,"sine",.14); }
-};
-function paintSound(){ $("soundBtn").textContent = soundOn ? "🔊" : "🔇"; }
-$("soundBtn").onclick = () => { soundOn = !soundOn; try{localStorage.setItem("ka_sound", soundOn?"on":"off");}catch(e){} paintSound(); SFX.click(); };
+/* ---------- Sound ---------- */
+function paintSound(){ $("soundBtn").textContent = SFX.on ? "🔊" : "🔇"; }
+$("soundBtn").onclick = () => { SFX.toggle(); paintSound(); SFX.play("click"); };
 paintSound();
+
+/* ---------- Tracking (status for teacher, always in Vietnamese) ---------- */
+function statusText(){
+  if (!$("quiz").classList.contains("hidden") && S) return `Đang làm: ${setTitle(S.key,"vi")}${S.retry?" (làm lại câu sai)":""} · câu ${S.i+1}/${S.qs.length} · đã làm ${S.qs.filter(q=>q.pick!==null).length}`;
+  if (!$("result").classList.contains("hidden") && lastResult) return `Xem kết quả: ${setTitle(S.key,"vi")} · ${lastResult.mark}/10`;
+  if (!$("theory").classList.contains("hidden")) return "Đang xem thẻ ghi nhớ";
+  return "Trang chọn bài";
+}
+function track(){ KATrack.set({ lesson: LESSON_NAME, status: statusText(), lang: LANG }); KATrack.send("ping"); }
+KATrack.set({ lesson: LESSON_NAME, status: "Trang chọn bài", lang: LANG });
+if (KATrack.enabled) $("privacy").classList.remove("hidden");
 
 /* ---------- Start ---------- */
 let chosen = null;
 try { $("name").value = localStorage.getItem("ka_name") || ""; } catch(e){}
-$("sets").innerHTML = SETS.map(s => `<button class="set" data-k="${s.key}"><div class="ico">${s.ico}</div><span class="tag">${s.tag}</span><h3>${s.title}</h3><p>${s.desc}</p></button>`).join("");
-$("sets").querySelectorAll(".set").forEach(b => b.onclick = () => {
-  chosen = SETS.find(s => s.key === b.dataset.k);
-  $("sets").querySelectorAll(".set").forEach(x => x.classList.toggle("sel", x===b));
-  SFX.pop(); checkStart();
-});
-$("name").oninput = checkStart;
-$("instant").onchange = () => SFX.click();
+function buildSets(){
+  $("sets").innerHTML = SETS.map((s,i) => `<button class="set${chosen&&chosen.key===s.key?" sel":""}" data-k="${s.key}"><div class="ico">${s.ico}</div><span class="tag">${t("setTag",{n:i+1})}</span><h3>${setTitle(s.key)}</h3><p>${t("desc",{n:s.count,m:s.mins})}${s.key==="mix"?t("mixNote"):""}</p></button>`).join("");
+  $("sets").querySelectorAll(".set").forEach(b => b.onclick = () => {
+    chosen = SETS.find(s => s.key === b.dataset.k);
+    $("sets").querySelectorAll(".set").forEach(x => x.classList.toggle("sel", x===b));
+    SFX.play("pop"); checkStart();
+  });
+}
+let nameT;
+$("name").oninput = () => { checkStart(); clearTimeout(nameT); nameT = setTimeout(() => { try{localStorage.setItem("ka_name",$("name").value.trim());}catch(e){} track(); }, 1200); };
+$("instant").onchange = () => SFX.play("click");
 function checkStart(){
   const ok = $("name").value.trim().length >= 2 && chosen;
   $("startBtn").disabled = !ok;
-  $("startHint").textContent = ok ? `⏱ ${chosen.mins} phút · hết giờ bài sẽ tự nộp.` : "Nhập tên và chọn một bài để bắt đầu.";
+  $("startHint").textContent = ok ? t("hintReady",{m:chosen.mins}) : t("hintStart");
 }
 $("startBtn").onclick = () => {
   try { localStorage.setItem("ka_name", $("name").value.trim()); } catch(e){}
   let qs = chosen.pick(); if (chosen.shuffle) qs = shuffle(qs.slice());
-  begin(qs, chosen.title);
+  begin(qs, chosen.key, false);
 };
 
 /* ---------- Quiz ---------- */
 let S = null, timerId = null;
-const CHEERS = ["Giỏi quá! 🌟","Chuẩn luôn! 💯","Xuất sắc! 🎉","Em đang rất ổn đó! 💪","Đúng rồi, tiếp nào! 🚀","Yay! 🌷"];
-function begin(questions, title){
-  S = { title, instant: $("instant").checked,
+function begin(questions, key, retry){
+  S = { key, retry, instant: $("instant").checked,
     qs: questions.map(q => ({...q, shown: shuffle(q.opts.slice()), pick:null})),
     i:0, total: questions.length*SEC_PER_Q, left: questions.length*SEC_PER_Q, t0: Date.now(), done:false, streak:0, best:0 };
-  showView("quiz"); SFX.start(); render(); startTimer();
+  showView("quiz"); SFX.play("start"); render(); startTimer();
+  KATrack.send("start", { set: setTitle(key,"vi") + (retry?" (làm lại câu sai)":""), n: S.qs.length });
 }
 function startTimer(){
   clearInterval(timerId); paintTimer();
   timerId = setInterval(() => {
     S.left--; paintTimer();
-    if (S.left <= 10 && S.left > 0) SFX.tick();
-    if (S.left === 60) bubble("⏰ Còn 1 phút thôi, cố lên em!");
-    if (S.left <= 0){ clearInterval(timerId); SFX.timeup(); toast("⏰ Hết giờ! Bài đã được nộp tự động."); setTimeout(finish, 900); }
+    if (S.left <= 10 && S.left > 0) SFX.play(S.left % 2 ? "tick" : "tock");
+    if (S.left === 60) bubble(t("oneMin"));
+    if (S.left <= 0){ clearInterval(timerId); SFX.play("timeup"); toast(t("timeUp")); setTimeout(finish, 1200); }
   }, 1000);
 }
 function fmt(s){ s=Math.max(0,s); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
 function paintTimer(){
   $("tval").textContent = fmt(S.left);
-  const frac = S.left/S.total, ring = $("tring");
-  ring.style.strokeDashoffset = 207.3*(1-frac);
+  const ring = $("tring");
+  ring.style.strokeDashoffset = 207.3*(1-S.left/S.total);
   ring.style.stroke = S.left<=15 ? "#D9485A" : S.left<=60 ? "#F2A33A" : "#E8707A";
-  const t = $("timer"); t.classList.toggle("warn", S.left<=60 && S.left>15); t.classList.toggle("danger", S.left<=15);
+  const tm = $("timer"); tm.classList.toggle("warn", S.left<=60 && S.left>15); tm.classList.toggle("danger", S.left<=15);
 }
 function render(){
   const q = S.qs[S.i], n = S.qs.length, f = show(q);
-  $("counter").innerHTML = `Câu ${S.i+1} <span>/ ${n}</span>`;
+  $("counter").innerHTML = t("counter",{i:S.i+1,n});
   $("pbar").style.width = (S.qs.filter(x=>x.pick!==null).length / n * 100) + "%";
-  $("streak").textContent = S.instant && S.streak>=2 ? `🔥 Chuỗi ${S.streak} câu đúng liên tiếp!` : "";
+  $("streak").textContent = S.instant && S.streak>=2 ? t("streak",{n:S.streak}) : "";
   $("chip").className = "chip" + (q.src==="book" ? " book" : "");
-  $("chip").textContent = (q.src==="book" ? "📖 Trong sách · " : "✏️ Luyện thêm · ") + q.pair.words.join(" / ");
+  $("chip").textContent = (q.src==="book" ? t("chipBook") : t("chipExtra")) + q.pair.words.join(" / ");
   const locked = S.instant && q.pick !== null;
   let blankCls = "blank", blankTxt = "&nbsp;?&nbsp;";
   if (q.pick !== null){ blankTxt = esc(f(q.pick)); if (locked) blankCls += q.pick===q.ans ? " ok" : " bad"; }
@@ -482,18 +572,19 @@ function render(){
   $("choices").querySelectorAll(".choice").forEach(b => b.onclick = () => choose(b.dataset.w));
   $("fb").innerHTML = locked ? feedback(q) : "";
   $("prevBtn").disabled = S.i === 0;
-  $("nextBtn").textContent = S.i === n-1 ? "Nộp bài 📮" : "Câu tiếp →";
+  $("nextBtn").textContent = S.i === n-1 ? t("nextLast") : t("next");
   $("dots").innerHTML = S.qs.map((x,k) => {
     let c = "dot";
     if (x.pick!==null) c += S.instant ? (x.pick===x.ans ? " okd" : " badd") : " done";
     if (k===S.i) c += " cur";
     return `<button class="${c}" data-k="${k}">${k+1}</button>`;
   }).join("");
-  $("dots").querySelectorAll(".dot").forEach(b => b.onclick = () => { S.i = +b.dataset.k; SFX.click(); render(); });
+  $("dots").querySelectorAll(".dot").forEach(b => b.onclick = () => { S.i = +b.dataset.k; SFX.play("click"); render(); });
 }
 function feedback(q){
   const ok = q.pick === q.ans, f = show(q);
-  return `<div class="fb ${ok?"ok":"bad"}"><strong>${ok ? pickOne(CHEERS) : "Chưa đúng rồi — đáp án là “" + esc(f(q.ans)) + "”"}</strong>${q.pair.note}</div>`;
+  if (!q.cheer) q.cheer = pickOne(t("cheers"));
+  return `<div class="fb ${ok?"ok":"bad"}"><strong>${ok ? q.cheer : esc(t("wrongFb",{a:f(q.ans)}))}</strong>${noteOf(q.pair)}</div>`;
 }
 function choose(w){
   const q = S.qs[S.i];
@@ -502,22 +593,22 @@ function choose(w){
   if (S.instant){
     if (w===q.ans){
       S.streak++; S.best = Math.max(S.best,S.streak);
-      if (S.streak>0 && S.streak%5===0){ SFX.streak(); bubble(`🔥 ${S.streak} câu đúng liên tiếp! Cô tự hào về em!`); miniBurst(); }
-      else SFX.correct();
-    } else { S.streak = 0; SFX.wrong(); }
-  } else SFX.pop();
+      if (S.streak%5===0){ SFX.play("streak"); bubble(t("streakBubble",{n:S.streak})); miniBurst(); }
+      else SFX.play("correct");
+    } else { S.streak = 0; SFX.play("wrong"); }
+  } else SFX.play("pop");
   render();
   if (!S.instant && S.i < S.qs.length-1) setTimeout(() => { if(S && !S.done && S.qs[S.i]===q){ S.i++; render(); } }, 380);
 }
-$("prevBtn").onclick = () => { if (S.i>0){ S.i--; SFX.click(); render(); } };
-$("nextBtn").onclick = () => { if (S.i < S.qs.length-1){ S.i++; SFX.click(); render(); } else askSubmit(); };
+$("prevBtn").onclick = () => { if (S.i>0){ S.i--; SFX.play("click"); render(); } };
+$("nextBtn").onclick = () => { if (S.i < S.qs.length-1){ S.i++; SFX.play("click"); render(); } else askSubmit(); };
 $("submitBtn").onclick = askSubmit;
 function askSubmit(){
   const blank = S.qs.filter(q=>q.pick===null).length;
-  $("mText").textContent = blank ? `Em còn ${blank} câu chưa làm — câu bỏ trống sẽ tính là sai đó. Em chắc chắn muốn nộp chưa?` : "Em đã làm hết tất cả các câu rồi. Nộp bài để xem kết quả nhé!";
-  $("modal").classList.remove("hidden"); SFX.pop();
+  $("mText").textContent = blank ? t("mBlank",{n:blank}) : t("mAll");
+  $("modal").classList.remove("hidden"); SFX.play("pop");
 }
-$("mNo").onclick = () => { $("modal").classList.add("hidden"); SFX.click(); };
+$("mNo").onclick = () => { $("modal").classList.add("hidden"); SFX.play("click"); };
 $("mYes").onclick = () => { $("modal").classList.add("hidden"); finish(); };
 
 document.addEventListener("keydown", e => {
@@ -539,66 +630,83 @@ function finish(){
   const used = Math.min(S.total, Math.round((Date.now()-S.t0)/1000));
   const pct = ok/n, mark = Math.round(pct*100)/10;
   const name = $("name").value.trim();
-  lastResult = { name, title:S.title, ok, n, mark, used };
-  showView("result");
-  const nm = name.split(/[-–,]/)[0].trim().split(/\s+/).pop() || "em";
-  let ribbon, medal, msg;
-  if (pct>=.9){ ribbon="GIẤY KHEN"; medal="🏆"; msg=`Tuyệt vời quá ${nm} ơi! Em phân biệt các từ cực kỳ chắc chắn. Cô rất tự hào về em! 💗`; }
-  else if (pct>=.75){ ribbon="GIẤY KHEN"; medal="🌟"; msg=`Làm tốt lắm ${nm}! Chỉ cần xem lại vài câu sai bên dưới là em nắm chắc bài rồi.`; }
-  else if (pct>=.5){ ribbon="CỐ GẮNG"; medal="🌷"; msg=`${nm} làm khá ổn rồi! Ôn lại các nhóm từ cô đánh dấu bên dưới rồi làm lại câu sai nhé.`; }
-  else { ribbon="CỐ LÊN NÀO"; medal="💪"; msg=`Không sao đâu ${nm}! Em xem “Thẻ ghi nhớ” một lượt rồi làm lại — lần sau chắc chắn sẽ tốt hơn.`; }
-  $("ribbon").textContent = ribbon; $("medal").textContent = medal;
-  $("who").textContent = name;
-  $("what").textContent = `đã hoàn thành “${S.title}” · Confusing words & false friends 1`;
-  $("scoreTxt").textContent = mark.toFixed(1).replace(".0",""); $("scoreOf").textContent = "/10";
-  $("resMsg").textContent = msg;
-  $("dateTxt").textContent = "Ngày " + new Date().toLocaleDateString("vi-VN");
-  $("sMark").textContent = mark.toFixed(1).replace(".0","");
-  $("sOk").textContent = `${ok}/${n}`; $("sBad").textContent = n-ok; $("sTime").textContent = fmt(used);
+  lastResult = { name, ok, n, mark, used, pct, at: new Date() };
+  showView("result"); paintResult();
+  if (pct>=.8){ SFX.play("fanfare"); confetti(); } else SFX.play("soft");
+  // send to teacher
+  const wrongPairs = [...new Set(S.qs.filter(q=>q.pick!==null&&q.pick!==q.ans).map(q=>q.pair.words.join(" / ")))];
+  const donePairs  = [...new Set(S.qs.filter(q=>q.pick!==null).map(q=>q.pair.words.join(" / ")))];
+  KATrack.send("submit", { set: setTitle(S.key,"vi") + (S.retry?" (làm lại câu sai)":""), ok, n, mark, used, blank: S.qs.filter(q=>q.pick===null).length,
+    wrong: wrongPairs, pairs: donePairs, qids: S.qs.filter(q=>q.pick!==null).map(q=>LESSON+":"+q.id), timeUp: S.left<=0 });
+  track();
+  if (KATrack.enabled){ $("sentOk").textContent = t("sent",{t:lastResult.at.toLocaleTimeString(locale(),{hour:"2-digit",minute:"2-digit"})}); $("sentOk").classList.remove("hidden"); }
+}
+function paintResult(){
+  const r = lastResult, pct = r.pct;
+  const nm = r.name.split(/[-–,]/)[0].trim().split(/\s+/).pop() || "";
+  const lvl = pct>=.9 ? 1 : pct>=.75 ? 2 : pct>=.5 ? 3 : 4;
+  $("ribbon").textContent = t(lvl<=2 ? "rib1" : lvl===3 ? "rib2" : "rib3");
+  $("medal").textContent = ["","🏆","🌟","🌷","💪"][lvl];
+  $("resMsg").textContent = t("msg"+lvl,{nm});
+  $("who").textContent = r.name;
+  $("what").innerHTML = t("what",{s: esc(setTitle(S.key) + (S.retry?t("retrySuffix"):""))});
+  $("scoreTxt").textContent = String(r.mark);
+  $("dateTxt").textContent = t("date",{d:r.at.toLocaleDateString(locale())});
+  $("sMark").textContent = String(r.mark);
+  $("sOk").textContent = `${r.ok}/${r.n}`; $("sBad").textContent = r.n-r.ok; $("sTime").textContent = fmt(r.used);
   const weak = {};
   S.qs.filter(q=>q.pick!==q.ans).forEach(q => { const k=q.pair.words.join(" / "); weak[k]=(weak[k]||0)+1; });
   const wk = Object.entries(weak).sort((a,b)=>b[1]-a[1]);
-  $("weakBox").innerHTML = wk.length ? `<div class="weak"><b>🎯 Nhóm từ em cần ôn lại:</b><br>${wk.map(([k,c])=>`<span class="pill">${esc(k)} · sai ${c}</span>`).join("")}</div>` : "";
-  $("retryWrong").classList.toggle("hidden", ok===n);
-  renderReview("all");
-  if (pct>=.8){ SFX.fanfare(); confetti(); } else SFX.soft();
+  $("weakBox").innerHTML = wk.length ? `<div class="weak"><b>${t("weak")}</b><br>${wk.map(([k,c])=>`<span class="pill">${esc(k)} · ${t("wrongN",{n:c})}</span>`).join("")}</div>` : "";
+  $("retryWrong").classList.toggle("hidden", r.ok===r.n);
+  renderReview(curFilter);
 }
+let curFilter = "all";
 function renderReview(f){
+  curFilter = f;
   document.querySelectorAll(".filter button").forEach(b=>b.classList.toggle("on", b.dataset.f===f));
   $("review").innerHTML = S.qs.map((q,k)=>({q,k})).filter(({q}) => f==="all" || (f==="ok") === (q.pick===q.ans)).map(({q,k}) => {
     const ok = q.pick===q.ans, s = show(q);
     const sent = esc(q.text).replace("___", `<b style="color:${ok?'var(--ok)':'var(--bad)'}">${esc(s(q.ans))}</b>`);
     return `<div class="rv ${ok?"ok":"bad"}"><div class="s">${k+1}. ${sent}</div>
-      <div class="a">${ok ? "✅ Em chọn đúng" : (q.pick===null ? "⚪ Em bỏ trống" : `❌ Em chọn: <s>${esc(s(q.pick))}</s>`)} · Đáp án: <b>${esc(s(q.ans))}</b></div>
-      <details ${ok?"":"open"}><summary>Giải thích của cô</summary>${q.pair.note}</details></div>`;
-  }).join("") || `<p class="hint">Không có câu nào.</p>`;
+      <div class="a">${ok ? t("rvOk") : (q.pick===null ? t("rvBlank") : `${t("rvPick")} <s>${esc(s(q.pick))}</s>`)} · ${t("rvAns")}: <b>${esc(s(q.ans))}</b></div>
+      <details ${ok?"":"open"}><summary>${t("rvExp")}</summary>${noteOf(q.pair)}</details></div>`;
+  }).join("") || `<p class="hint">${t("none")}</p>`;
 }
-document.querySelectorAll(".filter button").forEach(b => b.onclick = () => { SFX.click(); renderReview(b.dataset.f); });
-$("retryWrong").onclick = () => begin(shuffle(S.qs.filter(q=>q.pick!==q.ans).map(q=>({...q}))), S.title + " – làm lại câu sai");
-$("retryAll").onclick = () => { SFX.click(); showView("start"); };
+document.querySelectorAll(".filter button").forEach(b => b.onclick = () => { SFX.play("click"); renderReview(b.dataset.f); });
+$("retryWrong").onclick = () => begin(shuffle(S.qs.filter(q=>q.pick!==q.ans).map(q=>({...q, cheer:null}))), S.key, true);
+$("retryAll").onclick = () => { SFX.play("click"); showView("start"); };
 $("copyBtn").onclick = () => {
-  const r = lastResult, d = new Date();
-  const txt = `🎀 IELTS Vocabulary – Ms. Kim Anh\nBài: Confusing words 1 – ${r.title}\nHọc sinh: ${r.name}\nKết quả: ${r.ok}/${r.n} câu đúng – Điểm: ${r.mark}/10\nThời gian làm: ${fmt(r.used)}\nNgày: ${d.toLocaleDateString("vi-VN")} ${d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})}`;
-  const done = () => { SFX.pop(); toast("Đã sao chép! Em dán (Ctrl+V) vào Zalo / Messenger gửi cô nhé 💌"); };
+  const r = lastResult;
+  const txt = t("copyTxt",{ lesson:LESSON_NAME, set:setTitle(S.key)+(S.retry?t("retrySuffix"):""), name:r.name, ok:r.ok, n:r.n, mark:r.mark, used:fmt(r.used),
+    time: r.at.toLocaleDateString(locale())+" "+r.at.toLocaleTimeString(locale(),{hour:"2-digit",minute:"2-digit"}) }).replace(/&amp;/g,"&");
+  const done = () => { SFX.play("pop"); toast(t("copied")); };
   if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, () => fallbackCopy(txt, done)); else fallbackCopy(txt, done);
 };
-function fallbackCopy(t, cb){ const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand("copy");}catch(e){} a.remove(); cb(); }
+function fallbackCopy(x, cb){ const a=document.createElement("textarea"); a.value=x; document.body.appendChild(a); a.select(); try{document.execCommand("copy");}catch(e){} a.remove(); cb(); }
 
 /* ---------- Flashcards ---------- */
-$("theoryList").innerHTML = PAIRS.map(p => `<button class="flip"><div class="in"><div class="f"><b>${p.words.join(" / ")}</b><small>Chạm để lật 🔄</small></div><div class="b">${p.note}</div></div></button>`).join("");
-$("theoryList").querySelectorAll(".flip").forEach(c => c.onclick = () => { c.classList.toggle("on"); SFX.pop(); });
+const flipped = new Set();
+function buildTheory(){
+  $("theoryList").innerHTML = PAIRS.map(p => `<button class="flip" data-id="${p.id}"><div class="in"><div class="f"><b>${p.words.join(" / ")}</b><small>${t("flip")}</small></div><div class="b">${noteOf(p)}</div></div></button>`).join("");
+  $("theoryList").querySelectorAll(".flip").forEach(c => c.onclick = () => {
+    c.classList.toggle("on"); SFX.play("flip");
+    const p = PAIRS.find(x => x.id == c.dataset.id);
+    if (c.classList.contains("on") && !flipped.has(p.id)){ flipped.add(p.id); KATrack.send("review", { pair: p.words.join(" / ") }); }
+  });
+}
 let backTo = "start";
 $("theoryBtn").onclick = () => {
-  if (!$("quiz").classList.contains("hidden")) { toast("Đang làm bài — nộp bài xong rồi xem thẻ ghi nhớ nhé!"); return; }
+  if (!$("quiz").classList.contains("hidden")) { toast(t("noTheory")); return; }
   backTo = $("result").classList.contains("hidden") ? "start" : "result";
-  SFX.click(); showView("theory");
+  SFX.play("click"); showView("theory");
 };
-$("closeTheory").onclick = () => { SFX.click(); showView(backTo); };
+$("closeTheory").onclick = () => { SFX.play("click"); showView(backTo); };
 
 /* ---------- Helpers ---------- */
-function showView(v){ ["start","quiz","result","theory"].forEach(x => $(x).classList.toggle("hidden", x!==v)); window.scrollTo({top:0,behavior:"smooth"}); }
+function showView(v){ ["start","quiz","result","theory"].forEach(x => $(x).classList.toggle("hidden", x!==v)); window.scrollTo({top:0,behavior:"smooth"}); setTimeout(track, 50); }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
-let toastT; function toast(m){ let t=document.querySelector(".toast"); if(!t){t=document.createElement("div");t.className="toast";document.body.appendChild(t);} t.textContent=m; t.style.display="block"; clearTimeout(toastT); toastT=setTimeout(()=>t.style.display="none",3200); }
+let toastT; function toast(m){ let x=document.querySelector(".toast"); if(!x){x=document.createElement("div");x.className="toast";document.body.appendChild(x);} x.textContent=m; x.style.display="block"; clearTimeout(toastT); toastT=setTimeout(()=>x.style.display="none",3200); }
 let bubT; function bubble(m){ let b=document.querySelector(".bubble"); if(!b){b=document.createElement("div");b.className="bubble";document.body.appendChild(b);} b.innerHTML=`${esc(m)}<span class="sign">— Ms. Kim Anh</span>`; b.style.display="block"; b.style.animation="none"; b.offsetHeight; b.style.animation=""; clearTimeout(bubT); bubT=setTimeout(()=>b.style.display="none",3500); }
 function confetti(count=170, frames=240){
   const c=$("confetti"), x=c.getContext("2d"); c.width=innerWidth; c.height=innerHeight;
@@ -609,6 +717,8 @@ function confetti(count=170, frames=240){
 }
 function miniBurst(){ confetti(60, 120); }
 window.addEventListener("beforeunload", e => { if (S && !S.done && !$("quiz").classList.contains("hidden")) { e.preventDefault(); e.returnValue=""; } });
+
+applyLang();
 })();
 </script>
 </body>

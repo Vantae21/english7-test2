@@ -24,6 +24,9 @@ a.card:hover{transform:translateY(-5px) rotate(-.6deg)}
 h3{font-family:"Baloo 2";margin:2px 0 4px;font-size:21px;line-height:1.2}
 .card small{color:var(--muted)}
 .soon{opacity:.6;pointer-events:none}
+.lang{display:inline-flex;background:#fff;border:2px solid var(--pink);border-radius:999px;padding:3px;margin-bottom:10px}
+.lang button{border:0;background:transparent;border-radius:999px;padding:5px 12px;font:700 13px Quicksand,sans-serif;color:var(--muted);cursor:pointer}
+.lang button.on{background:var(--coral-d);color:#fff}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 </style>
 </head>
@@ -32,20 +35,33 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
   <div class="avatar">KA</div>
   <span class="sig">Ms. Kim Anh's</span>
   <h1>IELTS Vocabulary Corner 🎀</h1>
-  <p class="lead">Mỗi ngày một chút, từ vựng sẽ thành của em. Chọn một bài để luyện nhé!</p>
+  <div class="lang"><button data-l="vi">🇻🇳 VI</button><button data-l="en">🇬🇧 EN</button></div>
+  <p class="lead" data-t="lead">Mỗi ngày một chút, từ vựng sẽ thành của em. Chọn một bài để luyện nhé!</p>
   <div class="grid">
     <a class="card" href="confusing-words-1/">
       <div class="ico">🌸</div><span class="tag">Unit 1</span>
       <h3>Confusing words &amp; false friends 1</h3>
-      <small>18 nhóm từ dễ nhầm · 3 bài luyện · đồng hồ &amp; chấm điểm</small>
+      <small data-t="c1">18 nhóm từ dễ nhầm · 3 bài luyện · đồng hồ &amp; chấm điểm</small>
     </a>
     <a class="card soon" href="#">
-      <div class="ico">🌷</div><span class="tag">Sắp ra mắt</span>
+      <div class="ico">🌷</div><span class="tag" data-t="soon">Sắp ra mắt</span>
       <h3>Confusing words &amp; false friends 2</h3>
-      <small>Cô đang chuẩn bị…</small>
+      <small data-t="c2">Cô đang chuẩn bị…</small>
     </a>
   </div>
-  <footer>Made with 💗 by Ms. Kim Anh</footer>
+  <footer>Made with 💗 by Ms. Kim Anh · <a href="teacher.html" style="color:inherit">👩‍🏫 <span data-t="teacher">Dành cho giáo viên</span></a></footer>
 </div>
+<script src="config.js"></script>
+<script src="tracker.js"></script>
+<script>
+(function(){
+  const T={vi:{lead:"Mỗi ngày một chút, từ vựng sẽ thành của em. Chọn một bài để luyện nhé!",c1:"18 nhóm từ dễ nhầm · 3 bài luyện · đồng hồ &amp; chấm điểm",soon:"Sắp ra mắt",c2:"Cô đang chuẩn bị…",teacher:"Dành cho giáo viên"},
+           en:{lead:"A little every day and the words become yours. Choose a lesson to practise!",c1:"18 confusing word groups · 3 practice sets · timer &amp; scoring",soon:"Coming soon",c2:"Being prepared…",teacher:"For teachers"}};
+  let L="vi"; try{L=localStorage.getItem("ka_lang")||"vi";}catch(e){}
+  function apply(){ document.documentElement.lang=L; document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=T[L][e.dataset.t]); document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L)); }
+  document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("ka_lang",L);}catch(e){}apply();});
+  apply(); KATrack.set({status:"Trang danh sách bài",lesson:""});
+})();
+</script>
 </body>
 </html>

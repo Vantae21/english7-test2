@@ -173,3 +173,25 @@ window.PAIRS = [
         ["Two police officers were ___ in a shooting last night.", "wounded"],
         ["She was badly ___ when she fell off her bike.", "injured"]] }
 ];
+
+// English explanations (shown when the student switches the interface to English)
+window.NOTES_EN = {
+  1: "<b>abroad</b> (adv): in or to a foreign country — go / study / work abroad.<br><b>aboard</b> (adv, prep): on or onto a ship, plane, train or bus — aboard the ship.",
+  2: "<b>action</b> (n): something you do to deal with a situation — take action.<br><b>activity</b> (n): things people do in general (hobbies, exercise, human or volcanic activity).",
+  3: "<b>advise</b> (v): to tell someone what you think they should do — advise sb to do / on sth / against sth.<br><b>advice</b> (n, uncountable): a suggestion — a piece of advice (NOT “an advice”).",
+  4: "<b>affect</b> (v): to have an influence on.<br><b>effect</b> (n): the result or influence — have a positive / negative effect on; come into effect.",
+  5: "<b>appreciable</b> (adj): large enough to be noticed — an appreciable difference / increase.<br><b>appreciative</b> (adj): grateful, showing enjoyment — be appreciative of sth; an appreciative audience.",
+  6: "<b>avoid</b> + noun / V-ing: to keep away from something or not do it.<br><b>prevent</b> sb/sth from V-ing: to stop something from happening.",
+  7: "<b>beside</b> (prep) = next to (position).<br><b>besides</b> (prep / adv) = in addition to / apart from; also, moreover.",
+  8: "<b>briefly</b> (adv): for a short time; in a few words.<br><b>shortly</b> (adv): soon; shortly before / after sth = a short time before / after.",
+  9: "<b>canal</b> (n): an artificial waterway built by people.<br><b>channel</b> (n): a TV station; a natural stretch of sea (the English Channel); a way of communicating.",
+  10: "<b>conscious</b> (adj): aware of sth (be conscious of); awake.<br><b>conscientious</b> (adj): careful and hard-working.",
+  11: "<b>considerable</b> (adj): large in amount or degree.<br><b>considerate</b> (adj): thoughtful about other people's feelings — considerate of / towards sb.",
+  12: "<b>continual</b> (adj): happening again and again, with breaks; often annoying — continual interruptions.<br><b>continuous</b> (adj): without stopping or breaks — continuous rain / process / line.",
+  13: "<b>control</b> (v): to have power over, manage or limit something.<br><b>inspect</b> (v): to look at something carefully to check quality or safety.",
+  14: "<b>criticism</b> (n): saying what is bad about someone or something.<br><b>objection</b> (n): a reason for not agreeing — have no objection to + noun / V-ing.",
+  15: "<b>damage</b> (n, uncountable): physical harm to things (buildings, cars…).<br><b>harm</b> (n): damage in general (health, environment) — do / cause harm; there's no harm in V-ing.<br><b>injury</b> (n): physical harm to a person's or animal's body.",
+  16: "<b>during</b> + noun: at some point in / throughout a period or event — during the night.<br><b>for</b> + length of time: for two weeks, for three years.<br><b>while</b> + clause / V-ing: at the same time as.",
+  17: "<b>however</b>: but (introduces a contrast).<br><b>moreover</b>: in addition (adds a similar point).",
+  18: "<b>injured</b> (adj): hurt in an accident, while playing sport, falling…<br><b>wounded</b> (adj): hurt by a weapon (gun, knife), especially in war or fighting."
+};
