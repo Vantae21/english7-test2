@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trò chơi từ vựng · Unit 5 Food and drink · English 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/e7.css">
+<style>
+.head{text-align:center;margin:8px 0 14px}
+.head h1{font-size:clamp(30px,6vw,46px);margin:2px 0}
+.head p{color:var(--muted);margin:4px 0 0}
+.gmenu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
+.gcard{position:relative;text-align:left;border:2.5px solid var(--line);background:#fff;border-radius:24px;padding:18px;box-shadow:var(--shadow);transition:.15s;color:var(--ink)}
+.gcard:hover{transform:translateY(-4px) rotate(-.5deg)}
+.gcard .ic{font-size:44px;display:inline-block;transition:.2s}
+.gcard:hover .ic{transform:scale(1.15) rotate(-10deg)}
+.gcard h3{margin:4px 0;font-size:21px}
+.gcard small{color:var(--muted);font-size:14px;display:block}
+.gcard .rec{position:absolute;top:14px;right:14px;font-size:12.5px;font-weight:800;background:#FFF3D6;color:#8A5A00;border-radius:999px;padding:3px 10px}
+.gcard:nth-child(7n+1){background:linear-gradient(160deg,#fff,#FFF0E6)}.gcard:nth-child(7n+2){background:linear-gradient(160deg,#fff,#EAF5FF)}.gcard:nth-child(7n+3){background:linear-gradient(160deg,#fff,#E8FAF2)}
+.gcard:nth-child(7n+4){background:linear-gradient(160deg,#fff,#F3EEFF)}.gcard:nth-child(7n+5){background:linear-gradient(160deg,#fff,#FFF8DC)}.gcard:nth-child(7n+6){background:linear-gradient(160deg,#fff,#FFEAF1)}.gcard:nth-child(7n+7){background:linear-gradient(160deg,#fff,#E9F7FF)}
+.namecard{max-width:620px;margin:0 auto}
+.stage{max-width:760px;margin:0 auto}
+.ghead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ghead h2{margin:0;font-size:26px;flex:1}
+.hud{display:flex;gap:8px;flex-wrap:wrap}
+.big{font-size:84px;line-height:1}
+/* match */
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mc{min-height:92px;border:2.5px solid var(--line);background:#fff;border-radius:18px;padding:8px;font-weight:700;font-size:16px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 4px 0 rgba(120,70,30,.08);transition:.15s}
+.mc .e{font-size:30px}
+.mc.sel{border-color:var(--sky);background:#EAF4FF;transform:scale(1.04)}
+.mc.bad{border-color:var(--no);background:var(--no-bg);animation:shake .35s}
+.mc.gone{transform:scale(0);opacity:0;pointer-events:none;transition:.35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* flash */
+.flash{perspective:1200px;max-width:420px;margin:0 auto}
+.fc{position:relative;height:300px;transition:transform .55s;transform-style:preserve-3d;cursor:pointer}
+.fc.on{transform:rotateY(180deg)}
+.fc>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;border:3px solid #FFD9B8;background:linear-gradient(160deg,#fff,#FFF2E3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px;text-align:center;box-shadow:0 8px 0 rgba(200,110,50,.15)}
+.fc .bk{transform:rotateY(180deg);background:linear-gradient(160deg,#fff,#E7F8F1);border-color:#B9EBD6}
+.fc .w{font-family:"Baloo 2";font-size:36px;line-height:1.1}
+.fc .ipa{color:var(--muted)}
+.fc .vi{font-size:26px;font-weight:800;color:var(--mint-d)}
+.say{border:0;background:var(--sky);color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;box-shadow:0 3px 0 #2878C7}
+.frow{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+/* quiz */
+.qcard{text-align:center;padding:26px 18px}
+.qcard .prompt{font-family:"Baloo 2";font-size:34px;line-height:1.15;margin:6px 0}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.qo{border:2.5px solid var(--line);background:#FFFDF9;border-radius:16px;padding:14px 10px;font-weight:700;font-size:17px;color:var(--ink);transition:.12s}
+.qo:hover{border-color:var(--mango)}
+.qo.right{border-color:var(--ok);background:var(--ok-bg)}.qo.wrong{border-color:var(--no);background:var(--no-bg);animation:shake .35s}
+.qo .e{font-size:30px;display:block}
+.pbar{height:10px;border-radius:99px;background:#F4E4D2;overflow:hidden;margin:6px 0 12px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--mango),var(--tomato));transition:width .3s}
+/* scramble */
+.slots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px 0}
+.sl{width:42px;height:50px;border-radius:12px;border:2.5px dashed #EBCFB5;display:grid;place-items:center;font-family:"Baloo 2";font-size:26px;background:#FFFCF7;text-transform:lowercase}
+.sl.f{border-style:solid;border-color:var(--sky);background:#EAF4FF;cursor:pointer}
+.sl.gap{border:0;background:none;width:16px}
+.slots.ok .sl.f{border-color:var(--ok);background:var(--ok-bg)}.slots.bad{animation:shake .35s}
+.letters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.lt{width:48px;height:52px;border:0;border-radius:14px;font-family:"Baloo 2";font-size:26px;background:var(--mango);color:#4A2C00;box-shadow:0 4px 0 var(--mango-d);transition:.1s}
+.lt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--mango-d)}
+.lt.used{visibility:hidden}
+/* tf */
+.tfcard{text-align:center;padding:30px 16px}
+.tfw{font-family:"Baloo 2";font-size:40px;line-height:1.1}
+.tfm{font-size:24px;font-weight:800;color:var(--mint-d);margin-top:8px}
+.tfb{display:flex;gap:14px;justify-content:center;margin-top:22px}
+.tfb button{width:130px;height:74px;border:0;border-radius:20px;font-size:34px;color:#fff;font-weight:800}
+.tfb .y{background:var(--ok);box-shadow:0 5px 0 #13774C}.tfb .n{background:var(--no);box-shadow:0 5px 0 #A92A4D}
+.flashok{animation:okp .3s}.flashno{animation:shake .35s}
+@keyframes okp{50%{transform:scale(1.05);background:var(--ok-bg)}}
+/* count */
+.baskets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.bk2{border:0;border-radius:22px;padding:16px 10px;font-weight:800;font-size:17px;color:#fff;line-height:1.3}
+.bk2 small{display:block;font-weight:600;font-size:13px;opacity:.9}
+.bk2.c{background:var(--sky);box-shadow:0 5px 0 #2878C7}.bk2.u{background:var(--grape);box-shadow:0 5px 0 #6248C2}
+.endcard{text-align:center;padding:28px 18px}
+.endcard .sc{font-family:"Baloo 2";font-size:54px;line-height:1;background:linear-gradient(90deg,var(--tomato),var(--berry));-webkit-background-clip:text;background-clip:text;color:transparent;margin:8px 0}
+.wlist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.wlist span{background:var(--no-bg);color:#9B1C3F;border-radius:999px;padding:4px 10px;font-size:14px;font-weight:700}
+.vocab-table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;font-size:15px}
+.vocab-table td,.vocab-table th{padding:8px 10px;border-bottom:1.5px solid var(--line);text-align:left}
+.vocab-table th{background:#FFF1E4}
+.vocab-table td:first-child{font-size:24px;width:44px;text-align:center}
+@media (max-width:560px){.mgrid{grid-template-columns:repeat(2,1fr)}.qopts{grid-template-columns:1fr}.fc{height:260px}.tfw{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="floaty" id="floaty"></div>
+<div class="topbar"><div class="in">
+  <a class="back" href="./" id="backBtn">⬅ <span>Unit 5</span></a>
+  <div class="ttl" id="ttl">🎮 Trò chơi từ vựng</div>
+  <button class="iconbtn" id="snd" title="Âm thanh">🔊</button>
+</div></div>
+
+<div class="wrap">
+  <section id="menu">
+    <div class="head"><div class="kicker">English 7 · Unit 5 · Food and drink</div><h1>🎮 Game Kitchen</h1><p>Chọn một trò chơi để ôn 50 từ vựng Unit 5. Ai lập kỷ lục mới nào? 🏆</p></div>
+    <div class="card namecard" id="nameCard">
+      <b>👋 Tên của em (họ tên + lớp)</b>
+      <div class="namebox" style="margin-top:8px"><input id="name" placeholder="Ví dụ: Nguyễn Minh An – 7A" maxlength="60"></div>
+    </div>
+    <div class="gmenu" id="gmenu"></div>
+    <h2 style="margin:30px 0 10px">📋 Bảng từ vựng Unit 5</h2>
+    <div class="card" style="padding:6px;overflow-x:auto"><table class="vocab-table" id="vt"></table></div>
+  </section>
+  <section id="stage" class="stage hidden"></section>
+  <footer class="ft">Made with 🧡 by <span class="sig" style="font-size:20px">Ms. Kim Anh</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/tracker.js"></script>
+<script src="../assets/sound.js"></script>
+<script src="data/vocab.js"></script>
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sfx = n => window.SFX && SFX.play(n);
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("on"),2200); }
+const W = E7_VOCAB.map(r => ({ w:r[0], pos:r[1], ipa:r[2], vi:r[3], e:r[4], cu:r[5] }));
+const LESSON = E7_LESSON.name;
+const FOODS = ["🍜","🥖","🍳","🥟","🍉","🥤","🍤","🍋","🥕","🍚","🧁","🍵","🥞","🍗"];
+for (let i=0;i<12;i++){ const s=document.createElement("span"); s.textContent=FOODS[i]; s.style.left=(Math.random()*96)+"%"; s.style.animationDelay=(-Math.random()*18)+"s"; s.style.animationDuration=(14+Math.random()*10)+"s"; $("floaty").appendChild(s); }
+$("snd").textContent = window.SFX && !SFX.on ? "🔇" : "🔊";
+$("snd").onclick = () => { SFX.toggle(); $("snd").textContent = SFX.on ? "🔊" : "🔇"; if (SFX.on) sfx("pop"); };
+
+/* text-to-speech */
+let VOICE = null;
+function loadVoice(){ const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || []; VOICE = vs.find(v=>/en-GB/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null; }
+if (window.speechSynthesis){ loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+function speak(t){ if (!window.speechSynthesis) { toast("Thiết bị chưa hỗ trợ đọc phát âm 😢"); return; } speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = VOICE ? VOICE.lang : "en-GB"; if (VOICE) u.voice = VOICE; u.rate = .85; speechSynthesis.speak(u); }
+
+/* name */
+try { $("name").value = localStorage.getItem("ka_name") || ""; } catch(e){}
+function getName(){ const v = $("name").value.trim(); if (v.length >= 2) { try { localStorage.setItem("ka_name", v); } catch(e){} } return v; }
+const rec = (k, v, better) => { const key = "e7g_"+k; let old = null; try { old = localStorage.getItem(key); } catch(e){} if (v != null && (old == null || better(v, +old))) { try { localStorage.setItem(key, v); } catch(e){} return true; } return false; };
+const getRec = k => { try { return localStorage.getItem("e7g_"+k); } catch(e){ return null; } };
+
+const GAMES = [
+  { k:"match", ic:"🧩", name:"Ghép thẻ", d:"Ghép từ với nghĩa nhanh nhất có thể. Ghép sai bị cộng 2 giây!", rec:v=>"⏱ "+v+"s" },
+  { k:"flash", ic:"📒", name:"Thẻ ghi nhớ", d:"Lật thẻ, nghe phát âm, đánh dấu từ đã thuộc.", rec:null },
+  { k:"quiz",  ic:"✅", name:"Chọn nghĩa", d:"10 câu trắc nghiệm hai chiều Anh ⇄ Việt. Câu sai sẽ quay lại!", rec:v=>"⭐ "+v+"/10" },
+  { k:"spell", ic:"🔤", name:"Xếp chữ", d:"Xếp các chữ cái thành từ đúng. Có gợi ý từng chữ.", rec:v=>"⭐ "+v+" điểm" },
+  { k:"listen",ic:"🎧", name:"Nghe & chọn", d:"Nghe phát âm rồi chọn đúng từ em nghe được.", rec:v=>"⭐ "+v+"/10" },
+  { k:"tf",    ic:"⚡", name:"Đúng hay Sai", d:"60 giây! Từ và nghĩa có khớp không? Combo càng dài điểm càng cao.", rec:v=>"🔥 "+v+" điểm" },
+  { k:"count", ic:"🧺", name:"Đếm được hay không?", d:"Phân loại danh từ đếm được (a/an, many) và không đếm được (much).", rec:v=>"⭐ "+v+"/20" }
+];
+const GNAME = Object.fromEntries(GAMES.map(g => [g.k, g.name]));
+function menu(){
+  $("stage").classList.add("hidden"); $("menu").classList.remove("hidden"); $("ttl").textContent = "🎮 Trò chơi từ vựng"; $("backBtn").href = "./"; $("backBtn").onclick = null;
+  if (window.speechSynthesis) speechSynthesis.cancel(); clearInterval(TIMER);
+  $("gmenu").innerHTML = GAMES.map(g => { const r = getRec(g.k); return `<button class="gcard" data-k="${g.k}"><span class="ic">${g.ic}</span><h3>${g.name}</h3><small>${g.d}</small>${r!=null&&g.rec?`<span class="rec">🏆 ${g.rec(r)}</span>`:""}</button>`; }).join("");
+  $("gmenu").querySelectorAll(".gcard").forEach(b => b.onclick = () => startGame(b.dataset.k));
+  KATrack.set({ lesson: LESSON, status: "Trang trò chơi Unit 5" });
+}
+$("vt").innerHTML = `<tr><th></th><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th><th></th></tr>` + W.map((x,i) => `<tr><td>${x.e}</td><td><b>${esc(x.w)}</b> <small style="color:var(--muted)">(${x.pos})</small></td><td style="color:var(--muted)">${x.ipa}</td><td>${esc(x.vi)}</td><td><button class="iconbtn" data-s="${i}" title="Nghe">🔊</button></td></tr>`).join("");
+$("vt").querySelectorAll("[data-s]").forEach(b => b.onclick = () => speak(W[+b.dataset.s].w));
+
+let TIMER = null;
+function startGame(k){
+  if (KATrack.enabled && getName().length < 2) { toast("Em nhập họ tên (và lớp) trước khi chơi nhé!"); $("name").focus(); sfx("wrong"); return; }
+  getName();
+  $("menu").classList.add("hidden"); $("stage").classList.remove("hidden"); window.scrollTo(0,0);
+  $("ttl").textContent = GAMES.find(g=>g.k===k).ic + " " + GNAME[k];
+  $("backBtn").href = "#"; $("backBtn").onclick = e => { e.preventDefault(); menu(); };
+  KATrack.set({ lesson: LESSON, status: "Đang chơi: " + GNAME[k] }); KATrack.send("ping");
+  sfx("start"); ({ match, flash, quiz, spell, listen, tf, count })[k]();
+}
+function head(title, hud){ return `<div class="ghead"><h2>${title}</h2><div class="hud">${hud||""}</div></div>`; }
+function finish(k, scoreTxt, detail, raw, words, newRec, wrongWords){
+  clearInterval(TIMER);
+  KATrack.send("game", { game: GNAME[k], result: detail, score: raw, pairs: (words||[]).map(x=>x.w||x) });
+  const great = newRec || raw >= 8;
+  $("stage").innerHTML = `<div class="card endcard"><div class="big">${great?"🏆":"🎉"}</div><div class="kicker">${GNAME[k]}</div><div class="sc">${scoreTxt}</div>
+    <p style="margin:4px 0">${detail}</p>${newRec?`<p style="color:var(--tomato-d);font-weight:800">🎊 Kỷ lục mới!</p>`:""}
+    ${wrongWords && wrongWords.length ? `<p style="margin-top:14px"><b>Từ cần ôn lại:</b></p><div class="wlist">${wrongWords.map(x=>`<span>${x.e||""} ${esc(x.w)} – ${esc(x.vi)}</span>`).join("")}</div>`:""}
+    <div class="frow"><button class="btn" id="again">🔄 Chơi lại</button><button class="btn ghost" id="toMenu">🎮 Trò khác</button></div>
+    ${KATrack.enabled?`<p style="color:var(--ok);font-size:13px;margin-top:12px">✅ Kết quả đã gửi cho cô.</p>`:""}</div>`;
+  $("again").onclick = () => startGame(k); $("toMenu").onclick = menu;
+  if (great) { sfx("fanfare"); confetti(); } else sfx("soft");
+}
+function confetti(){ const E=["🎉","⭐","🍜","🍉","🧁","🥟","✨"]; for (let i=0;i<40;i++){ const c=document.createElement("div"); c.className="confetti"; c.textContent=E[i%E.length]; c.style.left=Math.random()*100+"vw"; c.style.animationDuration=(2+Math.random()*2.5)+"s"; c.style.animationDelay=Math.random()*.6+"s"; document.body.appendChild(c); setTimeout(()=>c.remove(),5000); } }
+
+/* 1. MATCH */
+function match(){
+  const set = pick(W, 6); let t0 = Date.now(), pen = 0, left = 6, sel = null, wrong = 0;
+  const cards = shuffle([...set.map((x,i)=>({i, h:`<span class="e">${x.e}</span>${esc(x.w)}`})), ...set.map((x,i)=>({i, h:esc(x.vi), vi:1}))]);
+  $("stage").innerHTML = head("🧩 Ghép thẻ", `<span class="pill" id="mt">⏱ 0.0s</span><span class="pill">❌ <b id="mw">0</b></span>`) + `<div class="mgrid">${cards.map((c,j)=>`<button class="mc" data-j="${j}">${c.h}</button>`).join("")}</div>`;
+  TIMER = setInterval(()=>{ $("mt").textContent = "⏱ " + ((Date.now()-t0)/1000 + pen).toFixed(1) + "s"; }, 100);
+  $("stage").querySelectorAll(".mc").forEach(b => b.onclick = () => {
+    const c = cards[+b.dataset.j]; if (b.classList.contains("gone")) return;
+    if (!sel) { sel = b; b.classList.add("sel"); sfx("click"); if (!c.vi) speak(set[c.i].w); return; }
+    if (sel === b) { b.classList.remove("sel"); sel = null; return; }
+    const c0 = cards[+sel.dataset.j];
+    if (c0.i === c.i && c0.vi !== c.vi) { sfx("correct"); [sel,b].forEach(x=>{ x.classList.remove("sel"); x.classList.add("gone"); }); sel = null;
+      if (--left === 0) { const t = +(((Date.now()-t0)/1000)+pen).toFixed(1); const nr = rec("match", t, (a,b)=>a<b); finish("match", t+" giây", `6 cặp · ${t}s · sai ${wrong}`, Math.max(0, 10 - Math.floor(t/10)), set, nr); } }
+    else { sfx("wrong"); pen += 2; wrong++; $("mw").textContent = wrong; const s0 = sel; [s0,b].forEach(x=>x.classList.add("bad")); setTimeout(()=>[s0,b].forEach(x=>x.classList.remove("bad","sel")), 400); sel = null; }
+  });
+}
+
+/* 2. FLASHCARDS */
+function flash(){
+  let deck = shuffle(W), i = 0, known = new Set(), round = 1;
+  const draw = () => {
+    if (i >= deck.length) {
+      const unk = deck.filter(x => !known.has(x.w));
+      if (!unk.length) { finish("flash", `${known.size}/${W.length} từ`, `Thẻ ghi nhớ: đã thuộc ${known.size}/${W.length} từ (${round} vòng)`, 10, W, false); return; }
+      $("stage").innerHTML = head("📒 Thẻ ghi nhớ") + `<div class="card endcard"><div class="big">📚</div><h3>Hết vòng ${round}!</h3><p>Em đã thuộc <b>${known.size}</b> từ. Còn <b>${unk.length}</b> từ chưa thuộc.</p><div class="frow"><button class="btn" id="fAgain">🔁 Ôn lại ${unk.length} từ chưa thuộc</button><button class="btn ghost" id="fEnd">✅ Kết thúc</button></div></div>`;
+      $("fAgain").onclick = () => { deck = shuffle(unk); i = 0; round++; draw(); };
+      $("fEnd").onclick = () => finish("flash", `${known.size}/${W.length} từ`, `Thẻ ghi nhớ: đã thuộc ${known.size}/${W.length} từ`, Math.round(known.size/W.length*10), [...known], false, unk);
+      return; }
+    const x = deck[i];
+    $("stage").innerHTML = head("📒 Thẻ ghi nhớ", `<span class="pill">🃏 ${i+1}/${deck.length}</span><span class="pill">✅ ${known.size}</span>`) +
+      `<div class="pbar"><i style="width:${i/deck.length*100}%"></i></div><div class="flash"><div class="fc" id="fc">
+        <div><div class="big">${x.e}</div><div class="w">${esc(x.w)}</div><div class="ipa">${x.ipa} · ${x.pos}</div><button class="say" id="say1">🔊 Nghe</button><small style="color:var(--muted)">Chạm vào thẻ để lật</small></div>
+        <div class="bk"><div class="big" style="font-size:60px">${x.e}</div><div class="vi">${esc(x.vi)}</div><div class="w" style="font-size:24px">${esc(x.w)}</div>${x.cu?`<small>${x.cu==="C"?"Danh từ đếm được → a/an, many":"Danh từ không đếm được → much, some"}</small>`:""}</div></div></div>
+      <div class="frow"><button class="btn ghost" id="no">😕 Chưa thuộc</button><button class="btn mint" id="yes">😎 Đã thuộc</button></div>`;
+    $("fc").onclick = e => { if (e.target.id === "say1") return; $("fc").classList.toggle("on"); sfx("flip"); };
+    $("say1").onclick = e => { e.stopPropagation(); speak(x.w); };
+    $("yes").onclick = () => { known.add(x.w); sfx("correct"); i++; draw(); };
+    $("no").onclick = () => { sfx("pop"); i++; draw(); };
+    setTimeout(()=>speak(x.w), 250);
+  }; draw();
+}
+
+/* 3. QUIZ */
+function quiz(){
+  const base = pick(W, 10); let queue = base.map(x => ({ x, dir: Math.random() < .5 ? "ev" : (x.e && Math.random()<.5 ? "pic" : "ve") })), n = 0, firstOk = 0, seen = new Set(), wrongW = [];
+  const ask = () => {
+    if (!queue.length) { const nr = rec("quiz", firstOk, (a,b)=>a>b); finish("quiz", firstOk+"/10", `Chọn nghĩa: đúng ngay lần đầu ${firstOk}/10`, firstOk, base, nr, wrongW); return; }
+    const it = queue.shift(), x = it.x, opts = shuffle([x, ...pick(W.filter(y => y.w !== x.w && y.vi !== x.vi), 3)]);
+    const prompt = it.dir === "ev" ? `${esc(x.w)}` : it.dir === "pic" ? `<span class="big">${x.e}</span>` : esc(x.vi);
+    const sub = it.dir === "ev" ? "nghĩa là gì?" : "là từ nào?";
+    $("stage").innerHTML = head("✅ Chọn nghĩa", `<span class="pill">⭐ ${firstOk}</span><span class="pill">📝 ${Math.min(seen.size+1,10)}/10</span>`) + `<div class="pbar"><i style="width:${seen.size*10}%"></i></div>
+      <div class="card qcard"><div class="prompt">${prompt}</div><div style="color:var(--muted)">${sub}</div><div class="qopts">${opts.map((o,j)=>`<button class="qo" data-j="${j}">${it.dir==="ev"?esc(o.vi):esc(o.w)}</button>`).join("")}</div></div>`;
+    if (it.dir === "ev") speak(x.w);
+    $("stage").querySelectorAll(".qo").forEach(b => b.onclick = () => {
+      const o = opts[+b.dataset.j], first = !seen.has(x.w); seen.add(x.w);
+      $("stage").querySelectorAll(".qo").forEach(z => z.disabled = true);
+      if (o.w === x.w) { b.classList.add("right"); sfx("correct"); if (first) firstOk++; if (it.dir!=="ev") speak(x.w); }
+      else { b.classList.add("wrong"); $("stage").querySelectorAll(".qo")[opts.indexOf(x)].classList.add("right"); sfx("wrong"); queue.push(it); if (first) wrongW.push(x); }
+      setTimeout(ask, o.w === x.w ? 800 : 1600);
+    });
+  }; ask();
+}
+
+/* 4. SPELL */
+function spell(){
+  const list = pick(W.filter(x => x.w.length <= 12), 8); let i = 0, score = 0, wrongW = [];
+  const next = () => {
+    if (i >= list.length) { const nr = rec("spell", score, (a,b)=>a>b); finish("spell", score+" điểm", `Xếp chữ: ${score} điểm / ${list.length*10}`, Math.round(score/list.length), list, nr, wrongW); return; }
+    const x = list[i], target = x.w.replace(/ /g,""), letters = shuffle(target.split("").map((c,j)=>({c,j})));
+    let built = [], hints = 0, miss = 0;
+    const draw = () => {
+      let k = 0; const slotHTML = x.w.split("").map(ch => ch === " " ? `<span class="sl gap"></span>` : (() => { const b = built[k++]; return `<span class="sl ${b!==undefined?"f":""}" data-k="${k-1}">${b!==undefined?letters[b].c:""}</span>`; })()).join("");
+      $("stage").innerHTML = head("🔤 Xếp chữ", `<span class="pill">⭐ ${score}</span><span class="pill">📝 ${i+1}/${list.length}</span>`) +
+        `<div class="card qcard"><div class="big">${x.e}</div><div style="font-size:20px;font-weight:800;color:var(--mint-d)">${esc(x.vi)}</div>
+        <div class="slots" id="slots">${slotHTML}</div><div class="letters">${letters.map((l,j)=>`<button class="lt ${built.includes(j)?"used":""}" data-j="${j}">${l.c}</button>`).join("")}</div>
+        <div class="frow"><button class="btn sm ghost" id="hint">💡 Gợi ý (−3)</button><button class="btn sm ghost" id="sayw">🔊 Nghe</button><button class="btn sm ghost" id="skip">⏭ Bỏ qua</button></div></div>`;
+      $("stage").querySelectorAll(".lt").forEach(b => b.onclick = () => { built.push(+b.dataset.j); sfx("pop"); check(); });
+      $("stage").querySelectorAll(".sl.f").forEach(s => s.onclick = () => { built = built.slice(0, +s.dataset.k); sfx("click"); draw(); });
+      $("hint").onclick = () => { let p = 0; while (p < built.length && letters[built[p]].c === target[p]) p++; built = built.slice(0,p); const j = letters.findIndex((l,jj)=>l.c===target[p] && !built.includes(jj)); if (j>=0){ built.push(j); hints++; sfx("flip"); check(); } };
+      $("sayw").onclick = () => speak(x.w);
+      $("skip").onclick = () => { wrongW.push(x); i++; sfx("wrong"); next(); };
+    };
+    const check = () => { draw(); if (built.length < target.length) return;
+      const got = built.map(j=>letters[j].c).join("");
+      if (got === target) { const pts = Math.max(1, 10 - hints*3 - miss); score += pts; $("slots").classList.add("ok"); sfx("correct"); speak(x.w); if (hints||miss) wrongW.push(x); setTimeout(()=>{ i++; next(); }, 1100); }
+      else { miss++; $("slots").classList.add("bad"); sfx("wrong"); setTimeout(()=>{ built = []; draw(); }, 600); } };
+    draw();
+  }; next();
+}
+
+/* 5. LISTEN */
+function listen(){
+  if (!window.speechSynthesis) { toast("Thiết bị chưa hỗ trợ phát âm. Em thử trên Chrome nhé!"); }
+  const list = pick(W, 10); let i = 0, ok = 0, wrongW = [];
+  const ask = () => {
+    if (i >= list.length) { const nr = rec("listen", ok, (a,b)=>a>b); finish("listen", ok+"/10", `Nghe & chọn: đúng ${ok}/10`, ok, list, nr, wrongW); return; }
+    const x = list[i], opts = shuffle([x, ...pick(W.filter(y => y.w !== x.w), 3)]);
+    $("stage").innerHTML = head("🎧 Nghe & chọn", `<span class="pill">⭐ ${ok}</span><span class="pill">📝 ${i+1}/10</span>`) + `<div class="pbar"><i style="width:${i*10}%"></i></div>
+      <div class="card qcard"><button class="btn mango" id="play" style="font-size:22px;padding:18px 28px">🔊 Nghe lại</button><p style="color:var(--muted)">Em nghe được từ nào?</p>
+      <div class="qopts">${opts.map((o,j)=>`<button class="qo" data-j="${j}"><span class="e">${o.e}</span>${esc(o.w)}</button>`).join("")}</div></div>`;
+    $("play").onclick = () => speak(x.w); setTimeout(()=>speak(x.w), 350);
+    $("stage").querySelectorAll(".qo").forEach(b => b.onclick = () => {
+      $("stage").querySelectorAll(".qo").forEach(z => z.disabled = true); const o = opts[+b.dataset.j];
+      if (o === x) { b.classList.add("right"); ok++; sfx("correct"); } else { b.classList.add("wrong"); $("stage").querySelectorAll(".qo")[opts.indexOf(x)].classList.add("right"); sfx("wrong"); wrongW.push(x); }
+      toast(x.e + " " + x.w + " = " + x.vi); i++; setTimeout(ask, 1500);
+    });
+  }; ask();
+}
+
+/* 6. TRUE / FALSE 60s */
+function tf(){
+  let score = 0, combo = 0, best = 0, n = 0, okN = 0, end = Date.now() + 60000, cur = null, seen = [];
+  $("stage").innerHTML = head("⚡ Đúng hay Sai", `<span class="pill" id="tt">⏱ 60</span><span class="pill">🔥 <b id="tc">0</b></span><span class="pill">⭐ <b id="ts">0</b></span>`) +
+    `<div class="card tfcard" id="tcard"><div style="font-size:54px" id="te"></div><div class="tfw" id="tw"></div><div class="tfm" id="tm"></div><div class="tfb"><button class="n" id="bn">✘</button><button class="y" id="by">✔</button></div><p style="color:var(--muted);font-size:13px;margin-top:14px">Phím tắt: ← Sai · → Đúng</p></div>`;
+  const nxt = () => { const x = W[Math.floor(Math.random()*W.length)], truth = Math.random() < .5; const m = truth ? x : W.filter(y=>y.vi!==x.vi)[Math.floor(Math.random()*(W.length-1))];
+    cur = { x, truth }; seen.push(x); $("te").textContent = x.e; $("tw").textContent = x.w; $("tm").textContent = "= " + m.vi; };
+  const ans = v => { if (!cur) return; n++; const c = $("tcard"); c.classList.remove("flashok","flashno"); void c.offsetWidth;
+    if (v === cur.truth) { okN++; combo++; best = Math.max(best, combo); score += 10 + Math.min(combo,10)*2; sfx(combo%5===0?"streak":"correct"); c.classList.add("flashok"); }
+    else { combo = 0; sfx("wrong"); c.classList.add("flashno"); }
+    $("tc").textContent = combo; $("ts").textContent = score; nxt(); };
+  $("by").onclick = () => ans(true); $("bn").onclick = () => ans(false);
+  const key = e => { if (e.key === "ArrowRight") ans(true); if (e.key === "ArrowLeft") ans(false); };
+  document.addEventListener("keydown", key);
+  nxt();
+  TIMER = setInterval(() => { const l = Math.ceil((end - Date.now())/1000); $("tt") && ($("tt").textContent = "⏱ " + Math.max(0,l)); if (l <= 5 && l > 0) sfx("tick");
+    if (l <= 0) { clearInterval(TIMER); document.removeEventListener("keydown", key); sfx("timeup"); const nr = rec("tf", score, (a,b)=>a>b);
+      finish("tf", score + " điểm", `Đúng hay Sai: ${okN}/${n} câu đúng · combo ${best}`, Math.min(10, Math.round(okN/Math.max(n,1)*10)), [...new Set(seen)].slice(0,30), nr); } }, 250);
+}
+
+/* 7. COUNTABLE / UNCOUNTABLE */
+function count(){
+  const items = shuffle([...pick(E7_COUNT.C, 10).map(w=>({w,c:"C"})), ...pick(E7_COUNT.U, 10).map(w=>({w,c:"U"}))]); let i = 0, ok = 0, wrongW = [];
+  const EMO = Object.fromEntries(W.map(x=>[x.w, x.e])); Object.assign(EMO, {apple:"🍎",egg:"🥚",banana:"🍌",sausage:"🌭",tomato:"🍅",orange:"🍊",sandwich:"🥪",carrot:"🥕",bottle:"🍾",potato:"🥔",bowl:"🥣",noodle:"🍜",bread:"🍞",meat:"🍖",cheese:"🧀",oil:"🫒"});
+  const ask = () => {
+    if (i >= items.length) { const nr = rec("count", ok, (a,b)=>a>b); finish("count", ok+"/20", `Đếm được hay không: đúng ${ok}/20`, Math.round(ok/2), items.map(x=>x.w), nr, wrongW); return; }
+    const x = items[i];
+    $("stage").innerHTML = head("🧺 Đếm được hay không?", `<span class="pill">⭐ ${ok}</span><span class="pill">📝 ${i+1}/20</span>`) + `<div class="pbar"><i style="width:${i*5}%"></i></div>
+      <div class="card qcard"><div class="big">${EMO[x.w]||"🍽️"}</div><div class="prompt">${esc(x.w)}</div>
+      <div class="baskets"><button class="bk2 c" id="bc">🔢 Đếm được<small>a / an · many · số nhiều</small></button><button class="bk2 u" id="bu">💧 Không đếm được<small>much · some · không có số nhiều</small></button></div></div>`;
+    const go = v => { $("bc").disabled = $("bu").disabled = true; const right = v === x.c;
+      if (right) { ok++; sfx("correct"); toast("✅ " + (x.c==="C" ? `a/an ${x.w} · many ${x.w}s` : `much ${x.w} · some ${x.w}`)); }
+      else { sfx("wrong"); wrongW.push({ w:x.w, vi: x.c==="C"?"đếm được":"không đếm được", e:EMO[x.w] }); toast("❌ " + x.w + (x.c==="C" ? " là danh từ ĐẾM ĐƯỢC" : " là danh từ KHÔNG đếm được")); }
+      i++; setTimeout(ask, right ? 900 : 1700); };
+    $("bc").onclick = () => go("C"); $("bu").onclick = () => go("U");
+  }; ask();
+}
+
+menu();
+const q = new URLSearchParams(location.search).get("g"); if (q && GNAME[q] && (getName() || !KATrack.enabled)) startGame(q);
+})();
+</script>
+</body>
+</html>

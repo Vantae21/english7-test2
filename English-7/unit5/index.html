@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5 · Food and drink · English 7 · Ms. Kim Anh</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/e7.css">
+<style>
+.hero{position:relative;border-radius:30px;padding:28px 24px 26px;color:#fff;overflow:hidden;margin-top:6px;
+  background:linear-gradient(135deg,#FF8A4C 0%,#FF5E62 55%,#E5487A 100%);box-shadow:0 10px 0 rgba(200,70,60,.25)}
+.hero h1{font-size:clamp(34px,7vw,56px);margin:4px 0 2px;text-shadow:0 3px 0 rgba(0,0,0,.12)}
+.hero .unit{display:inline-block;background:#fff;color:var(--tomato-d);font-family:"Baloo 2";font-weight:800;border-radius:12px;padding:2px 12px;font-size:18px;transform:rotate(-3deg)}
+.hero p{margin:6px 0 0;max-width:480px;font-size:16px;opacity:.95}
+.hero .plate{position:absolute;right:-10px;bottom:-18px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:96px;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .orbit span{position:absolute;font-size:30px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.hero .sig{color:#FFF1D6;font-size:24px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.stats .pill{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.5);color:#fff}
+.namechip{margin-top:12px;font-size:14px;opacity:.95}
+h2.sec{display:flex;align-items:center;gap:10px;font-size:26px;margin:30px 0 12px}
+h2.sec small{font-family:Quicksand;font-size:14px;color:var(--muted);font-weight:700}
+h2.sec .theo{margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{position:relative;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:#fff;border-radius:24px;padding:18px 18px 16px;border:2.5px solid var(--line);box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s;overflow:hidden}
+.tile:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 10px 0 rgba(120,70,30,.12)}
+.tile .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:32px;background:var(--bg,#FFF1E4);margin-bottom:6px;transition:transform .2s}
+.tile:hover .ic{transform:scale(1.12) rotate(-8deg)}
+.tile h3{margin:0;font-size:20px}
+.tile small{color:var(--muted);font-size:14px}
+.tile .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tile .meta span{font-size:12.5px;font-weight:700;background:#FFF6EB;border-radius:999px;padding:3px 9px;color:#8A5A2B}
+.tile .best{position:absolute;top:14px;right:14px;font-weight:800;font-size:13px;background:var(--ok-bg);color:var(--ok);border-radius:999px;padding:3px 10px}
+.tile .go{position:absolute;right:16px;bottom:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tomato);color:#fff;font-weight:800;transition:.15s}
+.tile:hover .go{transform:translateX(4px)}
+.feature{grid-column:1/-1;flex-direction:row;align-items:center;gap:16px;background:linear-gradient(120deg,#FFF6D8,#FFE6F0);border-color:#FFD9A8}
+.feature .ic{width:84px;height:84px;font-size:48px;background:#fff;flex:none}
+.feature .gm{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.feature .gm span{background:#fff;border-radius:12px;padding:4px 10px;font-size:13px;font-weight:700;border:2px solid #FFE1B8}
+.c-gram .ic{--bg:#E8F3FF}.c-skill .ic{--bg:#E6FAF2}.c-listen .ic{--bg:#F1ECFF}.c-test .ic{--bg:#FFE9EC}.c-vocab .ic{--bg:#FFF4D6}
+@media (max-width:560px){.feature{flex-direction:column;align-items:flex-start}.hero .plate{width:130px;height:130px;font-size:64px}}
+</style>
+</head>
+<body>
+<div class="floaty" id="floaty"></div>
+<div class="topbar"><div class="in">
+  <a class="back" href="../">⬅ <span>English 7</span></a>
+  <div class="ttl">🍜 Unit 5 · Food and drink</div>
+  <button class="iconbtn" id="snd" title="Âm thanh">🔊</button>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="plate">🍲</div>
+    <div class="orbit"><span style="right:190px;top:18px">🥢</span><span style="right:30px;top:14px;animation-delay:-1s">🍋</span><span style="right:200px;bottom:20px;animation-delay:-2s">🥟</span></div>
+    <span class="unit">UNIT 5</span>
+    <h1>Food and drink</h1>
+    <span class="sig">Ms. Kim Anh's kitchen</span>
+    <p>Học từ vựng món ăn, luyện <b>a / an / some / any</b>, <b>much / many / a lot of</b>, đọc – nghe – viết và thử sức với đề kiểm tra. Chọn một món để bắt đầu nhé! 😋</p>
+    <div class="stats"><span class="pill">🍽️ <span id="nSets"></span> bài</span><span class="pill">🎮 7 trò chơi</span><span class="pill">⭐ Đã làm <span id="nDone">0</span></span></div>
+    <div class="namechip" id="hello"></div>
+  </div>
+
+  <h2 class="sec">🎮 Vocabulary <small>· 50 từ vựng SGK</small></h2>
+  <div class="grid" id="g-vocab">
+    <a class="tile feature" href="games.html">
+      <div class="ic">🎮</div>
+      <div><h3>Trò chơi ôn từ vựng</h3><small>Vừa chơi vừa nhớ 50 từ vựng Unit 5 – có âm thanh, tính điểm, lưu kỷ lục!</small>
+        <div class="gm"><span>🧩 Ghép thẻ</span><span>📒 Thẻ ghi nhớ</span><span>✅ Chọn nghĩa</span><span>🔤 Xếp chữ</span><span>🎧 Nghe & chọn</span><span>⚡ Đúng / Sai</span><span>🧺 Đếm được?</span></div></div>
+      <span class="go">➜</span>
+    </a>
+  </div>
+
+  <h2 class="sec">✏️ Grammar <small>· a/an · some/any · much/many · a lot of</small><button class="btn sm ghost theo" id="theo">📘 Lý thuyết</button></h2>
+  <div class="grid" id="g-grammar"></div>
+
+  <h2 class="sec">📖 Reading · Writing · Sắp xếp</h2>
+  <div class="grid" id="g-skill"></div>
+
+  <h2 class="sec">🎧 Listening <small>· audio 5 phần</small></h2>
+  <div class="grid" id="g-listening"></div>
+
+  <h2 class="sec">🏆 Test <small>· đề luyện như đề kiểm tra</small></h2>
+  <div class="grid" id="g-test"></div>
+
+  <footer class="ft">Made with 🧡 by <span class="sig" style="font-size:20px">Ms. Kim Anh</span></footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<style>.theory{font-size:15.5px;line-height:1.6}.theory h4{font-size:22px;margin:16px 0 8px;color:var(--tomato-d)}.theory table{border-collapse:collapse;width:100%;font-size:14.5px}.theory th,.theory td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.theory th{background:#FFF1E4}.modal{position:fixed;inset:0;background:rgba(59,42,32,.45);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto}.modal .card{max-width:720px;width:100%;position:relative}.modal .x{position:absolute;right:12px;top:12px}</style>
+<div class="modal hidden" id="thModal"><div class="card"><button class="iconbtn x" id="thX">✕</button><div class="theory" id="thBody"></div></div></div>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/tracker.js"></script>
+<script src="../assets/sound.js"></script>
+<script src="data/vocab.js"></script>
+<script src="data/sets-practice.js"></script>
+<script src="data/sets-tests.js"></script>
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const FOODS = ["🍜","🥖","🍳","🥟","🍉","🥤","🍤","🍋","🥕","🍚","🧁","🍵","🥞","🍗"];
+for (let i=0;i<12;i++){ const s=document.createElement("span"); s.textContent=FOODS[i]; s.style.left=(Math.random()*96)+"%"; s.style.animationDelay=(-Math.random()*18)+"s"; s.style.animationDuration=(14+Math.random()*10)+"s"; $("floaty").appendChild(s); }
+$("snd").textContent = window.SFX && !SFX.on ? "🔇" : "🔊";
+$("snd").onclick = () => { SFX.toggle(); $("snd").textContent = SFX.on ? "🔊" : "🔇"; if (SFX.on) SFX.play("pop"); };
+const groups = { vocab:"g-vocab", grammar:"g-grammar", writing:"g-skill", order:"g-skill", reading:"g-skill", listening:"g-listening", test:"g-test" };
+const cls = { vocab:"c-vocab", grammar:"c-gram", writing:"c-skill", order:"c-skill", reading:"c-skill", listening:"c-listen", test:"c-test" };
+const ORDER = ["v1","g1","g2","g3","g4","r1","r2","w1","s1","s2","l1","t2","t3"];
+let done = 0;
+ORDER.forEach(id => { const s = E7_SETS[id]; if (!s) return;
+  const n = s.sections.reduce((a, x) => a + x.items.length, 0);
+  let best = null; try { best = localStorage.getItem("e7_best_"+id); } catch(e){}
+  if (best != null) done++;
+  const a = document.createElement("a"); a.className = "tile " + cls[s.cat]; a.href = "quiz.html?id=" + id;
+  a.innerHTML = `<div class="ic">${s.icon}</div><h3>${s.title}</h3><small>${s.sub}</small><div class="meta"><span>📝 ${n} câu</span><span>⏱ ${s.time} phút</span>${s.exam?"<span>🏆 Như thi thật</span>":""}${s.theory?"<span>📘 Có lý thuyết</span>":""}</div>${best!=null?`<span class="best">⭐ ${best}/10</span>`:""}<span class="go">➜</span>`;
+  a.onmouseenter = () => window.SFX && SFX.play("tick");
+  $(groups[s.cat]).appendChild(a); });
+$("nSets").textContent = ORDER.length; $("nDone").textContent = done;
+let nm = ""; try { nm = localStorage.getItem("ka_name") || ""; } catch(e){}
+$("hello").textContent = nm ? "👋 Chào " + nm.split(/[-–]/)[0].trim() + "! Hôm nay mình học món gì nào?" : "";
+$("theo").onclick = () => { $("thBody").innerHTML = E7_THEORY.aan + E7_THEORY.much + E7_THEORY.how; $("thModal").classList.remove("hidden"); SFX.play("flip"); };
+$("thX").onclick = () => $("thModal").classList.add("hidden");
+$("thModal").onclick = e => { if (e.target.id === "thModal") $("thModal").classList.add("hidden"); };
+KATrack.set({ lesson: E7_LESSON.name, status: "Trang Unit 5" });
+})();
+</script>
+</body>
+</html>

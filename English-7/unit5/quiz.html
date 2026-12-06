@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5 · Food and drink · English 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/e7.css">
+<style>
+/* intro */
+.intro{text-align:center;margin-top:10px}
+.intro .big{font-size:76px;line-height:1;display:inline-block;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.intro h1{font-size:clamp(30px,6vw,44px);margin:8px 0 4px}
+.intro .sub{color:var(--muted);margin:0 0 18px}
+.facts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.facts .pill{font-size:15px}
+.startcard{max-width:560px;margin:0 auto;text-align:left}
+.startcard label.chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-size:15px;cursor:pointer}
+.startcard label.chk input{width:20px;height:20px;accent-color:var(--tomato);margin-top:2px;flex:none}
+.startcard .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.startcard .row .btn{flex:1}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* theory */
+.theory{font-size:15.5px;line-height:1.6}
+.theory h4{font-size:22px;margin:4px 0 10px;color:var(--tomato-d)}
+.theory table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14.5px;background:#fff;border-radius:14px;overflow:hidden}
+.theory th,.theory td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.theory th{background:#FFF1E4}
+.theory ul{padding-left:20px}
+.modal{position:fixed;inset:0;background:rgba(59,42,32,.45);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto}
+.modal .card{max-width:700px;width:100%;position:relative;animation:pop .25s}
+.modal .x{position:absolute;right:12px;top:12px}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+
+/* progress */
+.prog{position:sticky;top:58px;z-index:20;margin:0 -16px 12px;padding:8px 16px;background:rgba(255,248,238,.92);backdrop-filter:blur(8px)}
+.bar{height:12px;border-radius:99px;background:#F4E4D2;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--mango),var(--tomato),var(--berry));transition:width .35s}
+.bar b{position:absolute;top:-12px;font-size:22px;transition:left .35s;transform:translateX(-50%)}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.dots a{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:800;text-decoration:none;background:#fff;border:2px solid var(--line);color:var(--muted)}
+.dots a.done{background:#FFF0D6;border-color:var(--mango);color:#8A5A00}
+.dots a.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.dots a.no{background:var(--no-bg);border-color:var(--no);color:var(--no)}
+
+/* sections & questions */
+.sec{margin:20px 0 10px}
+.sec .inst{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(135deg,#FFE3D2,#FFF1DB);border-radius:18px;padding:12px 16px;font-weight:700;border:2px solid #FFD5BD}
+.sec .inst .part{background:var(--tomato);color:#fff;border-radius:10px;padding:2px 10px;font-family:"Baloo 2";white-space:nowrap}
+.passage{background:#FFFDF8;border:2px dashed #F3CDAF;border-radius:18px;padding:14px 18px;margin:12px 0;line-height:1.75;font-size:16.5px}
+.passage h4{margin:0 0 6px;font-size:20px;color:var(--tomato-d)}
+.passage p{margin:6px 0}
+.bl{display:inline-block;min-width:44px;text-align:center;background:#FFF0D6;border-bottom:2.5px solid var(--mango);border-radius:6px;padding:0 6px;color:#9A5B00}
+.bl.ans{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.opts4,.opts8{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:10px;font-size:15px}
+.opts8{grid-template-columns:repeat(4,1fr)}
+.opts4 span,.opts8 span{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 10px}
+.form{display:grid;gap:6px;max-width:460px}
+.form h4{text-align:center}
+.form div{display:flex;gap:10px;border-bottom:1.5px dashed var(--line);padding:4px 0}
+.form div span{min-width:150px;color:var(--muted)}
+audio{width:100%;margin:10px 0 2px}
+.audiobox{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 14px;margin:10px 0}
+.audiobox small{color:var(--muted)}
+
+.q{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin:12px 0;box-shadow:0 4px 0 rgba(120,70,30,.07);scroll-margin-top:150px;transition:border-color .2s}
+.q.ok{border-color:var(--ok)} .q.no{border-color:var(--no)}
+.qh{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.6}
+.qn{flex:none;min-width:34px;height:34px;border-radius:11px;background:var(--mango);color:#4A2C00;display:grid;place-items:center;font-family:"Baloo 2";font-size:17px;padding:0 6px}
+.qt{flex:1;min-width:0}
+.qt sup{color:var(--tomato-d);font-weight:800;font-size:11px}
+.qt .emo{font-size:62px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.opts.long{grid-template-columns:1fr}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;border:2.5px solid var(--line);background:#FFFDF9;border-radius:15px;padding:10px 12px;font-size:16px;font-weight:600;color:var(--ink);transition:.12s}
+.opt:hover{border-color:var(--mango);transform:translateY(-1px)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:9px;background:#F6E8D9;display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt.pick{border-color:var(--sky);background:#EAF4FF}.opt.pick .k{background:var(--sky);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--no);background:var(--no-bg)}.opt.wrong .k{background:var(--no);color:#fff}
+.opt.lock{pointer-events:none}
+.opts.img{grid-template-columns:repeat(3,1fr)}
+.opt.im{flex-direction:column;padding:8px}
+.opt.im img{width:100%;max-height:150px;aspect-ratio:4/3;object-fit:contain;border-radius:10px;background:#fff}
+.fillrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.fillrow input,.fillrow select{flex:1;min-width:160px;font:700 17px Quicksand,sans-serif;padding:11px 14px;border-radius:14px;border:2.5px solid var(--line);background:#FFFDF9;color:var(--ink)}
+.fillrow select{flex:0 0 auto;min-width:120px}
+.fillrow input:focus,.fillrow select:focus{outline:none;border-color:var(--sky)}
+.fillrow input.right,.fillrow select.right{border-color:var(--ok);background:var(--ok-bg)}
+.fillrow input.wrong,.fillrow select.wrong{border-color:var(--no);background:var(--no-bg)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.slot{min-height:54px;border:2.5px dashed #EBCFB5;border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;background:#FFFCF7;margin-top:10px}
+.slot.right{border-color:var(--ok);background:var(--ok-bg);border-style:solid}.slot.wrong{border-color:var(--no);background:var(--no-bg);border-style:solid}
+.tile{border:0;border-radius:12px;padding:8px 13px;font-weight:700;font-size:16px;background:#fff;color:var(--ink);box-shadow:0 3px 0 #EBD5BF,0 0 0 2px #F1DFCC inset;transition:.12s;animation:pop .2s}
+.tile:hover{transform:translateY(-2px)}
+.slot .tile{background:var(--sky);color:#fff;box-shadow:0 3px 0 #2878C7}
+.tile.used{visibility:hidden}
+.feedback{margin-top:10px;border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.55;animation:pop .2s}
+.feedback.ok{background:var(--ok-bg);color:#0E6D45}.feedback.no{background:var(--no-bg);color:#9B1C3F}
+.feedback b.lbl{display:block;font-family:"Baloo 2";font-size:17px}
+.sign{margin:12px auto 4px;max-width:300px;border:6px solid var(--sg);border-radius:18px;text-align:center;padding:14px;background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.sg-i{font-size:44px}.sg-t{font-family:"Baloo 2";font-size:22px;color:var(--sg);line-height:1.2;margin-top:4px}
+
+.submitbar{position:sticky;bottom:12px;z-index:25;display:flex;justify-content:center;margin-top:24px}
+.submitbar .btn{font-size:18px;padding:14px 30px;border-radius:999px}
+
+/* result */
+.result{text-align:center}
+.medal{font-size:84px;line-height:1;display:inline-block;animation:bob 2.4s infinite}
+.score{font-family:"Baloo 2";font-size:64px;line-height:1;margin:6px 0;background:linear-gradient(90deg,var(--tomato),var(--berry));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stars{font-size:34px;letter-spacing:4px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.rgrid div{background:#FFF7EC;border-radius:16px;padding:10px;border:2px solid var(--line)}
+.rgrid b{display:block;font-family:"Baloo 2";font-size:26px}
+.rgrid small{color:var(--muted)}
+.secbars{text-align:left;margin:10px 0}
+.secbars .r{display:flex;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.secbars .r span{flex:0 0 46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.secbars .r .bar{flex:1;height:10px}
+.rbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.msg{font-family:"Dancing Script",cursive;font-size:26px;color:var(--rose);margin:8px 0}
+.script{margin-top:10px;font-size:14.5px;line-height:1.6;background:#FFFCF5;border-radius:14px;padding:6px 14px;border:2px dashed var(--line)}
+.script summary{cursor:pointer;font-weight:800;color:var(--tomato-d)}
+@media (max-width:620px){.opts{grid-template-columns:1fr}.opts.img{grid-template-columns:repeat(3,1fr);gap:6px}.opt.im{padding:4px}.opt.im .k{width:24px;height:24px}.opts8{grid-template-columns:1fr 1fr}.opts4{grid-template-columns:1fr}.rgrid b{font-size:21px}.form div span{min-width:110px}}
+</style>
+</head>
+<body>
+<div class="floaty" id="floaty"></div>
+<div class="topbar"><div class="in">
+  <a class="back" href="./">⬅ <span>Unit 5</span></a>
+  <div class="ttl" id="ttl">Unit 5</div>
+  <span class="pill timer hidden" id="timer">⏱ 00:00</span>
+  <button class="iconbtn" id="snd" title="Âm thanh">🔊</button>
+</div></div>
+
+<div class="wrap">
+  <!-- INTRO -->
+  <section id="intro" class="intro">
+    <div class="big" id="iIcon">🍜</div>
+    <div class="kicker" id="iKick">English 7 · Unit 5 · Food and drink</div>
+    <h1 id="iTitle"></h1>
+    <p class="sub" id="iSub"></p>
+    <div class="facts"><span class="pill" id="fN"></span><span class="pill" id="fT"></span><span class="pill" id="fM"></span></div>
+    <div class="card startcard">
+      <b>👋 Tên của em (họ tên + lớp)</b>
+      <div class="namebox" style="margin-top:8px"><input id="name" placeholder="Ví dụ: Nguyễn Minh An – 7A" maxlength="60" autocomplete="name"></div>
+      <label class="chk"><input type="checkbox" id="instant"> <span><b>Kiểm tra ngay từng câu</b><br><small style="color:var(--muted)">Biết đúng / sai và xem giải thích ngay khi làm. Bỏ chọn để làm như bài kiểm tra thật (chỉ xem kết quả khi nộp).</small></span></label>
+      <div class="row"><button class="btn" id="go">🚀 Bắt đầu</button><button class="btn ghost hidden" id="thBtn">📘 Lý thuyết</button></div>
+      <p class="note hidden" id="trackNote">🔒 Tên và kết quả bài làm được gửi cho cô Kim Anh để theo dõi việc học.</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="prog"><div class="bar"><i id="pBar"></i><b id="pEmo">🥄</b></div><div class="dots" id="dots"></div></div>
+    <div id="paper"></div>
+    <div class="submitbar"><button class="btn mint" id="submit">📮 Nộp bài</button></div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="card result">
+      <div class="medal" id="rMedal">🏆</div>
+      <div class="kicker" id="rKick"></div>
+      <div class="score" id="rScore"></div>
+      <div class="stars" id="rStars"></div>
+      <div class="msg" id="rMsg"></div>
+      <div class="rgrid"><div><b id="rOk"></b><small>câu đúng</small></div><div><b id="rTime"></b><small>thời gian</small></div><div><b id="rTry"></b><small>lần làm</small></div></div>
+      <div class="secbars" id="rSecs"></div>
+      <p class="note hidden" id="sentOk" style="color:var(--ok);font-weight:700"></p>
+      <div class="rbtns">
+        <button class="btn" id="reWrong">🔁 Làm lại câu sai</button>
+        <button class="btn mango" id="reAll">🔄 Làm lại cả bài</button>
+        <button class="btn ghost" id="copy">📋 Sao chép kết quả gửi cô</button>
+        <a class="btn ghost" href="./">🏠 Về Unit 5</a>
+      </div>
+    </div>
+    <h2 style="margin:26px 0 6px">🔍 Xem lại bài làm</h2>
+    <div id="review"></div>
+  </section>
+  <footer class="ft">Made with 🧡 by <span class="sig" style="font-size:20px">Ms. Kim Anh</span></footer>
+</div>
+
+<div class="modal hidden" id="thModal"><div class="card"><button class="iconbtn x" id="thX">✕</button><div class="theory" id="thBody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/tracker.js"></script>
+<script src="../assets/sound.js"></script>
+<script src="data/vocab.js"></script>
+<script src="data/sets-practice.js"></script>
+<script src="data/sets-tests.js"></script>
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LESSON = window.E7_LESSON.name;
+const ID = new URLSearchParams(location.search).get("id") || "g1";
+const SET = E7_SETS[ID];
+if (!SET) { document.body.innerHTML = "<p style='padding:30px'>Không tìm thấy bài. <a href='./'>Về Unit 5</a></p>"; return; }
+const KEYS = "ABCDEFGH";
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("on"),2400); }
+const sfx = n => window.SFX && SFX.play(n);
+$("snd").textContent = window.SFX && !SFX.on ? "🔇" : "🔊";
+$("snd").onclick = () => { SFX.toggle(); $("snd").textContent = SFX.on ? "🔊" : "🔇"; if (SFX.on) sfx("pop"); };
+
+/* floating food */
+const FOODS = ["🍜","🥖","🍳","🥟","🍉","🥤","🍤","🍋","🥕","🍚","🧁","🍵","🥞","🍗"];
+for (let i=0;i<12;i++){ const s=document.createElement("span"); s.textContent=FOODS[i%FOODS.length]; s.style.left=(Math.random()*96)+"%"; s.style.animationDelay=(-Math.random()*18)+"s"; s.style.animationDuration=(14+Math.random()*10)+"s"; $("floaty").appendChild(s); }
+
+/* ---- flatten questions ---- */
+let ALL = [];
+SET.sections.forEach((s, si) => s.items.forEach((it, ii) => ALL.push(Object.assign({ si, ii, key: si+"-"+ii }, it))));
+const TOTAL = ALL.length;
+document.title = SET.title + " · Unit 5 · English 7";
+$("ttl").textContent = SET.icon + " " + SET.title;
+$("iIcon").textContent = SET.icon; $("iTitle").textContent = SET.title; $("iSub").textContent = SET.sub;
+$("fN").textContent = "📝 " + TOTAL + " câu"; $("fT").textContent = "⏱ " + SET.time + " phút";
+$("fM").textContent = SET.listening ? "🎧 Có audio" : SET.exam ? "🏆 Đề kiểm tra" : "⭐ Luyện tập";
+$("instant").checked = !!SET.instant;
+if (SET.theory) { $("thBtn").classList.remove("hidden"); }
+$("thBtn").onclick = () => openTheory(SET.theory);
+function openTheory(k){ $("thBody").innerHTML = E7_THEORY[k]; $("thModal").classList.remove("hidden"); sfx("flip"); }
+$("thX").onclick = () => $("thModal").classList.add("hidden");
+$("thModal").onclick = e => { if (e.target.id === "thModal") $("thModal").classList.add("hidden"); };
+try { $("name").value = localStorage.getItem("ka_name") || ""; } catch(e){}
+if (window.KATrack && KATrack.enabled) $("trackNote").classList.remove("hidden");
+KATrack.set({ lesson: LESSON, status: "Mở bài: " + SET.title });
+
+/* ---- state ---- */
+let S = null;
+function attempts(){ try { return +(localStorage.getItem("e7_try_"+ID)||0); } catch(e){ return 0; } }
+
+$("go").onclick = () => {
+  const nm = $("name").value.trim();
+  if (nm.length < 2) { toast("Em nhập họ tên (và lớp) trước nhé!"); $("name").focus(); sfx("wrong"); return; }
+  try { localStorage.setItem("ka_name", nm); } catch(e){}
+  start(ALL, false);
+};
+
+function start(list, retry){
+  S = { list, retry, instant: $("instant").checked, ans: {}, locked: {}, t0: Date.now(), left: SET.time*60*(retry ? Math.max(.3, list.length/TOTAL) : 1), done: false };
+  S.left = Math.round(S.left);
+  $("intro").classList.add("hidden"); $("result").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  render(); startTimer(); sfx("start"); window.scrollTo(0,0);
+  KATrack.set({ status: "Đang làm: " + SET.title }); KATrack.send("start", { set: SET.title + (retry?" (làm lại câu sai)":""), n: list.length });
+}
+
+/* ---- render paper ---- */
+function render(){
+  const P = $("paper"); P.innerHTML = "";
+  const keys = new Set(S.list.map(q => q.key));
+  let num = 0;
+  SET.sections.forEach((s, si) => {
+    const qs = S.list.filter(q => q.si === si); if (!qs.length) return;
+    const sec = document.createElement("div"); sec.className = "sec";
+    let h = `<div class="inst">${s.part?`<span class="part">${s.part}</span>`:""}<span>${s.inst}</span></div>`;
+    if (s.audio) h += `<div class="audiobox"><b>🎧 Nghe audio ${s.part||""}</b> <small>· Em có thể nghe lại nhiều lần</small><audio controls preload="none" src="${s.audio}"></audio></div>`;
+    if (s.passage) h += `<div class="passage">${s.passage}</div>`;
+    sec.innerHTML = h; P.appendChild(sec);
+    qs.forEach(q => { num++; q.num = num; P.appendChild(qBox(q, s)); });
+  });
+  dots(); progress();
+  P.querySelectorAll("audio").forEach(a => a.addEventListener("play", () => { P.querySelectorAll("audio").forEach(b => { if (b !== a) b.pause(); }); KATrack.set({ status: "Đang nghe: " + SET.title }); }));
+}
+
+function optHTML(o){ return o.startsWith("img:") ? `<img src="${o.slice(4)}" alt="" loading="lazy">` : `<span>${o}</span>`; }
+
+function qBox(q, s){
+  const d = document.createElement("div"); d.className = "q"; d.id = "q-"+q.key;
+  let body = q.q ? q.q : "";
+  let h = `<div class="qh"><div class="qn">${q.num}</div><div class="qt">${body || `<span style='color:var(--muted)'>${q.t==="order"?"Sắp xếp thành câu đúng:":"Chọn đáp án đúng:"}</span>`}</div></div>`;
+  if (q.t === "mc") {
+    const isImg = q.o[0].startsWith("img:");
+    const long = !isImg && q.o.some(o => o.replace(/<[^>]+>/g,"").length > 26);
+    h += `<div class="opts ${isImg?"img":""} ${long?"long":""}">` + q.o.map((o,i) => `<button class="opt ${isImg?"im":""}" data-i="${i}"><span class="k">${KEYS[i]}</span>${optHTML(o)}</button>`).join("") + `</div>`;
+  } else if (q.t === "fill") {
+    h += `<div class="fillrow"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ đáp án…">${S.instant?`<button class="btn sm chk">Kiểm tra</button>`:""}</div>`;
+  } else if (q.t === "sel") {
+    h += `<div class="fillrow"><select><option value="">– Chọn –</option>${s.choices.map((c,i)=>`<option value="${i}">${c}</option>`).join("")}</select></div>`;
+  } else if (q.t === "order") {
+    if (!q.words) { const w = q.a.split(" "); let sh; do { sh = w.map((x,i)=>[x,i]).sort(()=>Math.random()-.5); } while (w.length > 2 && sh.map(x=>x[0]).join(" ") === q.a); q.words = sh; }
+    h += `<div class="slot"></div><div class="tiles">${q.words.map((x,j)=>`<button class="tile" data-j="${j}">${esc(x[0])}</button>`).join("")}</div>
+      <div class="fillrow" style="margin-top:8px"><button class="btn sm ghost clr">↺ Xếp lại</button>${S.instant?`<button class="btn sm chk" disabled>Kiểm tra</button>`:""}</div>`;
+  }
+  d.innerHTML = h;
+  /* wire */
+  if (q.t === "mc") d.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    if (S.locked[q.key] || S.done) return;
+    S.ans[q.key] = +b.dataset.i; d.querySelectorAll(".opt").forEach(x => x.classList.toggle("pick", x === b)); sfx("click");
+    if (S.instant) lock(q, d); else changed();
+  });
+  if (q.t === "fill") { const inp = d.querySelector("input"), chk = d.querySelector(".chk");
+    inp.oninput = () => { S.ans[q.key] = inp.value; changed(); };
+    inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); if (S.instant && inp.value.trim()) lock(q, d); else focusNext(q); } };
+    if (chk) chk.onclick = () => { if (!inp.value.trim()) { toast("Em gõ đáp án trước nhé!"); return; } lock(q, d); };
+  }
+  if (q.t === "sel") { const sel = d.querySelector("select"); sel.onchange = () => { if (S.locked[q.key]) return; S.ans[q.key] = sel.value === "" ? undefined : +sel.value; sfx("click"); if (S.instant && sel.value !== "") lock(q, d); else changed(); }; }
+  if (q.t === "order") {
+    const slot = d.querySelector(".slot"), chk = d.querySelector(".chk"); S.ans[q.key] = S.ans[q.key] || [];
+    const upd = () => { const arr = S.ans[q.key]; slot.innerHTML = arr.map(j => `<button class="tile" data-j="${j}">${esc(q.words[j][0])}</button>`).join("");
+      d.querySelectorAll(".tiles .tile").forEach(t => t.classList.toggle("used", arr.includes(+t.dataset.j)));
+      slot.querySelectorAll(".tile").forEach(t => t.onclick = () => { if (S.locked[q.key]||S.done) return; S.ans[q.key] = arr.filter(x => x !== +t.dataset.j); sfx("pop"); upd(); });
+      if (chk) chk.disabled = arr.length !== q.words.length; changed(); };
+    d.querySelectorAll(".tiles .tile").forEach(t => t.onclick = () => { if (S.locked[q.key]||S.done) return; const j=+t.dataset.j; if (!S.ans[q.key].includes(j)) { S.ans[q.key].push(j); sfx("pop"); upd(); if (S.ans[q.key].length === q.words.length && S.instant) lock(q, d); } });
+    d.querySelector(".clr").onclick = () => { if (S.locked[q.key]||S.done) return; S.ans[q.key] = []; upd(); };
+    if (chk) chk.onclick = () => lock(q, d);
+    upd();
+  }
+  return d;
+}
+function focusNext(q){ const i = S.list.indexOf(q), n = S.list[i+1]; if (n) { const el = $("q-"+n.key); el.scrollIntoView({behavior:"smooth",block:"center"}); const inp = el.querySelector("input"); if (inp) setTimeout(()=>inp.focus({preventScroll:true}),300); } }
+
+/* ---- checking ---- */
+const norm = s => String(s==null?"":s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.?!,]+$/,"").replace(/\s+/g," ").trim();
+function answered(q){ const a = S.ans[q.key]; if (q.t === "order") return a && a.length === q.words.length; if (q.t === "fill") return a != null && String(a).trim() !== ""; return a !== undefined && a !== null; }
+function correct(q){
+  const a = S.ans[q.key]; if (!answered(q)) return false;
+  if (q.t === "mc" || q.t === "sel") return a === q.a;
+  if (q.t === "fill") return [].concat(q.a).some(x => norm(x) === norm(a));
+  if (q.t === "order") return norm(a.map(j => q.words[j][0]).join(" ")) === norm(q.a);
+}
+function rightText(q, s){ s = s || SET.sections[q.si];
+  if (q.t === "mc") { const o = q.o[q.a]; return KEYS[q.a] + ". " + (o.startsWith("img:") ? "(hình " + KEYS[q.a] + ")" : o); }
+  if (q.t === "sel") return s.choices[q.a];
+  if (q.t === "fill") return [].concat(q.a)[0];
+  return q.a; }
+function yourText(q, s){ s = s || SET.sections[q.si]; const a = S.ans[q.key]; if (!answered(q)) return "(bỏ trống)";
+  if (q.t === "mc") { const o = q.o[a]; return KEYS[a] + ". " + (o.startsWith("img:") ? "(hình " + KEYS[a] + ")" : o); }
+  if (q.t === "sel") return s.choices[a];
+  if (q.t === "fill") return esc(a);
+  return esc(a.map(j => q.words[j][0]).join(" ")); }
+
+function paintQ(q, d, showFb){
+  const ok = correct(q); d.classList.add(ok ? "ok" : "no");
+  if (q.t === "mc") d.querySelectorAll(".opt").forEach(b => { const i=+b.dataset.i; b.classList.add("lock"); b.classList.remove("pick"); if (i === q.a) b.classList.add("right"); else if (i === S.ans[q.key]) b.classList.add("wrong"); });
+  if (q.t === "fill") { const inp = d.querySelector("input"); inp.readOnly = true; inp.classList.add(ok?"right":"wrong"); const c = d.querySelector(".chk"); if (c) c.remove(); }
+  if (q.t === "sel") { const sel = d.querySelector("select"); sel.disabled = true; sel.classList.add(ok?"right":"wrong"); }
+  if (q.t === "order") { d.querySelector(".slot").classList.add(ok?"right":"wrong"); d.querySelectorAll(".fillrow .btn").forEach(b => b.remove()); d.querySelector(".tiles").classList.add("hidden"); }
+  if (showFb) { const f = document.createElement("div"); f.className = "feedback " + (ok?"ok":"no");
+    f.innerHTML = `<b class="lbl">${ok ? pick(["🎉 Chính xác!","🌟 Giỏi quá!","✅ Đúng rồi!","🍀 Tuyệt vời!"]) : "😅 Chưa đúng rồi"}</b>${ok?"":"Đáp án: <b>"+rightText(q)+"</b><br>"}${q.e||""}`;
+    d.appendChild(f); }
+  /* blank in passage */
+  const bl = [...document.querySelectorAll("#paper .bl")].find(b => b.textContent.trim() === (q.q||"").trim().split(" ")[0]);
+  if (bl && ok) bl.classList.add("ans");
+}
+const pick = a => a[Math.floor(Math.random()*a.length)];
+let streak = 0;
+function lock(q, d){
+  if (S.locked[q.key]) return; S.locked[q.key] = true;
+  const ok = correct(q); paintQ(q, d, true);
+  if (ok) { streak++; sfx(streak >= 3 && streak % 3 === 0 ? "streak" : "correct"); if (streak >= 3 && streak % 3 === 0) toast("🔥 " + streak + " câu đúng liên tiếp!"); } else { streak = 0; sfx("wrong"); }
+  changed();
+}
+function changed(){ dots(); progress(); }
+function dots(){
+  $("dots").innerHTML = S.list.map(q => { let c = ""; if (S.locked[q.key]) c = correct(q) ? "ok" : "no"; else if (answered(q)) c = "done"; return `<a href="#q-${q.key}" class="${c}">${q.num}</a>`; }).join("");
+}
+function progress(){ const n = S.list.filter(answered).length, p = n / S.list.length * 100; $("pBar").style.width = p + "%"; $("pEmo").style.left = Math.max(2, Math.min(98, p)) + "%"; $("pEmo").textContent = p >= 100 ? "🏁" : p > 60 ? "🍜" : p > 30 ? "🥢" : "🥄";
+  KATrack.set({ status: `Đang làm: ${SET.title} · đã làm ${n}/${S.list.length}` }); }
+
+/* ---- timer ---- */
+let tmr = null;
+function fmt(s){ s = Math.max(0, Math.round(s)); return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); }
+function startTimer(){ clearInterval(tmr); const end = Date.now() + S.left*1000; $("timer").classList.remove("hidden","warn");
+  const tick = () => { const l = (end - Date.now())/1000; $("timer").textContent = "⏱ " + fmt(l);
+    if (l <= 60) $("timer").classList.add("warn");
+    if (l <= 10 && l > 0) sfx("tick");
+    if (l <= 0) { clearInterval(tmr); sfx("timeup"); toast("⏰ Hết giờ! Bài được nộp tự động."); submit(true); } };
+  tick(); tmr = setInterval(tick, 1000); }
+
+/* ---- submit & result ---- */
+$("submit").onclick = () => { const blank = S.list.filter(q => !answered(q)).length;
+  if (blank && !confirmBox(blank)) return; submit(false); };
+function confirmBox(blank){ return window.confirm(`Em còn ${blank} câu chưa làm. Em vẫn muốn nộp bài chứ?`); }
+let last = null;
+function submit(timeUp){
+  if (S.done) return; S.done = true; clearInterval(tmr);
+  document.querySelectorAll("#paper audio").forEach(a => a.pause());
+  const used = Math.round((Date.now() - S.t0)/1000);
+  const ok = S.list.filter(correct).length, n = S.list.length, mark = Math.round(ok / n * 100) / 10;
+  const tries = attempts() + 1; try { localStorage.setItem("e7_try_"+ID, tries); if (!S.retry && mark > +(localStorage.getItem("e7_best_"+ID)||-1)) localStorage.setItem("e7_best_"+ID, mark); } catch(e){}
+  last = { ok, n, mark, used, tries, timeUp };
+  $("quiz").classList.add("hidden"); $("result").classList.remove("hidden"); $("timer").classList.add("hidden"); window.scrollTo(0,0);
+  $("rKick").textContent = SET.title + (S.retry ? " · làm lại câu sai" : "");
+  $("rScore").textContent = mark.toFixed(1).replace(".0","") + "/10";
+  const st = mark >= 9 ? 3 : mark >= 7 ? 2 : mark >= 5 ? 1 : 0;
+  $("rStars").textContent = "⭐".repeat(st) + "☆".repeat(3-st);
+  $("rMedal").textContent = mark >= 9 ? "🏆" : mark >= 7 ? "🥇" : mark >= 5 ? "👍" : "💪";
+  $("rMsg").textContent = mark >= 9 ? "Xuất sắc! Cô rất tự hào về em!" : mark >= 7 ? "Làm tốt lắm! Cố thêm chút nữa nhé!" : mark >= 5 ? "Khá rồi! Xem lại câu sai để tiến bộ nhé!" : "Đừng nản, làm lại câu sai là giỏi ngay!";
+  $("rOk").textContent = ok + "/" + n; $("rTime").textContent = fmt(used) + (timeUp ? " ⏰" : ""); $("rTry").textContent = tries;
+  /* per section */
+  $("rSecs").innerHTML = SET.sections.map((s, si) => { const qs = S.list.filter(q => q.si === si); if (!qs.length) return ""; const k = qs.filter(correct).length;
+    const lbl = (s.part ? s.part + " · " : "") + s.inst.replace(/<[^>]+>/g,"");
+    return `<div class="r"><span title="${esc(lbl)}">${esc(lbl)}</span><div class="bar"><i style="width:${k/qs.length*100}%"></i></div><b>${k}/${qs.length}</b></div>`; }).join("");
+  $("reWrong").classList.toggle("hidden", ok === n);
+  /* review */
+  const R = $("review"); R.innerHTML = "";
+  SET.sections.forEach((s, si) => { const qs = S.list.filter(q => q.si === si); if (!qs.length) return;
+    const sec = document.createElement("div"); sec.className = "sec";
+    let h = `<div class="inst">${s.part?`<span class="part">${s.part}</span>`:""}<span>${s.inst}</span></div>`;
+    if (s.passage) h += `<div class="passage">${s.passage}</div>`;
+    if (s.audio && window.E7_SCRIPTS && E7_SCRIPTS[s.audio]) h += `<div class="audiobox"><audio controls preload="none" src="${s.audio}"></audio><details class="script"><summary>📜 Xem lời thoại (audio script)</summary>${E7_SCRIPTS[s.audio]}</details></div>`;
+    sec.innerHTML = h; R.appendChild(sec);
+    qs.forEach(q => { const d = $("q-"+q.key).cloneNode(true); d.id = "r-"+q.key; d.classList.remove("ok","no"); d.querySelectorAll(".feedback").forEach(f=>f.remove()); R.appendChild(d);
+      const ok2 = correct(q); paintQ(q, d, false);
+      const f = document.createElement("div"); f.className = "feedback " + (ok2?"ok":"no");
+      f.innerHTML = `<b class="lbl">${ok2?"✅ Đúng":"❌ Sai"}</b>${ok2?"":`Em chọn: ${yourText(q)}<br>Đáp án: <b>${rightText(q)}</b><br>`}${q.e||""}`;
+      d.appendChild(f); if (q.t === "fill") { const i = d.querySelector("input"); i.value = S.ans[q.key] || ""; }
+      if (q.t === "sel") { const sl = d.querySelector("select"); sl.value = S.ans[q.key] == null ? "" : S.ans[q.key]; } });
+  });
+  R.querySelectorAll(".bl").forEach(b => b.classList.remove("ans"));
+  if (mark >= 8) { confetti(); sfx("fanfare"); setTimeout(()=>sfx("applause"), 600); } else sfx("soft");
+  /* tracking */
+  const wrong = S.list.filter(q => !correct(q)).map(q => "Câu " + q.num).slice(0, 40).join(", ");
+  KATrack.set({ status: `Xem kết quả: ${SET.title} · ${mark}/10` });
+  KATrack.send("submit", { set: SET.title + (S.retry ? " (làm lại câu sai)" : ""), ok, n, mark, used, blank: S.list.filter(q => !answered(q)).length, timeUp: !!timeUp, wrong, pairs: [], qids: S.list.map(q => ID + ":" + q.key) });
+  if (KATrack.enabled) { $("sentOk").textContent = "✅ Kết quả đã được gửi cho cô lúc " + new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"}); $("sentOk").classList.remove("hidden"); }
+}
+function confetti(){ const E = ["🎉","⭐","🍜","🍉","🧁","🥟","✨","🍋"]; for (let i=0;i<46;i++){ const c=document.createElement("div"); c.className="confetti"; c.textContent=E[i%E.length]; c.style.left=Math.random()*100+"vw"; c.style.animationDuration=(2+Math.random()*2.5)+"s"; c.style.animationDelay=Math.random()*.8+"s"; document.body.appendChild(c); setTimeout(()=>c.remove(),5200); } }
+$("reAll").onclick = () => { ALL.forEach(q => delete q.words); start(ALL, false); };
+$("reWrong").onclick = () => { const w = S.list.filter(q => !correct(q)); w.forEach(q => delete q.words); start(w, true); };
+$("copy").onclick = () => { const nm = (localStorage.getItem("ka_name")||"").trim();
+  const txt = `📚 English 7 · Unit 5: Food and drink\n👤 ${nm}\n📝 Bài: ${SET.title}${S.retry?" (làm lại câu sai)":""}\n✅ Đúng: ${last.ok}/${last.n} · Điểm: ${last.mark}/10\n⏱ Thời gian: ${fmt(last.used)} · Lần làm: ${last.tries}\n🕒 ${new Date().toLocaleString("vi-VN")}`;
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(()=>toast("📋 Đã sao chép! Em dán gửi cô qua Zalo nhé."), ()=>{ window.prompt("Sao chép đoạn này gửi cô:", txt); }); };
+window.addEventListener("beforeunload", e => { if (S && !S.done && Object.keys(S.ans).length) { e.preventDefault(); e.returnValue = ""; } });
+})();
+</script>
+</body>
+</html>

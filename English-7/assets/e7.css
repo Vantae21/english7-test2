@@ -1,0 +1,61 @@
+/* English 7 · Ms. Kim Anh — giao diện chung (chủ đề Food & Drink) */
+:root{
+  --cream:#FFF8EE;--paper:#FFFFFF;--ink:#3B2A20;--muted:#8A7564;--line:#F1E3D3;
+  --tomato:#FF6B4A;--tomato-d:#E2502F;--mango:#FFB443;--mango-d:#E89A20;--mint:#2FBF94;--mint-d:#1E9C77;
+  --berry:#E5487A;--sky:#3D9BF0;--grape:#8B6CF0;--rose:#C9505E;
+  --ok:#1DAA6E;--ok-bg:#DDF7EA;--no:#E5486F;--no-bg:#FFE4EA;
+  --r:22px;--shadow:0 6px 0 rgba(120,70,30,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Quicksand,system-ui,sans-serif;font-weight:600;color:var(--ink);background:var(--cream);min-height:100vh;
+  background-image:radial-gradient(rgba(255,107,74,.13) 1.6px,transparent 1.6px);background-size:24px 24px;background-attachment:fixed;overflow-x:hidden}
+h1,h2,h3,h4,.baloo{font-family:"Baloo 2",Quicksand,sans-serif;line-height:1.15}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none!important}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 90px;position:relative;z-index:2}
+
+/* floating food background */
+.floaty{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.floaty span{position:absolute;font-size:34px;opacity:.16;animation:fl 18s linear infinite}
+@keyframes fl{0%{transform:translateY(105vh) rotate(0)}100%{transform:translateY(-15vh) rotate(360deg)}}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,248,238,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.topbar .in{max-width:900px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:10px}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;white-space:nowrap}
+.back:hover{border-color:var(--tomato)}
+.topbar .ttl{flex:1;min-width:0;font-family:"Baloo 2";font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.iconbtn{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:17px;display:grid;place-items:center;flex:none}
+.timer.warn{background:#FFE9E2;border-color:var(--tomato);color:var(--tomato-d);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;padding:12px 20px;font-weight:800;font-size:16px;text-decoration:none;
+  background:var(--tomato);color:#fff;box-shadow:0 4px 0 var(--tomato-d);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--tomato-d)}
+.btn.mint{background:var(--mint);box-shadow:0 4px 0 var(--mint-d)} .btn.mango{background:var(--mango);box-shadow:0 4px 0 var(--mango-d);color:#4A2C00}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.btn.sm{padding:8px 14px;font-size:14px;border-radius:12px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+/* cards */
+.card{background:var(--paper);border-radius:var(--r);border:2px solid var(--line);box-shadow:var(--shadow);padding:20px}
+.sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:26px}
+.kicker{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tomato-d)}
+.emo{font-size:58px;line-height:1.1;display:inline-block}
+
+/* toast & confetti */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-weight:700;opacity:0;transition:.25s;z-index:99;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;top:-20px;font-size:24px;z-index:98;pointer-events:none;animation:drop linear forwards}
+@keyframes drop{to{transform:translateY(110vh) rotate(540deg)}}
+
+/* name box */
+.namebox{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.namebox input{flex:1;min-width:200px;font:700 16px Quicksand,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#FFFDF9;color:var(--ink)}
+.namebox input:focus{outline:none;border-color:var(--tomato);box-shadow:0 0 0 4px rgba(255,107,74,.15)}
+footer.ft{text-align:center;color:var(--muted);font-size:13px;margin-top:36px}
+@media (max-width:560px){.topbar .ttl{font-size:16px}.back span{display:none}}

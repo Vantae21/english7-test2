@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English 7 · Global Success · Ms. Kim Anh</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/e7.css">
+<style>
+.top{display:flex;align-items:center;gap:16px;margin:18px 0 6px;flex-wrap:wrap}
+.avatar{width:78px;height:78px;border-radius:50%;background:linear-gradient(145deg,var(--tomato),var(--berry));color:#fff;display:grid;place-items:center;font-family:"Dancing Script",cursive;font-size:34px;box-shadow:0 0 0 5px #fff,0 0 0 8px #FFD3C2;transform:rotate(-6deg);flex:none}
+h1{font-size:clamp(36px,7vw,58px);margin:0;line-height:1}
+h1 span{background:linear-gradient(90deg,var(--tomato),var(--berry),var(--grape));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);margin:10px 0 24px;font-size:16.5px}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.u{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;border:2.5px solid var(--line);border-radius:24px;padding:16px;min-height:150px;box-shadow:var(--shadow);transition:.18s;overflow:hidden}
+.u .n{font-family:"Baloo 2";font-size:14px;font-weight:800;color:var(--muted);letter-spacing:.05em}
+.u .ic{font-size:40px;margin:4px 0}
+.u h3{margin:0;font-size:19px}
+.u small{color:var(--muted);margin-top:4px}
+.u.soon{opacity:.55}
+.u.soon::after{content:"Sắp có";position:absolute;top:12px;right:12px;font-size:12px;font-weight:800;background:#F2E8DD;border-radius:999px;padding:3px 9px;color:var(--muted)}
+a.u:hover{transform:translateY(-5px) rotate(-.6deg)}
+.u.hot{grid-column:span 2;background:linear-gradient(135deg,#FF8A4C,#FF5E62 60%,#E5487A);color:#fff;border-color:#fff;min-height:190px}
+.u.hot .n,.u.hot small{color:#FFF0E0}
+.u.hot .ic{font-size:64px;animation:wob 2.5s ease-in-out infinite;display:inline-block}
+@keyframes wob{50%{transform:rotate(-10deg) scale(1.08)}}
+.u.hot h3{font-size:28px}
+.u.hot .new{position:absolute;top:14px;right:14px;background:#FFE14D;color:#6B4A00;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px;animation:pulse 1.4s infinite}
+.u.hot .go{margin-top:auto;align-self:flex-start;background:#fff;color:var(--tomato-d);font-weight:800;border-radius:14px;padding:8px 14px;margin-top:12px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.u .links{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.u .links a{font-size:13.5px;font-weight:700;text-decoration:none;background:#FFF5EA;border-radius:10px;padding:5px 9px}
+.u .links a:hover{background:#FFE6D2}
+@media (max-width:480px){.u.hot{grid-column:span 1}}
+</style>
+</head>
+<body>
+<div class="floaty" id="floaty"></div>
+<div class="wrap">
+  <div class="top"><div class="avatar">KA</div><div><span class="sig">Ms. Kim Anh's</span><h1><span>English 7</span> 📚</h1></div></div>
+  <p class="lead">Tiếng Anh 7 · Global Success. Chọn một Unit để luyện bài tập, chơi trò chơi từ vựng, luyện nghe và làm đề kiểm tra nhé! ✨</p>
+  <div class="units" id="units"></div>
+  <footer class="ft">Made with 🧡 by <span class="sig" style="font-size:20px">Ms. Kim Anh</span></footer>
+</div>
+<script src="assets/config.js"></script>
+<script src="assets/tracker.js"></script>
+<script>
+(function(){
+const U = [
+  [1,"🎨","My hobbies"],[2,"🥗","Healthy living",[["🎧 Listening","../unit2-listening/"]]],[3,"🤝","Community service"],
+  [4,"🎵","Music and arts",[["🎧 Listening","../listening-unit4/"],["📝 Kiểm tra Test 01","../kiem-tra-unit4-test1/"],["🎮 Game từ vựng","../game-unit4-vocab/"],["⚖️ So sánh","../so-sanh-unit4/"]]],
+  [5,"🍜","Food and drink","hot"],[6,"🏫","A visit to a school"],[7,"🚦","Traffic"],[8,"🎬","Films"],[9,"🎆","Festivals around the world"],
+  [10,"⚡","Energy sources"],[11,"🚀","Travelling in the future"],[12,"🌍","English-speaking countries"]];
+document.getElementById("units").innerHTML = U.map(([n,ic,t,x]) => {
+  if (x === "hot") return `<a class="u hot" href="unit5/"><span class="new">✨ MỚI</span><span class="n">UNIT ${n}</span><span class="ic">${ic}</span><h3>${t}</h3><small>Từ vựng · Ngữ pháp · Đọc · Viết · Nghe · 2 đề test · 7 trò chơi</small><span class="go">Vào học ➜</span></a>`;
+  if (Array.isArray(x)) return `<div class="u"><span class="n">UNIT ${n}</span><span class="ic">${ic}</span><h3>${t}</h3><div class="links">${x.map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("")}</div></div>`;
+  return `<div class="u soon"><span class="n">UNIT ${n}</span><span class="ic">${ic}</span><h3>${t}</h3></div>`; }).join("");
+const F = ["📚","✏️","🍜","🎵","🌍","⭐","🍋","🎧"];
+for (let i=0;i<10;i++){ const s=document.createElement("span"); s.textContent=F[i%F.length]; s.style.left=(Math.random()*96)+"%"; s.style.animationDelay=(-Math.random()*18)+"s"; document.getElementById("floaty").appendChild(s); }
+KATrack.set({ lesson: "", status: "Trang English 7" });
+})();
+</script>
+</body>
+</html>
