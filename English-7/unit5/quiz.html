@@ -144,8 +144,8 @@ audio{width:100%;margin:10px 0 2px}
     <p class="sub" id="iSub"></p>
     <div class="facts"><span class="pill" id="fN"></span><span class="pill" id="fT"></span><span class="pill" id="fM"></span></div>
     <div class="card startcard">
-      <b>👋 Tên của em (họ tên + lớp)</b>
-      <div class="namebox" style="margin-top:8px"><input id="name" placeholder="Ví dụ: Nguyễn Minh An – 7A" maxlength="60" autocomplete="name"></div>
+      <b>👋 Họ tên và lớp của em</b>
+      <div id="who" style="margin-top:8px"></div>
       <label class="chk"><input type="checkbox" id="instant"> <span><b>Kiểm tra ngay từng câu</b><br><small style="color:var(--muted)">Biết đúng / sai và xem giải thích ngay khi làm. Bỏ chọn để làm như bài kiểm tra thật (chỉ xem kết quả khi nộp).</small></span></label>
       <div class="row"><button class="btn" id="go">🚀 Bắt đầu</button><button class="btn ghost hidden" id="thBtn">📘 Lý thuyết</button></div>
       <p class="note hidden" id="trackNote">🔒 Tên và kết quả bài làm được gửi cho cô Kim Anh để theo dõi việc học.</p>
@@ -189,6 +189,7 @@ audio{width:100%;margin:10px 0 2px}
 <script src="../assets/config.js"></script>
 <script src="../assets/tracker.js"></script>
 <script src="../assets/sound.js"></script>
+<script src="../assets/student.js"></script>
 <script src="data/vocab.js"></script>
 <script src="data/sets-practice.js"></script>
 <script src="data/sets-tests.js"></script>
@@ -225,7 +226,7 @@ $("thBtn").onclick = () => openTheory(SET.theory);
 function openTheory(k){ $("thBody").innerHTML = E7_THEORY[k]; $("thModal").classList.remove("hidden"); sfx("flip"); }
 $("thX").onclick = () => $("thModal").classList.add("hidden");
 $("thModal").onclick = e => { if (e.target.id === "thModal") $("thModal").classList.add("hidden"); };
-try { $("name").value = localStorage.getItem("ka_name") || ""; } catch(e){}
+const WHO = E7Student.mount("who");
 if (window.KATrack && KATrack.enabled) $("trackNote").classList.remove("hidden");
 KATrack.set({ lesson: LESSON, status: "Mở bài: " + SET.title });
 
@@ -234,9 +235,7 @@ let S = null;
 function attempts(){ try { return +(localStorage.getItem("e7_try_"+ID)||0); } catch(e){ return 0; } }
 
 $("go").onclick = () => {
-  const nm = $("name").value.trim();
-  if (nm.length < 2) { toast("Em nhập họ tên (và lớp) trước nhé!"); $("name").focus(); sfx("wrong"); return; }
-  try { localStorage.setItem("ka_name", nm); } catch(e){}
+  if (!WHO.check(toast)) { sfx("wrong"); return; }
   start(ALL, false);
 };
 

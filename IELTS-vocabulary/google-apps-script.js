@@ -1,5 +1,5 @@
 /**
- * Ms. Kim Anh – IELTS Vocabulary · Máy chủ lưu kết quả (Google Apps Script)
+ * Ms. Kim Anh – IELTS Vocabulary + English 7 · Máy chủ lưu kết quả (Google Apps Script) – phiên bản 3
  * Dán toàn bộ file này vào: Google Sheet > Tiện ích mở rộng > Apps Script.
  * Xem các bước trong HUONG-DAN-THEO-DOI.md
  */
@@ -83,6 +83,7 @@ function upsertOnline_(d, name, now) {
 
 function doGet(e) {
   const p = e && e.parameter || {};
+  if (p.action === 'e7board') return e7board_();
   if (p.key !== TEACHER_KEY) return out_(JSON.stringify({ error: 'wrong_key' }), true);
   const now = new Date();
   const rows = key => { const sh = sheet_(key), n = sh.getLastRow() - 1; return n > 0 ? sh.getRange(2, 1, n, SHEETS[key].length).getValues() : []; };
@@ -113,6 +114,15 @@ function doGet(e) {
   const list = Object.keys(students).map(k => { const s = students[k]; return Object.assign({}, s, { pairs: Object.keys(s.pairs), qcount: Object.keys(s.qids).length, qids: undefined }); });
   subs.forEach(s => delete s.qids);
   return out_(JSON.stringify({ now, online, students: list, submissions: subs.slice(-1500).reverse(), games: games.slice(-1500).reverse() }), true);
+}
+
+/* English 7: dữ liệu công khai cho bảng xếp hạng & khu vườn (chỉ tên, bài, điểm – không có mật khẩu) */
+function e7board_() {
+  const rows = key => { const sh = sheet_(key), n = sh.getLastRow() - 1; return n > 0 ? sh.getRange(2, 1, n, SHEETS[key].length).getValues() : []; };
+  const isE7 = l => String(l || '').indexOf('English 7') === 0;
+  const subs = rows('sub').filter(r => isE7(r[2]) && r[1]).map(r => [r[0], r[1], r[3], r[6]]);
+  const games = rows('game').filter(r => isE7(r[2]) && r[1]).map(r => [r[0], r[1], r[3], r[5], r[6]]);
+  return out_(JSON.stringify({ now: new Date(), subs: subs.slice(-4000), games: games.slice(-4000) }), true);
 }
 
 function out_(s, json) {

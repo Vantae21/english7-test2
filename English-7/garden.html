@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khu vườn & Bảng xếp hạng · English 7 · Ms. Kim Anh</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/e7.css">
+<style>
+body{background-color:#F6EFE0;background-image:radial-gradient(rgba(94,138,74,.14) 1.6px,transparent 1.6px)}
+h1{font-size:clamp(30px,6vw,46px);margin:6px 0 2px}
+.lead{color:var(--muted);margin:0 0 16px}
+.gframe{background:#fff;border:3px solid #3E2C23;border-radius:26px;overflow:hidden;box-shadow:8px 8px 0 #3E2C23;position:relative}
+.gtop{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 10px}
+.lvl{font-family:"Baloo 2";font-size:24px;line-height:1.1}
+.lvl small{display:block;font-family:Quicksand;font-size:14px;color:var(--muted)}
+.lvbadge{width:62px;height:62px;border-radius:18px;background:#FFF3D6;border:3px solid #3E2C23;display:grid;place-items:center;font-size:32px;transform:rotate(-5deg);flex:none}
+.xp{flex:1;min-width:220px}
+.xpbar{height:18px;border-radius:99px;background:#EDE3CF;border:2.5px solid #3E2C23;overflow:hidden}
+.xpbar i{display:block;height:100%;background:repeating-linear-gradient(45deg,#8FC06E 0 12px,#7FAE68 12px 24px);transition:width .8s}
+.xp small{color:var(--muted);font-weight:700}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.chip{background:#fff;border:2.5px solid #3E2C23;border-radius:18px;padding:10px;text-align:center;box-shadow:3px 3px 0 #3E2C23}
+.chip b{display:block;font-family:"Baloo 2";font-size:26px;line-height:1.1}
+.chip small{color:var(--muted);font-size:13px}
+.how{background:#FFFBF0;border:2.5px dashed #C9A87C;border-radius:20px;padding:12px 16px;font-size:14.5px;line-height:1.7}
+.how b{color:var(--mint-d)}
+.unlock{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.unlock span{border-radius:12px;padding:4px 9px;font-size:13px;font-weight:700;border:2px solid #3E2C23;background:#fff}
+.unlock span.lock{opacity:.35;border-style:dashed}
+h2{font-size:28px;margin:34px 0 10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button{border:2.5px solid #3E2C23;background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px;color:var(--ink);box-shadow:2px 2px 0 #3E2C23}
+.tabs button.on{background:#3E2C23;color:#FFF8EE}
+.tabs.metric button.on{background:var(--tomato);border-color:#3E2C23;color:#fff}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;margin:16px 0 8px}
+.pd{text-align:center;background:#fff;border:2.5px solid #3E2C23;border-radius:20px 20px 8px 8px;padding:10px 8px;box-shadow:4px 4px 0 #3E2C23}
+.pd .m{font-size:34px}.pd b{display:block;font-size:15px;line-height:1.25;margin-top:4px}.pd small{color:var(--muted);font-size:12.5px}
+.pd .v{font-family:"Baloo 2";font-size:24px;color:var(--tomato-d)}
+.pd.p1{padding-top:18px;background:#FFF6D8}.pd .mini{border-radius:12px;overflow:hidden;border:2px solid #3E2C23;margin-top:6px}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid #3E2C23;border-radius:16px;padding:8px 12px}
+.row.me{background:#E9F7E4;box-shadow:3px 3px 0 #5E8A4A}
+.row .rk{font-family:"Baloo 2";font-size:20px;width:34px;text-align:center}
+.row .mini{width:88px;flex:none;border-radius:10px;overflow:hidden;border:2px solid #3E2C23}
+.row .nm{flex:1;min-width:0}.row .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .nm small{color:var(--muted);font-size:12.5px}
+.row .v{font-family:"Baloo 2";font-size:22px;color:var(--tomato-d);text-align:right;white-space:nowrap}
+.row .v small{display:block;font-family:Quicksand;font-size:11.5px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:20px}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.levelup{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,248,238,.75);font-family:"Baloo 2";font-size:34px;text-align:center;animation:fadeout 3.2s forwards;pointer-events:none}
+@keyframes fadeout{0%,70%{opacity:1}100%{opacity:0}}
+@media (max-width:600px){.chips{grid-template-columns:1fr 1fr}.row .mini{width:64px}.podium{gap:6px}.pd b{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <a class="back" href="./">⬅ <span>English 7</span></a>
+  <div class="ttl">🌻 Khu vườn & Bảng xếp hạng</div>
+  <a class="back" href="unit5/">🍜 <span>Unit 5</span></a>
+</div></div>
+<div class="wrap">
+  <div class="kicker">English 7 · Ms. Kim Anh</div>
+  <h1>🌻 Khu vườn của em</h1>
+  <p class="lead">Mỗi bài em làm, mỗi trò chơi em chơi, mỗi từ em ôn đều giúp khu vườn lớn thêm. Chăm chỉ mỗi ngày để mở khoá cầu vồng nhé! 🌈</p>
+
+  <div class="card" id="askName" style="max-width:600px">
+    <b>👋 Em là ai?</b><div id="who" style="margin-top:8px"></div>
+    <button class="btn mint" id="see" style="margin-top:12px">🌱 Xem khu vườn của em</button>
+  </div>
+
+  <div id="mine" class="hidden">
+    <div class="gtop"><div class="lvbadge" id="lvIcon">🌱</div><div class="lvl" id="lvName"></div>
+      <div class="xp"><div class="xpbar"><i id="xpBar"></i></div><small id="xpTxt"></small></div></div>
+    <div class="gframe" id="gframe"></div>
+    <div class="chips"><div class="chip"><b id="cPts">0</b><small>🌼 điểm vườn</small></div><div class="chip"><b id="cWords">0</b><small>📚 từ đã ôn /50</small></div>
+      <div class="chip"><b id="cTests">0</b><small>📝 lần làm bài</small></div><div class="chip"><b id="cBest">–</b><small>🏆 điểm cao nhất</small></div></div>
+    <div class="how"><b>Cách chăm vườn 🪴</b><br>📝 Mỗi lần nộp bài: <b>4 + điểm × 2</b> (bài mới làm lần đầu thưởng thêm <b>+10</b>) · 🔁 Làm lại câu sai: <b>2 + điểm</b><br>
+      🎮 Mỗi lượt chơi trò chơi / arcade: <b>3 + điểm trò chơi</b> (tối đa 18) · 📚 Mỗi từ vựng mới ôn qua trò chơi: <b>+2</b>
+      <div class="unlock" id="unlock"></div></div>
+    <p class="note" id="src"></p>
+  </div>
+
+  <h2>🏅 Bảng xếp hạng</h2>
+  <div class="tabs" id="clsTabs"></div>
+  <div class="tabs metric" id="metTabs">
+    <button data-m="best" class="on">🏆 Điểm cao</button><button data-m="dil">💪 Chăm chỉ</button><button data-m="pts">🌻 Vườn đẹp</button><button data-m="words">📚 Từ vựng</button>
+  </div>
+  <p class="note" id="metNote"></p>
+  <div class="podium" id="podium"></div>
+  <div class="rows" id="rows"><div class="empty">⏳ Đang tải…</div></div>
+  <footer class="ft">Made with 🧡 by <span class="sig" style="font-size:20px">Ms. Kim Anh</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+<script src="assets/config.js"></script>
+<script src="assets/tracker.js"></script>
+<script src="assets/student.js"></script>
+<script src="assets/garden.js"></script>
+<script src="assets/board.js"></script>
+<script src="unit5/data/vocab.js"></script>
+<script>
+(async function(){
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => String(s||"").trim().replace(/\s+/g," ").toLowerCase();
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("on"),2400); }
+const who = E7Student.mount("who");
+let ME = E7Student.full(E7Student.get());
+KATrack.set({ lesson: E7_LESSON.name, status: "Xem khu vườn & bảng xếp hạng" });
+const DATA = await E7Board.load();
+let ALL = E7Garden.stats(DATA.subs, DATA.games);
+const empty = n => Object.assign({ name:n, cls:E7Student.parse(n).cls, points:0, wordCount:0, attempts:0, best:null, nDays:0, diligence:0, sumBest:0, nSets:0, games:0 }, { level: E7Garden.levelInfo(0) });
+
+function showMine(){
+  if (!ME) return; $("askName").classList.add("hidden"); $("mine").classList.remove("hidden");
+  const me = ALL.find(x => norm(x.name) === norm(ME)) || empty(ME);
+  const L = me.level;
+  $("lvIcon").textContent = L.icon;
+  $("lvName").innerHTML = `${esc(E7Student.parse(ME).name)} <small>${esc(me.cls||"")} · Cấp ${L.i}: ${L.name}</small>`;
+  $("xpBar").style.width = L.pct + "%";
+  $("xpTxt").textContent = L.next ? `${me.points}/${L.next} điểm · còn ${L.next - me.points} điểm nữa để có ${L.nextIcon} ${L.nextName}` : `${me.points} điểm · Khu vườn đã đạt cấp cao nhất! 🌈`;
+  $("gframe").innerHTML = E7Garden.svg(me.points, ME, "me");
+  $("cPts").textContent = me.points; $("cWords").textContent = me.wordCount; $("cTests").textContent = me.attempts + (me.retries||0); $("cBest").textContent = me.best == null ? "–" : me.best;
+  $("unlock").innerHTML = E7Garden.LEVELS.slice(1).map((l,i) => `<span class="${i+1 <= L.i ? "" : "lock"}" title="${l[0]} điểm">${l[2]} ${l[1]}</span>`).join("");
+  let prev = -1; try { prev = +(localStorage.getItem("e7_lv") ?? -1); localStorage.setItem("e7_lv", L.i); } catch(e){}
+  if (prev >= 0 && L.i > prev) { const d = document.createElement("div"); d.className = "levelup"; d.innerHTML = `🎉 Lên cấp!<br>${L.icon} ${L.name}`; $("gframe").appendChild(d); window.SFX && SFX.play("fanfare"); }
+  $("src").textContent = DATA.source === "server" ? "🔄 Dữ liệu cập nhật từ hệ thống của cô." : DATA.source === "demo" ? "🧪 Đang xem dữ liệu mẫu." : "📱 Đang hiển thị theo lịch sử trên máy này (chưa kết nối được bảng xếp hạng chung).";
+}
+$("see").onclick = () => { const f = who.check(toast); if (!f) return; ME = f; if (!ALL.find(x => norm(x.name) === norm(ME))) {} showMine(); };
+if (ME) showMine();
+
+/* leaderboard */
+let CLS = E7Student.get().cls || "", MET = "best";
+const CL = ["", ...E7Student.CLASSES];
+$("clsTabs").innerHTML = CL.map(c => `<button data-c="${c}" class="${c===CLS?"on":""}">${c || "🌏 Tất cả"}</button>`).join("");
+$("clsTabs").querySelectorAll("button").forEach(b => b.onclick = () => { CLS = b.dataset.c; $("clsTabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); paint(); });
+$("metTabs").querySelectorAll("button").forEach(b => b.onclick = () => { MET = b.dataset.m; $("metTabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); paint(); });
+const MET_INFO = {
+  best: { note:"🏆 Tổng điểm của các bài đã làm, mỗi bài tính lần cao nhất (làm càng nhiều bài, điểm càng cao càng tốt).", val:x=>x.sumBest, fmt:x=>`${x.sumBest}<small>${x.nSets} bài · TB ${x.avgBest ?? "–"}</small>` },
+  dil:  { note:"💪 Độ chăm chỉ = số lần làm bài × 3 + lượt chơi × 2 + số ngày học × 5.", val:x=>x.diligence, fmt:x=>`${x.diligence}<small>${x.attempts + (x.retries||0)} bài · ${x.games} game · ${x.nDays} ngày</small>` },
+  pts:  { note:"🌻 Điểm khu vườn – tổng hợp mọi hoạt động học tập.", val:x=>x.points, fmt:x=>`${x.points}<small>${x.level.icon} cấp ${x.level.i}</small>` },
+  words:{ note:"📚 Số từ vựng Unit 5 đã ôn qua trò chơi (tối đa 50).", val:x=>x.wordCount, fmt:x=>`${x.wordCount}/50<small>từ vựng</small>` }
+};
+function paint(){
+  const M = MET_INFO[MET]; $("metNote").textContent = M.note;
+  const list = ALL.filter(x => x.cls && (!CLS || x.cls === CLS)).sort((a,b) => M.val(b) - M.val(a) || b.points - a.points);
+  if (!list.length) { $("podium").innerHTML = ""; $("rows").innerHTML = `<div class="empty">${DATA.source==="server"||DATA.source==="demo" ? "Chưa có bạn nào trong lớp này làm bài. Em hãy là người đầu tiên! 🌱" : "Bảng xếp hạng chung sẽ hiện khi máy chủ của cô được cập nhật. Khu vườn của em vẫn lớn lên bình thường nhé!"}</div>`; return; }
+  const short = n => E7Student.parse(n).name.split(" ").slice(-2).join(" ");
+  const top = list.slice(0,3), ord = [top[1], top[0], top[2]], med = ["🥈","🥇","🥉"], pc = ["p2","p1","p3"];
+  $("podium").innerHTML = ord.map((x,i) => x ? `<div class="pd ${pc[i]}"><div class="m">${med[i]}</div><div class="mini">${E7Garden.svg(x.points, x.name, "pd"+i)}</div><b>${esc(short(x.name))}</b><small>${esc(x.cls)}</small><div class="v">${MET==="words"?x.wordCount:M.val(x)}</div></div>` : `<div></div>`).join("");
+  $("rows").innerHTML = list.slice(0, 60).map((x,i) => `<div class="row ${norm(x.name)===norm(ME)?"me":""}"><div class="rk">${i<3?["🥇","🥈","🥉"][i]:i+1}</div><div class="mini">${E7Garden.svg(x.points, x.name, "r"+i)}</div>
+    <div class="nm"><b>${esc(E7Student.parse(x.name).name)}${norm(x.name)===norm(ME)?" (em)":""}</b><small>${esc(x.cls)} · ${x.level.icon} ${x.level.name}</small></div><div class="v">${M.fmt(x)}</div></div>`).join("");
+}
+paint();
+})();
+</script>
+</body>
+</html>

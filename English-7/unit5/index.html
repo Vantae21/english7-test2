@@ -39,6 +39,7 @@ h2.sec .theo{margin-left:auto}
 .feature .ic{width:84px;height:84px;font-size:48px;background:#fff;flex:none}
 .feature .gm{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .feature .gm span{background:#fff;border-radius:12px;padding:4px 10px;font-size:13px;font-weight:700;border:2px solid #FFE1B8}
+.feature.arc{background:linear-gradient(120deg,#F1ECFF,#FFE6F0);border-color:#D9CCFF}.feature.gdn{background:linear-gradient(120deg,#EAF6DF,#FFF6D8);border-color:#CFE5B5}
 .c-gram .ic{--bg:#E8F3FF}.c-skill .ic{--bg:#E6FAF2}.c-listen .ic{--bg:#F1ECFF}.c-test .ic{--bg:#FFE9EC}.c-vocab .ic{--bg:#FFF4D6}
 @media (max-width:560px){.feature{flex-direction:column;align-items:flex-start}.hero .plate{width:130px;height:130px;font-size:64px}}
 </style>
@@ -59,7 +60,7 @@ h2.sec .theo{margin-left:auto}
     <h1>Food and drink</h1>
     <span class="sig">Ms. Kim Anh's kitchen</span>
     <p>Học từ vựng món ăn, luyện <b>a / an / some / any</b>, <b>much / many / a lot of</b>, đọc – nghe – viết và thử sức với đề kiểm tra. Chọn một món để bắt đầu nhé! 😋</p>
-    <div class="stats"><span class="pill">🍽️ <span id="nSets"></span> bài</span><span class="pill">🎮 7 trò chơi</span><span class="pill">⭐ Đã làm <span id="nDone">0</span></span></div>
+    <div class="stats"><span class="pill">🍽️ <span id="nSets"></span> bài</span><span class="pill">🎮 13 trò chơi</span><span class="pill">⭐ Đã làm <span id="nDone">0</span></span></div>
     <div class="namechip" id="hello"></div>
   </div>
 
@@ -69,6 +70,17 @@ h2.sec .theo{margin-left:auto}
       <div class="ic">🎮</div>
       <div><h3>Trò chơi ôn từ vựng</h3><small>Vừa chơi vừa nhớ 50 từ vựng Unit 5 – có âm thanh, tính điểm, lưu kỷ lục!</small>
         <div class="gm"><span>🧩 Ghép thẻ</span><span>📒 Thẻ ghi nhớ</span><span>✅ Chọn nghĩa</span><span>🔤 Xếp chữ</span><span>🎧 Nghe & chọn</span><span>⚡ Đúng / Sai</span><span>🧺 Đếm được?</span></div></div>
+      <span class="go">➜</span>
+    </a>
+    <a class="tile feature arc" href="arcade.html">
+      <div class="ic">🕹️</div>
+      <div><h3>Game Arcade <span style="font-size:13px;background:#E5487A;color:#fff;border-radius:99px;padding:2px 9px;vertical-align:middle">MỚI</span></h3><small>6 game phiêu lưu – tự chọn độ khó và thời gian chơi. Hết năng lượng thì trả lời câu hỏi tiếng Anh để nạp tiếp!</small>
+        <div class="gm"><span>🍄 Nấm phiêu lưu</span><span>💣 Bom kẹo</span><span>🥟 Mê cung bánh bao</span><span>🏎️ Đua xe</span><span>🐧 Chim cánh cụt</span><span>🌻 Vườn rau nổi giận</span></div></div>
+      <span class="go">➜</span>
+    </a>
+    <a class="tile feature gdn" href="../garden.html">
+      <div class="ic">🌻</div>
+      <div><h3>Khu vườn của em & Bảng xếp hạng</h3><small id="gdnTxt">Mỗi bài làm, mỗi trò chơi giúp khu vườn lớn thêm. Xem em đứng thứ mấy trong lớp nhé!</small></div>
       <span class="go">➜</span>
     </a>
   </div>

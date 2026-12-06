@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Game Arcade · Unit 5 · English 7 · Ms. Kim Anh</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/e7.css">
+<style>
+body{background-color:#F3EEFF;background-image:radial-gradient(rgba(139,108,240,.16) 1.6px,transparent 1.6px)}
+.head{text-align:center;margin:6px 0 14px}
+.head h1{font-size:clamp(30px,6vw,46px);margin:2px 0;background:linear-gradient(90deg,#8B6CF0,#E5487A,#FF8A4C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.head p{color:var(--muted);margin:2px 0}
+.how{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.how span{background:#fff;border:2px solid #E4DBFF;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:700}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
+.ag{position:relative;display:flex;gap:14px;align-items:center;text-align:left;border:2.5px solid #EDE6FF;border-radius:22px;padding:18px 16px;background:#fff;box-shadow:0 5px 0 rgba(139,108,240,.15);transition:.15s;color:var(--ink)}
+.ag:hover{transform:translateY(-4px);border-color:#E5487A;box-shadow:0 8px 0 rgba(229,72,122,.2)}
+.ag .ic{font-size:46px;flex:none;width:64px;text-align:center;transition:.2s}
+.ag:hover .ic{transform:scale(1.15) rotate(-8deg)}
+.ag h3{margin:0;font-size:21px}.ag small{color:var(--muted);font-size:13.5px;display:block;margin-top:2px}
+.ag .tg{position:absolute;top:-11px;right:14px;background:linear-gradient(90deg,#E5487A,#B25AE0);color:#fff;font-weight:800;font-size:12.5px;border-radius:999px;padding:3px 11px}
+.ag .rec{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:800;background:#FFF3D6;color:#8A5A00;border-radius:999px;padding:2px 9px}
+.ag:nth-child(6n+1){background:linear-gradient(135deg,#fff,#FFF6DF)}.ag:nth-child(6n+2){background:linear-gradient(135deg,#fff,#FFEFF3)}.ag:nth-child(6n+3){background:linear-gradient(135deg,#fff,#EEF1FF)}
+.ag:nth-child(6n+4){background:linear-gradient(135deg,#fff,#EAF8FF)}.ag:nth-child(6n+5){background:linear-gradient(135deg,#fff,#EDF9FF)}.ag:nth-child(6n+6){background:linear-gradient(135deg,#fff,#EFFBE6)}
+/* settings */
+.setcard{max-width:560px;margin:0 auto}
+.setcard .gi{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.setcard .gi .ic{font-size:54px}
+.setcard label{display:block;font-weight:800;color:#6A55C9;margin:12px 0 6px;font-size:15px}
+.setcard select{width:100%;font:700 16px Quicksand,sans-serif;padding:12px 14px;border-radius:16px;border:2.5px solid #E4DBFF;background:#fff;color:var(--ink)}
+.setcard select:focus{outline:none;border-color:#8B6CF0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* play */
+#play{max-width:1000px;margin:0 auto}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.en{flex:1;min-width:200px;display:flex;align-items:center;gap:8px}
+.enbar{flex:1;height:22px;border-radius:99px;background:#E9E3FA;border:2.5px solid #3E2C23;overflow:hidden;position:relative}
+.enbar i{display:block;height:100%;width:50%;background:linear-gradient(90deg,#F4C443,#FF8A4C);transition:width .25s}
+.enbar i.low{background:linear-gradient(90deg,#E5486F,#FF8A4C);animation:pulse .8s infinite}
+.enbar b{position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;font-weight:800;color:#3E2C23}
+.stage{position:relative;border:3px solid #3E2C23;border-radius:20px;overflow:hidden;background:#000;box-shadow:6px 6px 0 #3E2C23;touch-action:none}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.pad{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;user-select:none;-webkit-user-select:none}
+.pad .dp{display:grid;grid-template-columns:repeat(3,62px);grid-template-rows:repeat(2,58px);gap:6px}
+.pad .lr{display:flex;gap:10px}
+.pad button{border:0;border-radius:18px;background:#fff;box-shadow:0 5px 0 #CFC4F0;font-size:26px;font-weight:800;color:#5B45C4;touch-action:none;min-width:62px;min-height:58px}
+.pad button:active,.pad button.on{transform:translateY(4px);box-shadow:0 1px 0 #CFC4F0;background:#F1ECFF}
+.pad .ab{width:96px;height:96px;border-radius:50%;background:#E5487A;color:#fff;box-shadow:0 6px 0 #A92A57;font-size:18px}
+.pad .ab:active,.pad .ab.on{box-shadow:0 1px 0 #A92A57;background:#D23C6C}
+.keys{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+/* quiz overlay */
+.qov{position:absolute;inset:0;background:rgba(36,22,60,.72);display:flex;align-items:center;justify-content:center;padding:10px;z-index:5}
+.qbox{background:#fff;border-radius:22px;max-width:560px;width:100%;padding:16px 18px;border:3px solid #3E2C23;box-shadow:6px 6px 0 #3E2C23;max-height:100%;overflow:auto;animation:pop .25s}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.qbox .qk{font-size:13px;font-weight:800;color:#8B6CF0}
+.qbox .qq{font-size:19px;font-weight:700;margin:6px 0 10px;line-height:1.5}
+.qbox .qq .emo{font-size:46px}
+.qbox .qo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qbox .qo button{border:2.5px solid #EDE6FF;background:#FDFBFF;border-radius:14px;padding:10px;font-weight:700;font-size:15.5px;color:var(--ink);text-align:left}
+.qbox .qo button:hover{border-color:#8B6CF0}
+.qbox .qo button.right{border-color:var(--ok);background:var(--ok-bg)}.qbox .qo button.wrong{border-color:var(--no);background:var(--no-bg)}
+.qbox .fb{margin-top:10px;border-radius:14px;padding:9px 12px;font-size:14.5px}
+.qbox .fb.ok{background:var(--ok-bg);color:#0E6D45}.qbox .fb.no{background:var(--no-bg);color:#9B1C3F}
+.qbox .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.banner{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:rgba(255,255,255,.95);border:3px solid #3E2C23;border-radius:18px;padding:12px 22px;font-family:"Baloo 2";font-size:26px;z-index:4;animation:ban 2s forwards;pointer-events:none;text-align:center;white-space:nowrap}
+@keyframes ban{0%{opacity:0;transform:translate(-50%,-30%)}15%,80%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0}}
+.endcard{text-align:center;max-width:560px;margin:0 auto}
+.endcard .sc{font-family:"Baloo 2";font-size:58px;line-height:1;background:linear-gradient(90deg,#8B6CF0,#E5487A);-webkit-background-clip:text;background-clip:text;color:transparent;margin:6px 0}
+.endcard .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.endcard .grid3 div{background:#F7F3FF;border-radius:14px;padding:8px}.endcard .grid3 b{display:block;font-family:"Baloo 2";font-size:24px}
+@media (max-width:620px){.qbox .qo{grid-template-columns:1fr}.qbox .qq{font-size:17px}.pad .dp{grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,52px)}.pad button{min-width:54px;min-height:52px}.pad .ab{width:84px;height:84px}}
+@media (hover:hover) and (pointer:fine){.pad.auto{display:none}}
+</style>
+</head>
+<body>
+<div class="floaty" id="floaty"></div>
+<div class="topbar"><div class="in">
+  <a class="back" href="./" id="back">⬅ <span>Unit 5</span></a>
+  <div class="ttl" id="ttl">🕹️ Game Arcade</div>
+  <button class="iconbtn" id="snd" title="Âm thanh">🔊</button>
+</div></div>
+
+<div class="wrap">
+  <section id="menu">
+    <div class="head"><div class="kicker">English 7 · Unit 5 · Food and drink</div><h1>🕹️ Game Arcade</h1>
+      <p>Chơi game bằng <b>năng lượng</b>. Hết năng lượng thì trả lời câu hỏi tiếng Anh để nạp tiếp!</p></div>
+    <div class="how"><span>⚡ Năng lượng giảm dần khi chơi</span><span>✅ Trả lời đúng = nạp năng lượng</span><span>💥 Bị thương mất năng lượng</span><span>🌻 Chơi xong được điểm khu vườn</span></div>
+    <div class="card" style="max-width:620px;margin:10px auto"><b>👋 Họ tên và lớp của em</b><div id="who" style="margin-top:8px"></div></div>
+    <div class="agrid" id="agrid"></div>
+  </section>
+
+  <section id="setup" class="hidden">
+    <div class="card setcard">
+      <div class="gi"><span class="ic" id="sIc"></span><div><h2 style="margin:0" id="sName"></h2><small style="color:var(--muted)" id="sDesc"></small></div></div>
+      <label>🎚️ Độ khó</label>
+      <select id="cDiff"><option value="0">🌱 Dễ — chậm, ít quái, câu hỏi từ vựng</option><option value="1">🔥 Vừa — vừa sức, quái & chướng ngại nhiều hơn</option><option value="2">⚡ Khó — nhanh, nhiều quái, thêm câu ngữ pháp</option><option value="3">💀 Siêu khó — dành cho cao thủ, câu hỏi tổng hợp</option></select>
+      <label>⏱️ Thời gian chơi</label>
+      <select id="cTime"><option value="3">3 phút</option><option value="5">5 phút</option><option value="10">10 phút</option><option value="15">15 phút</option><option value="20">20 phút</option></select>
+      <div class="two"><div><label>⚡ Mỗi câu đúng được</label><select id="cPer"><option>20</option><option>30</option><option>50</option><option>80</option><option>100</option></select></div>
+        <div><label>🔋 Bình năng lượng đầy</label><select id="cMax"><option>100</option><option>200</option><option>300</option><option>500</option></select></div></div>
+      <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn" id="go" style="flex:1">🚀 Chơi ngay</button><button class="btn ghost" id="back2">🎮 Chọn game khác</button></div>
+      <p class="keys" id="sKeys"></p>
+    </div>
+  </section>
+
+  <section id="play" class="hidden">
+    <div class="hud">
+      <div class="en">⚡<div class="enbar"><i id="enI"></i><b id="enB"></b></div></div>
+      <span class="pill">⏱ <b id="hT">0:00</b></span><span class="pill">⭐ <b id="hS">0</b></span><span class="pill">✅ <b id="hQ">0/0</b></span>
+      <button class="btn sm mango" id="charge">⚡ Nạp</button><button class="btn sm ghost" id="pause">⏸</button><button class="btn sm ghost" id="quit">🏁</button>
+    </div>
+    <div class="stage" id="stage"><canvas id="cv" width="800" height="450"></canvas></div>
+    <div class="pad auto" id="pad"></div>
+    <p class="keys" id="pKeys"></p>
+  </section>
+
+  <section id="end" class="hidden"></section>
+  <footer class="ft">Made with 🧡 by <span class="sig" style="font-size:20px">Ms. Kim Anh</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/tracker.js"></script>
+<script src="../assets/sound.js"></script>
+<script src="../assets/student.js"></script>
+<script src="data/vocab.js"></script>
+<script src="data/sets-practice.js"></script>
+<script src="data/sets-tests.js"></script>
+<script src="arcade-games.js"></script>
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sfx = n => window.SFX && SFX.play(n);
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("on"),2000); }
+const LESSON = E7_LESSON.name, GAMES = E7_ARCADE;
+const FOODS = ["🎮","🕹️","⭐","🍄","💣","🥟","🏎️","🐧","🌻"];
+for (let i=0;i<10;i++){ const s=document.createElement("span"); s.textContent=FOODS[i%FOODS.length]; s.style.left=(Math.random()*96)+"%"; s.style.animationDelay=(-Math.random()*18)+"s"; $("floaty").appendChild(s); }
+$("snd").textContent = window.SFX && !SFX.on ? "🔇" : "🔊";
+$("snd").onclick = () => { SFX.toggle(); $("snd").textContent = SFX.on ? "🔊" : "🔇"; };
+const WHO = E7Student.mount("who");
+const DIFF = ["Dễ","Vừa","Khó","Siêu khó"];
+
+/* ---------- question bank ---------- */
+const VOC = E7_VOCAB.map(r => ({ w:r[0], vi:r[3], e:r[4] }));
+function vocabQ(){
+  const x = VOC[Math.floor(Math.random()*VOC.length)], others = shuffle(VOC.filter(y => y.w !== x.w && y.vi !== x.vi)).slice(0,3), t = Math.random();
+  const opts = shuffle([x, ...others]);
+  if (t < .4) return { q:`<b>${esc(x.w)}</b> nghĩa là gì?`, o: opts.map(o => esc(o.vi)), a: opts.indexOf(x), e:`${x.e} <b>${esc(x.w)}</b> = ${esc(x.vi)}`, w:x.w, k:"Từ vựng" };
+  if (t < .75) return { q:`Từ nào có nghĩa là "<b>${esc(x.vi)}</b>"?`, o: opts.map(o => esc(o.w)), a: opts.indexOf(x), e:`${x.e} ${esc(x.vi)} = <b>${esc(x.w)}</b>`, w:x.w, k:"Từ vựng" };
+  return { q:`<span class="emo">${x.e}</span><br>Đây là gì? <small style="color:var(--muted)">(${esc(x.vi)})</small>`, o: opts.map(o => esc(o.w)), a: opts.indexOf(x), e:`${x.e} = <b>${esc(x.w)}</b>`, w:x.w, k:"Từ vựng" };
+}
+function setQs(ids){ const out = []; ids.forEach(id => { const S = E7_SETS[id]; if (!S) return; S.sections.forEach(sec => { if (sec.passage || sec.audio || sec.choices) return;
+  sec.items.forEach(it => { if (it.t !== "mc" || it.o[0].startsWith("img:") || /<br>/.test(it.q)) return; out.push({ q: it.q || sec.inst, o: it.o, a: it.a, e: it.e, k: S.title, pre: it.q ? sec.inst : "" }); }); }); }); return out; }
+let BANK = [];
+function buildBank(d){
+  const g = d === 0 ? [] : d === 1 ? setQs(["g1","g2","g3"]) : d === 2 ? setQs(["g1","g2","g3","g4","w1","v1"]) : setQs(["g1","g2","g3","g4","w1","v1","t2","t3"]);
+  BANK = { g: shuffle(g), i: 0, vocabRatio: d === 0 ? 1 : d === 1 ? .55 : d === 2 ? .4 : .3 };
+}
+function nextQ(){ if (!BANK.g.length || Math.random() < BANK.vocabRatio) return vocabQ(); const q = BANK.g[BANK.i++ % BANK.g.length]; return q; }
+
+/* ---------- menu ---------- */
+const rec = id => { try { return localStorage.getItem("e7a_best_"+id); } catch(e){ return null; } };
+function menu(){
+  show("menu"); $("ttl").textContent = "🕹️ Game Arcade"; $("back").href = "./"; $("back").onclick = null; stopLoop();
+  $("agrid").innerHTML = GAMES.map(g => `<button class="ag" data-id="${g.id}"><span class="tg">${g.tag}</span><span class="ic">${g.icon}</span><div><h3>${g.name}</h3><small>${g.desc}</small>${rec(g.id)!=null?`<span class="rec">🏆 Kỷ lục ${rec(g.id)}</span>`:""}</div></button>`).join("");
+  $("agrid").querySelectorAll(".ag").forEach(b => b.onclick = () => { if (!WHO.check(toast)) { sfx("wrong"); return; } setup(GAMES.find(g => g.id === b.dataset.id)); sfx("pop"); });
+  KATrack.set({ lesson: LESSON, status: "Trang Game Arcade" });
+}
+function show(id){ ["menu","setup","play","end"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+let GAME = null;
+function setup(g){
+  GAME = g; show("setup"); $("ttl").textContent = g.icon + " " + g.name;
+  $("back").href = "#"; $("back").onclick = e => { e.preventDefault(); menu(); };
+  $("sIc").textContent = g.icon; $("sName").textContent = g.name; $("sDesc").textContent = g.desc;
+  let c = {}; try { c = JSON.parse(localStorage.getItem("e7a_cfg") || "{}"); } catch(e){}
+  $("cDiff").value = c.diff ?? 1; $("cTime").value = c.time ?? 10; $("cPer").value = c.per ?? 50; $("cMax").value = c.max ?? 300;
+  $("sKeys").textContent = g.keys + (g.touch ? "" : " · 📱 Điện thoại: dùng nút bấm dưới màn hình");
+}
+$("back2").onclick = menu;
+
+/* ---------- play ---------- */
+let S = null, raf = 0, last = 0;
+const K = { left:0, right:0, up:0, down:0, a:0 };
+const cv = $("cv"), ctx = cv.getContext("2d");
+function fit(){ const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = 800 * dpr; cv.height = 450 * dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+$("go").onclick = () => {
+  const cfg = { diff:+$("cDiff").value, time:+$("cTime").value, per:+$("cPer").value, max:+$("cMax").value };
+  try { localStorage.setItem("e7a_cfg", JSON.stringify(cfg)); } catch(e){}
+  start(cfg);
+};
+function start(cfg){
+  fit(); buildBank(cfg.diff);
+  S = { cfg, energy: cfg.max * .6, left: cfg.time * 60, score: 0, qN: 0, qOk: 0, words: new Set(), paused: false, quiz: false, hurts: 0, t0: Date.now() };
+  const api = { W: 800, H: 450, diff: cfg.diff,
+    score: n => { S.score += n; }, toast, sfx,
+    hurt: () => { S.hurts++; S.energy -= cfg.max * .15; sfx("wrong"); flash(); },
+    next: msg => banner(msg) };
+  GAME.init(api);
+  show("play"); buildPad(); $("pKeys").textContent = $("sKeys").textContent;
+  KATrack.set({ lesson: LESSON, status: `Đang chơi: Arcade: ${GAME.name} (${DIFF[cfg.diff]})` }); KATrack.send("ping");
+  sfx("start"); last = performance.now(); stopLoop(); raf = requestAnimationFrame(loop);
+}
+function stopLoop(){ cancelAnimationFrame(raf); raf = 0; }
+function loop(t){
+  raf = requestAnimationFrame(loop);
+  const dt = Math.min(.05, (t - last) / 1000); last = t;
+  if (!S.paused && !S.quiz) {
+    const d = S.cfg.diff; S.energy -= S.cfg.max / (120 - d * 20) * dt; S.left -= dt;
+    GAME.update(dt, K);
+    if (S.left <= 0) return finish();
+    if (S.energy <= 0) { S.energy = 0; openQuiz(true); }
+  }
+  GAME.draw(ctx);
+  if (S.paused && !S.quiz) { ctx.fillStyle = "rgba(30,20,50,.55)"; ctx.fillRect(0,0,800,450); ctx.fillStyle = "#fff"; ctx.font = "bold 40px 'Baloo 2', sans-serif"; ctx.textAlign = "center"; ctx.fillText("⏸ Tạm dừng", 400, 230); }
+  hud();
+}
+function hud(){
+  const p = Math.max(0, S.energy) / S.cfg.max * 100; $("enI").style.width = p + "%"; $("enI").classList.toggle("low", p < 20);
+  $("enB").textContent = Math.round(Math.max(0,S.energy)) + " / " + S.cfg.max;
+  const l = Math.max(0, Math.ceil(S.left)); $("hT").textContent = Math.floor(l/60) + ":" + String(l%60).padStart(2,"0");
+  $("hS").textContent = Math.floor(S.score); $("hQ").textContent = S.qOk + "/" + S.qN;
+}
+function flash(){ const st = $("stage"); st.style.boxShadow = "0 0 0 6px #E5486F"; setTimeout(() => st.style.boxShadow = "", 250); }
+function banner(msg){ const b = document.createElement("div"); b.className = "banner"; b.textContent = msg; $("stage").appendChild(b); setTimeout(() => b.remove(), 2100); }
+$("pause").onclick = () => { if (S.quiz) return; S.paused = !S.paused; $("pause").textContent = S.paused ? "▶" : "⏸"; };
+$("charge").onclick = () => { if (!S.quiz) openQuiz(false); };
+$("quit").onclick = () => { if (confirm("Kết thúc lượt chơi và xem kết quả?")) finish(); };
+
+/* ---------- quiz overlay ---------- */
+function openQuiz(forced){
+  S.quiz = true; Object.keys(K).forEach(k => K[k] = 0);
+  const ov = document.createElement("div"); ov.className = "qov"; $("stage").appendChild(ov);
+  const ask = () => {
+    const q = nextQ(); const full = S.energy >= S.cfg.max - 1;
+    ov.innerHTML = `<div class="qbox"><div class="qk">${forced && S.energy <= 0 ? "🔋 Hết năng lượng! Trả lời đúng để nạp +" + S.cfg.per : "⚡ Nạp năng lượng · +" + S.cfg.per + " mỗi câu đúng"} · ${esc(q.k)}</div>
+      ${q.pre ? `<div style="font-size:13px;color:var(--muted);margin-top:4px">${q.pre}</div>` : ""}<div class="qq">${q.q}</div>
+      <div class="qo">${q.o.map((o,i) => `<button data-i="${i}"><b>${"ABCD"[i]}.</b> ${o}</button>`).join("")}</div><div id="qfb"></div></div>`;
+    ov.querySelectorAll(".qo button").forEach(b => b.onclick = () => {
+      const i = +b.dataset.i, ok = i === q.a; S.qN++;
+      ov.querySelectorAll(".qo button").forEach(x => x.disabled = true);
+      b.classList.add(ok ? "right" : "wrong"); if (!ok) ov.querySelectorAll(".qo button")[q.a].classList.add("right");
+      if (ok) { S.qOk++; S.energy = Math.min(S.cfg.max, S.energy + S.cfg.per); if (q.w) S.words.add(q.w); sfx("correct"); } else sfx("wrong");
+      const canPlay = S.energy > 0, full2 = S.energy >= S.cfg.max;
+      ov.querySelector("#qfb").innerHTML = `<div class="fb ${ok?"ok":"no"}"><b>${ok ? "🎉 Đúng rồi! +" + S.cfg.per + " ⚡" : "😅 Chưa đúng"}</b><br>${q.e || ""}</div>
+        <div class="row">${full2 ? "" : `<button class="btn sm ghost" id="more">➕ Câu nữa</button>`}${canPlay ? `<button class="btn sm" id="resume">▶ Chơi tiếp</button>` : `<button class="btn sm" id="more2">➡ Câu khác</button>`}</div>`;
+      hud();
+      const m = ov.querySelector("#more") || ov.querySelector("#more2"); if (m) m.onclick = ask;
+      const r = ov.querySelector("#resume"); if (r) r.onclick = close;
+      if (ok && full2) setTimeout(() => { if (ov.isConnected) close(); }, 1600);
+    });
+    hud();
+  };
+  const close = () => { ov.remove(); S.quiz = false; last = performance.now(); };
+  ask();
+}
+
+/* ---------- controls ---------- */
+const KMAP = { ArrowLeft:"left", a:"left", A:"left", ArrowRight:"right", d:"right", D:"right", ArrowUp:"up", w:"up", W:"up", ArrowDown:"down", s:"down", S:"down", " ":"a", x:"a", X:"a", Enter:"a" };
+document.addEventListener("keydown", e => { if (!S || $("play").classList.contains("hidden") || S.quiz) return; const k = KMAP[e.key]; if (k) { K[k] = 1; e.preventDefault(); } if (e.key === "p" || e.key === "Escape") $("pause").click(); });
+document.addEventListener("keyup", e => { const k = KMAP[e.key]; if (k) K[k] = 0; });
+function buildPad(){
+  const g = GAME, P = $("pad");
+  const btn = (k, t, cls) => `<button data-k="${k}" class="${cls||""}">${t}</button>`;
+  let left = "";
+  if (g.pad === "dpad") left = `<div class="dp"><span></span>${btn("up","▲")}<span></span>${btn("left","◀")}${btn("down","▼")}${btn("right","▶")}</div>`;
+  else if (g.pad === "lr") left = `<div class="lr">${btn("left","◀")}${btn("right","▶")}</div>`;
+  else left = `<div></div>`;
+  P.innerHTML = left + (g.a ? btn("a", g.a, "ab") : "<div></div>");
+  P.style.display = (g.touch || (!g.a && g.pad === "none")) ? "none" : "";
+  P.querySelectorAll("button").forEach(b => { const k = b.dataset.k;
+    const on = e => { e.preventDefault(); K[k] = 1; b.classList.add("on"); }, off = e => { e.preventDefault(); K[k] = 0; b.classList.remove("on"); };
+    b.addEventListener("pointerdown", on); b.addEventListener("pointerup", off); b.addEventListener("pointerleave", off); b.addEventListener("pointercancel", off); });
+}
+const stage = $("stage");
+stage.addEventListener("pointerdown", e => { if (!S || S.quiz || S.paused || e.target !== cv) return; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 800, y = (e.clientY - r.top) / r.height * 450;
+  if (GAME.touch && GAME.tap) GAME.tap(x, y); else if (GAME.a) { K.a = 1; } });
+stage.addEventListener("pointerup", () => { if (GAME && !GAME.touch) K.a = 0; });
+document.addEventListener("visibilitychange", () => { if (document.hidden && S && !S.quiz && !$("play").classList.contains("hidden")) { S.paused = true; $("pause").textContent = "▶"; } });
+
+/* ---------- end ---------- */
+function finish(){
+  stopLoop(); const sc = Math.floor(S.score), mins = Math.round((S.cfg.time * 60 - Math.max(0, S.left)) / 6) / 10;
+  let nr = false; try { const old = +(localStorage.getItem("e7a_best_" + GAME.id) || 0); if (sc > old) { localStorage.setItem("e7a_best_" + GAME.id, sc); nr = true; } } catch(e){}
+  const pts = 3 + Math.min(15, S.qOk);
+  KATrack.send("game", { game: "Arcade: " + GAME.name, result: `${sc} điểm · màn ${GAME.lv || 1} · đúng ${S.qOk}/${S.qN} câu · ${DIFF[S.cfg.diff]} · ${mins} phút`, score: Math.min(15, S.qOk), pairs: [...S.words] });
+  KATrack.set({ status: "Xem kết quả: Arcade " + GAME.name });
+  show("end");
+  $("end").innerHTML = `<div class="card endcard"><div style="font-size:70px">${nr ? "🏆" : "🎮"}</div><div class="kicker">${GAME.icon} ${GAME.name} · ${DIFF[S.cfg.diff]}</div><div class="sc">${sc} điểm</div>${nr ? `<b style="color:var(--tomato-d)">🎊 Kỷ lục mới!</b>` : ""}
+    <div class="grid3"><div><b>${S.qOk}/${S.qN}</b><small>câu trả lời đúng</small></div><div><b>${GAME.lv || 1}</b><small>màn đạt được</small></div><div><b>+${pts}</b><small>🌻 điểm khu vườn</small></div></div>
+    ${S.words.size ? `<p style="font-size:14px;color:var(--muted)">📚 Từ đã ôn: ${[...S.words].map(esc).join(", ")}</p>` : ""}
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" id="again">🔄 Chơi lại</button><button class="btn mango" id="other">🎮 Game khác</button><a class="btn ghost" href="../garden.html">🌻 Xem khu vườn</a></div>
+    ${KATrack.enabled ? `<p style="color:var(--ok);font-size:13px;margin-top:10px">✅ Kết quả đã gửi cho cô.</p>` : ""}</div>`;
+  $("again").onclick = () => start(S.cfg); $("other").onclick = menu;
+  if (nr || S.qOk >= 8) sfx("fanfare"); else sfx("soft");
+}
+menu();
+const q = new URLSearchParams(location.search).get("g"); if (q) { const g = GAMES.find(x => x.id === q); if (g && E7Student.full(E7Student.get())) setup(g); }
+})();
+</script>
+</body>
+</html>

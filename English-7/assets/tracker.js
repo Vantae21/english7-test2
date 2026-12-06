@@ -12,6 +12,10 @@
     return (/Mobi|iPhone|Android/.test(u) ? "Điện thoại" : "Máy tính") + " · " + os;
   }
   function send(type, data) {
+    if (type === "submit" || type === "game") { /* lưu lịch sử trên máy để vẽ khu vườn khi chưa kết nối được máy chủ */
+      try { const h = JSON.parse(localStorage.getItem("e7_hist") || "[]"); h.push(Object.assign({ type, time: new Date().toISOString(), name: name(), lesson: state.lesson }, data || {}));
+        localStorage.setItem("e7_hist", JSON.stringify(h.slice(-600))); } catch (e) {}
+    }
     if (!URL) return;
     const body = JSON.stringify(Object.assign({ type, sid, name: name(), lesson: state.lesson, status: state.status, lang: state.lang, page: location.pathname, device: device(), clientTime: new Date().toISOString() }, data || {}));
     try { fetch(URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body }).catch(() => {}); } catch (e) {}

@@ -101,8 +101,8 @@
   <section id="menu">
     <div class="head"><div class="kicker">English 7 · Unit 5 · Food and drink</div><h1>🎮 Game Kitchen</h1><p>Chọn một trò chơi để ôn 50 từ vựng Unit 5. Ai lập kỷ lục mới nào? 🏆</p></div>
     <div class="card namecard" id="nameCard">
-      <b>👋 Tên của em (họ tên + lớp)</b>
-      <div class="namebox" style="margin-top:8px"><input id="name" placeholder="Ví dụ: Nguyễn Minh An – 7A" maxlength="60"></div>
+      <b>👋 Họ tên và lớp của em</b>
+      <div id="who" style="margin-top:8px"></div>
     </div>
     <div class="gmenu" id="gmenu"></div>
     <h2 style="margin:30px 0 10px">📋 Bảng từ vựng Unit 5</h2>
@@ -116,6 +116,7 @@
 <script src="../assets/config.js"></script>
 <script src="../assets/tracker.js"></script>
 <script src="../assets/sound.js"></script>
+<script src="../assets/student.js"></script>
 <script src="data/vocab.js"></script>
 <script>
 (function(){
@@ -139,8 +140,8 @@ if (window.speechSynthesis){ loadVoice(); speechSynthesis.onvoiceschanged = load
 function speak(t){ if (!window.speechSynthesis) { toast("Thiết bị chưa hỗ trợ đọc phát âm 😢"); return; } speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = VOICE ? VOICE.lang : "en-GB"; if (VOICE) u.voice = VOICE; u.rate = .85; speechSynthesis.speak(u); }
 
 /* name */
-try { $("name").value = localStorage.getItem("ka_name") || ""; } catch(e){}
-function getName(){ const v = $("name").value.trim(); if (v.length >= 2) { try { localStorage.setItem("ka_name", v); } catch(e){} } return v; }
+const WHO = E7Student.mount("who");
+function getName(){ return E7Student.full(E7Student.get()); }
 const rec = (k, v, better) => { const key = "e7g_"+k; let old = null; try { old = localStorage.getItem(key); } catch(e){} if (v != null && (old == null || better(v, +old))) { try { localStorage.setItem(key, v); } catch(e){} return true; } return false; };
 const getRec = k => { try { return localStorage.getItem("e7g_"+k); } catch(e){ return null; } };
 
@@ -166,8 +167,7 @@ $("vt").querySelectorAll("[data-s]").forEach(b => b.onclick = () => speak(W[+b.d
 
 let TIMER = null;
 function startGame(k){
-  if (KATrack.enabled && getName().length < 2) { toast("Em nhập họ tên (và lớp) trước khi chơi nhé!"); $("name").focus(); sfx("wrong"); return; }
-  getName();
+  if (!getName() && !WHO.check(toast)) { sfx("wrong"); return; }
   $("menu").classList.add("hidden"); $("stage").classList.remove("hidden"); window.scrollTo(0,0);
   $("ttl").textContent = GAMES.find(g=>g.k===k).ic + " " + GNAME[k];
   $("backBtn").href = "#"; $("backBtn").onclick = e => { e.preventDefault(); menu(); };
