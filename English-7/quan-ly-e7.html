@@ -140,7 +140,7 @@ async function fetchData(){
   if (DEMO) { const d = await E7Board.load(); const st = E7Garden.stats(d.subs, d.games);
     return { now: new Date(), submissions: d.subs.map(s => Object.assign({ ok: Math.round(s.mark*2), n: 20, used: 300 + Math.floor(Math.random()*600) }, s)), games: d.games.map(g => Object.assign({ result: "điểm " + g.score }, g)),
       online: st.slice(0, 5).map((x,i) => ({ name: x.name, status: ["Đang làm: Unit 5 · Test 02 · đã làm 12/40","Đang chơi: Arcade: Nấm phiêu lưu","Xem khu vườn & bảng xếp hạng","Đang làm: a / an / some / any · đã làm 7/15","Đang nghe: Listening · Unit 5"][i], lesson: "English 7 · Unit 5: Food and drink", last: new Date(Date.now()-i*30000), since: new Date(Date.now()-600000), device: i%2?"Máy tính · Windows":"Điện thoại · Android" })) }; }
-  const r = await fetch(URL + "?key=" + encodeURIComponent(KEY) + "&t=" + Date.now()); return r.json();
+  const r = await fetch(URL + "?scope=e7&key=" + encodeURIComponent(KEY) + "&t=" + Date.now()); return r.json();
 }
 async function load(){
   $("upd").textContent = "⏳ đang tải…";

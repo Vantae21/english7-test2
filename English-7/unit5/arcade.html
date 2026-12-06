@@ -108,7 +108,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
     <div class="hud">
       <div class="en">⚡<div class="enbar"><i id="enI"></i><b id="enB"></b></div></div>
       <span class="pill">⏱ <b id="hT">0:00</b></span><span class="pill">⭐ <b id="hS">0</b></span><span class="pill">✅ <b id="hQ">0/0</b></span>
-      <button class="btn sm mango" id="charge">⚡ Nạp</button><button class="btn sm ghost" id="pause">⏸</button><button class="btn sm ghost" id="quit">🏁</button>
+      <button class="btn sm mango" id="charge">⚡ Nạp</button><button class="btn sm ghost" id="mus" title="Nhạc nền">🎵</button><button class="btn sm ghost" id="pause">⏸</button><button class="btn sm ghost" id="quit">🏁</button>
     </div>
     <div class="stage" id="stage"><canvas id="cv" width="800" height="450"></canvas></div>
     <div class="pad auto" id="pad"></div>
@@ -127,6 +127,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
 <script src="data/vocab.js"></script>
 <script src="data/sets-practice.js"></script>
 <script src="data/sets-tests.js"></script>
+<script src="arcade-audio.js"></script>
 <script src="arcade-games.js"></script>
 <script>
 (function(){
@@ -139,7 +140,7 @@ const LESSON = E7_LESSON.name, GAMES = E7_ARCADE;
 const FOODS = ["🎮","🕹️","⭐","🍄","💣","🥟","🏎️","🐧","🌻"];
 for (let i=0;i<10;i++){ const s=document.createElement("span"); s.textContent=FOODS[i%FOODS.length]; s.style.left=(Math.random()*96)+"%"; s.style.animationDelay=(-Math.random()*18)+"s"; $("floaty").appendChild(s); }
 $("snd").textContent = window.SFX && !SFX.on ? "🔇" : "🔊";
-$("snd").onclick = () => { SFX.toggle(); $("snd").textContent = SFX.on ? "🔊" : "🔇"; };
+$("snd").onclick = () => { SFX.toggle(); E7Audio.setOn(SFX.on); $("snd").textContent = SFX.on ? "🔊" : "🔇"; };
 const WHO = E7Student.mount("who");
 const DIFF = ["Dễ","Vừa","Khó","Siêu khó"];
 
@@ -195,15 +196,15 @@ function start(cfg){
   fit(); buildBank(cfg.diff);
   S = { cfg, energy: cfg.max * .6, left: cfg.time * 60, score: 0, qN: 0, qOk: 0, words: new Set(), paused: false, quiz: false, hurts: 0, t0: Date.now() };
   const api = { W: 800, H: 450, diff: cfg.diff,
-    score: n => { S.score += n; }, toast, sfx,
-    hurt: () => { S.hurts++; S.energy -= cfg.max * .15; sfx("wrong"); flash(); },
+    score: n => { S.score += n; }, toast, snd: n => E7Audio.play(n), sfx: n => E7Audio.play(n),
+    hurt: silent => { S.hurts++; S.energy -= cfg.max * .15; if (!silent) E7Audio.play("hurt"); flash(); },
     next: msg => banner(msg) };
   GAME.init(api);
   show("play"); buildPad(); $("pKeys").textContent = $("sKeys").textContent;
   KATrack.set({ lesson: LESSON, status: `Đang chơi: Arcade: ${GAME.name} (${DIFF[cfg.diff]})` }); KATrack.send("ping");
-  sfx("start"); last = performance.now(); stopLoop(); raf = requestAnimationFrame(loop);
+  E7Audio.music(GAME.id); last = performance.now(); stopLoop(); raf = requestAnimationFrame(loop);
 }
-function stopLoop(){ cancelAnimationFrame(raf); raf = 0; }
+function stopLoop(){ cancelAnimationFrame(raf); raf = 0; window.E7Audio && E7Audio.stopMusic(); }
 function loop(t){
   raf = requestAnimationFrame(loop);
   const dt = Math.min(.05, (t - last) / 1000); last = t;
@@ -225,13 +226,14 @@ function hud(){
 }
 function flash(){ const st = $("stage"); st.style.boxShadow = "0 0 0 6px #E5486F"; setTimeout(() => st.style.boxShadow = "", 250); }
 function banner(msg){ const b = document.createElement("div"); b.className = "banner"; b.textContent = msg; $("stage").appendChild(b); setTimeout(() => b.remove(), 2100); }
-$("pause").onclick = () => { if (S.quiz) return; S.paused = !S.paused; $("pause").textContent = S.paused ? "▶" : "⏸"; };
+$("pause").onclick = () => { if (S.quiz) return; S.paused = !S.paused; $("pause").textContent = S.paused ? "▶" : "⏸"; if (S.paused) E7Audio.stopMusic(); else E7Audio.music(GAME.id); };
+$("mus").onclick = () => { E7Audio.setMusic(!E7Audio.musicOn); $("mus").style.opacity = E7Audio.musicOn ? 1 : .4; if (E7Audio.musicOn && S && !S.paused && !S.quiz) E7Audio.music(GAME.id); else E7Audio.stopMusic(); };
 $("charge").onclick = () => { if (!S.quiz) openQuiz(false); };
 $("quit").onclick = () => { if (confirm("Kết thúc lượt chơi và xem kết quả?")) finish(); };
 
 /* ---------- quiz overlay ---------- */
 function openQuiz(forced){
-  S.quiz = true; Object.keys(K).forEach(k => K[k] = 0);
+  S.quiz = true; Object.keys(K).forEach(k => K[k] = 0); E7Audio.stopMusic();
   const ov = document.createElement("div"); ov.className = "qov"; $("stage").appendChild(ov);
   const ask = () => {
     const q = nextQ(); const full = S.energy >= S.cfg.max - 1;
@@ -253,7 +255,7 @@ function openQuiz(forced){
     });
     hud();
   };
-  const close = () => { ov.remove(); S.quiz = false; last = performance.now(); };
+  const close = () => { ov.remove(); S.quiz = false; last = performance.now(); E7Audio.music(GAME.id); };
   ask();
 }
 
@@ -278,7 +280,7 @@ const stage = $("stage");
 stage.addEventListener("pointerdown", e => { if (!S || S.quiz || S.paused || e.target !== cv) return; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 800, y = (e.clientY - r.top) / r.height * 450;
   if (GAME.touch && GAME.tap) GAME.tap(x, y); else if (GAME.a) { K.a = 1; } });
 stage.addEventListener("pointerup", () => { if (GAME && !GAME.touch) K.a = 0; });
-document.addEventListener("visibilitychange", () => { if (document.hidden && S && !S.quiz && !$("play").classList.contains("hidden")) { S.paused = true; $("pause").textContent = "▶"; } });
+document.addEventListener("visibilitychange", () => { if (document.hidden && S && !S.quiz && !$("play").classList.contains("hidden")) { S.paused = true; $("pause").textContent = "▶"; E7Audio.stopMusic(); } });
 
 /* ---------- end ---------- */
 function finish(){
@@ -294,7 +296,7 @@ function finish(){
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" id="again">🔄 Chơi lại</button><button class="btn mango" id="other">🎮 Game khác</button><a class="btn ghost" href="../garden.html">🌻 Xem khu vườn</a></div>
     ${KATrack.enabled ? `<p style="color:var(--ok);font-size:13px;margin-top:10px">✅ Kết quả đã gửi cho cô.</p>` : ""}</div>`;
   $("again").onclick = () => start(S.cfg); $("other").onclick = menu;
-  if (nr || S.qOk >= 8) sfx("fanfare"); else sfx("soft");
+  E7Audio.stopMusic(); if (nr || S.qOk >= 8) sfx("fanfare"); else sfx("soft");
 }
 menu();
 const q = new URLSearchParams(location.search).get("g"); if (q) { const g = GAMES.find(x => x.id === q); if (g && E7Student.full(E7Student.get())) setup(g); }

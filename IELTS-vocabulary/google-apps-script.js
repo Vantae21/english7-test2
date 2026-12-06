@@ -85,13 +85,15 @@ function doGet(e) {
   const p = e && e.parameter || {};
   if (p.action === 'e7board') return e7board_();
   if (p.key !== TEACHER_KEY) return out_(JSON.stringify({ error: 'wrong_key' }), true);
+  // scope=e7 → chỉ dữ liệu English 7; mặc định → chỉ dữ liệu IELTS
+  const E7 = p.scope === 'e7', keep = l => (String(l || '').indexOf('English 7') === 0) === E7;
   const now = new Date();
   const rows = key => { const sh = sheet_(key), n = sh.getLastRow() - 1; return n > 0 ? sh.getRange(2, 1, n, SHEETS[key].length).getValues() : []; };
   const students = {};
   const stu = nm => { const k = norm_(nm); return students[k] = students[k] || { name: nm, attempts: 0, best: null, last: null, lastSubmit: null, lastSeen: null, firstSeen: null, visits: 0, pairs: {}, qids: {}, reviewed: 0, totalTime: 0, games: 0 }; };
   const seen = (s, t) => { t = new Date(t); if (!s.lastSeen || t > s.lastSeen) s.lastSeen = t; if (!s.firstSeen || t < s.firstSeen) s.firstSeen = t; };
 
-  const subs = rows('sub').map(r => ({ time: r[0], name: r[1], lesson: r[2], set: r[3], ok: r[4], n: r[5], mark: r[6], used: r[7], attempt: r[8], timeUp: r[9], blank: r[10], wrong: r[11], pairs: r[12], qids: r[13], lang: r[14], device: r[15] }));
+  const subs = rows('sub').filter(r => keep(r[2])).map(r => ({ time: r[0], name: r[1], lesson: r[2], set: r[3], ok: r[4], n: r[5], mark: r[6], used: r[7], attempt: r[8], timeUp: r[9], blank: r[10], wrong: r[11], pairs: r[12], qids: r[13], lang: r[14], device: r[15] }));
   subs.forEach(s => {
     if (!s.name || s.name === '(chưa nhập tên)') return;
     const x = stu(s.name); x.attempts++; x.totalTime += +s.used || 0;
@@ -101,12 +103,12 @@ function doGet(e) {
     String(s.qids || '').split(',').filter(String).forEach(q => x.qids[q] = 1);
     seen(x, s.time);
   });
-  rows('review').forEach(r => { if (!r[1] || r[1] === '(chưa nhập tên)') return; const x = stu(r[1]); x.pairs[r[3]] = 1; x.reviewed++; seen(x, r[0]); });
-  const games = rows('game').map(r => ({ time: r[0], name: r[1], lesson: r[2], game: r[3], result: r[4], score: r[5] }));
-  rows('game').forEach(r => { if (!r[1] || r[1] === '(chưa nhập tên)') return; const x = stu(r[1]); x.games++; String(r[6] || '').split('; ').filter(String).forEach(pp => x.pairs[pp] = 1); seen(x, r[0]); });
-  rows('visit').forEach(r => { if (!r[1] || r[1] === '(chưa nhập tên)') return; const x = stu(r[1]); x.visits++; seen(x, r[0]); });
+  rows('review').filter(r => keep(r[2])).forEach(r => { if (!r[1] || r[1] === '(chưa nhập tên)') return; const x = stu(r[1]); x.pairs[r[3]] = 1; x.reviewed++; seen(x, r[0]); });
+  const games = rows('game').filter(r => keep(r[2])).map(r => ({ time: r[0], name: r[1], lesson: r[2], game: r[3], result: r[4], score: r[5] }));
+  rows('game').filter(r => keep(r[2])).forEach(r => { if (!r[1] || r[1] === '(chưa nhập tên)') return; const x = stu(r[1]); x.games++; String(r[6] || '').split('; ').filter(String).forEach(pp => x.pairs[pp] = 1); seen(x, r[0]); });
+  rows('visit').filter(r => (String(r[2]).indexOf('English-7') >= 0) === E7).forEach(r => { if (!r[1] || r[1] === '(chưa nhập tên)') return; const x = stu(r[1]); x.visits++; seen(x, r[0]); });
   const online = [];
-  rows('online').forEach(r => {
+  rows('online').filter(r => keep(r[3])).forEach(r => {
     const last = new Date(r[4]);
     if (r[1] && r[1] !== '(chưa nhập tên)') seen(stu(r[1]), last);
     if (now - last < ONLINE_MINUTES * 60000 && r[2] !== 'Đã rời trang') online.push({ name: r[1], status: r[2], lesson: r[3], last, since: r[5], device: r[6] });

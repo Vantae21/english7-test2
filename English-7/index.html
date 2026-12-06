@@ -60,7 +60,7 @@ document.getElementById("units").innerHTML = U.map(([n,ic,t,x]) => {
   return `<div class="u soon"><span class="n">UNIT ${n}</span><span class="ic">${ic}</span><h3>${t}</h3></div>`; }).join("");
 const F = ["📚","✏️","🍜","🎵","🌍","⭐","🍋","🎧"];
 for (let i=0;i<10;i++){ const s=document.createElement("span"); s.textContent=F[i%F.length]; s.style.left=(Math.random()*96)+"%"; s.style.animationDelay=(-Math.random()*18)+"s"; document.getElementById("floaty").appendChild(s); }
-KATrack.set({ lesson: "", status: "Trang English 7" });
+KATrack.set({ lesson: "English 7", status: "Trang English 7" });
 })();
 </script>
 </body>
