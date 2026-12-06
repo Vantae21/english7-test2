@@ -16,7 +16,7 @@ Website trên GitHub Pages là trang tĩnh, không tự lưu được dữ liệ
    Bấm **Triển khai**, rồi **Cấp quyền truy cập** (chọn tài khoản → Nâng cao → Đi tới dự án → Cho phép).
 6. Sao chép **URL ứng dụng web**, có dạng `https://script.google.com/macros/s/AKfy…/exec`.
 7. Trên GitHub, mở file `IELTS-vocabulary/config.js`, bấm ✏️, dán URL vào giữa hai dấu ngoặc kép ở `SCRIPT_URL: ""` rồi bấm **Commit changes**.
-8. Đợi 1–2 phút, sau đó mở **trang quản lý**: `…/IELTS-vocabulary/teacher.html` và đăng nhập bằng mật khẩu ở bước 4.
+8. Đợi 1–2 phút, sau đó mở **trang quản lý**: `…/IELTS-vocabulary/quan-ly-761e31.html` và đăng nhập bằng mật khẩu ở bước 4.
 
 ## Cô xem được gì
 
@@ -29,4 +29,4 @@ Website trên GitHub Pages là trang tĩnh, không tự lưu được dữ liệ
 
 - Nếu sửa code Apps Script, phải chọn **Triển khai → Quản lý các lần triển khai → ✏️ → Phiên bản mới** thì thay đổi mới có hiệu lực (URL giữ nguyên).
 - Học sinh được nhận diện theo **tên tự nhập**, nên hãy dặn các em nhập thống nhất, ví dụ `Nguyễn Minh Anh – 10A1`.
-- Muốn xem trước giao diện trang quản lý với dữ liệu mẫu: mở `teacher.html?demo`.
+- Muốn xem trước giao diện trang quản lý với dữ liệu mẫu: mở `quan-ly-761e31.html?demo`.

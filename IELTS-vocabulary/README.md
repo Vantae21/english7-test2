@@ -5,7 +5,7 @@ Bài tập từ vựng IELTS làm trực tuyến: đồng hồ đếm ngược, 
 | Đường dẫn | Nội dung |
 |---|---|
 | `confusing-words-1/` | Confusing words & false friends 1 (câu trong sách + câu luyện thêm) |
-| `teacher.html` | Trang quản lý cho giáo viên (cần bật theo dõi – xem `HUONG-DAN-THEO-DOI.md`) |
+| `quan-ly-761e31.html` | Trang quản lý cho giáo viên (cần bật theo dõi – xem `HUONG-DAN-THEO-DOI.md`) |
 | `sounds/` | Hiệu ứng âm thanh |
 | `config.js` | Dán URL Google Apps Script để bật theo dõi |
 
