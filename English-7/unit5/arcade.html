@@ -13,6 +13,11 @@ body{background-color:#F3EEFF;background-image:radial-gradient(rgba(139,108,240,
 .head p{color:var(--muted);margin:2px 0}
 .how{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
 .how span{background:#fff;border:2px solid #E4DBFF;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:700}
+.room{max-width:900px;margin:16px auto 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-radius:24px;padding:18px 20px;color:#fff;background:linear-gradient(120deg,#8B6CF0,#E5487A);box-shadow:0 6px 0 rgba(139,108,240,.3)}
+.room .ic{font-size:54px}.room h3{margin:0;font-size:23px}.room small{opacity:.9;display:block}
+.room input{width:130px;font:800 24px 'Baloo 2';letter-spacing:6px;text-align:center;padding:6px;border-radius:14px;border:0}
+.room .btn{background:#fff;color:#8B6CF0;box-shadow:0 4px 0 #0002}
+#roomFr{position:fixed;inset:0;z-index:50;background:#2B2140}#roomFr iframe{width:100%;height:100%;border:0}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
 .ag{position:relative;display:flex;gap:14px;align-items:center;text-align:left;border:2.5px solid #EDE6FF;border-radius:22px;padding:18px 16px;background:#fff;box-shadow:0 5px 0 rgba(139,108,240,.15);transition:.15s;color:var(--ink)}
 .ag:hover{transform:translateY(-4px);border-color:#E5487A;box-shadow:0 8px 0 rgba(229,72,122,.2)}
@@ -97,7 +102,10 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
       <p>Chơi game bằng <b>năng lượng</b>. Hết năng lượng thì trả lời câu hỏi tiếng Anh để nạp tiếp!</p></div>
     <div class="how"><span>⚡ Năng lượng giảm dần khi chơi</span><span>✅ Trả lời đúng = nạp năng lượng</span><span>💥 Bị thương mất năng lượng</span><span>🌻 Chơi xong được điểm khu vườn</span></div>
     <div class="card" style="max-width:620px;margin:10px auto"><b>👋 Họ tên và lớp của em</b><div id="who" style="margin-top:8px"></div></div>
+    <div class="room"><span class="ic">🏰</span><div style="flex:1;min-width:220px"><h3>Cứu công chúa · Chơi cả lớp</h3><small>Nhập mã phòng cô cho để đua cùng cả lớp. Chưa có mã? Bấm "Chơi thử".</small></div>
+      <input id="rCode" inputmode="numeric" maxlength="6" placeholder="––––"><button class="btn" id="rGo">🚀 Vào phòng</button><button class="btn" id="rSolo">🎮 Chơi thử</button></div>
     <div class="agrid" id="agrid"></div>
+    <p style="text-align:center;margin-top:18px"><a href="?co" id="rCo" style="color:var(--muted);font-size:13px">👩‍🏫 Cô mở phòng chơi cả lớp</a></p>
   </section>
 
   <section id="setup" class="hidden">
@@ -132,6 +140,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
   <section id="end" class="hidden"></section>
   <footer class="ft">Made with 🧡 by <span class="sig" style="font-size:20px">Ms. Kim Anh</span></footer>
 </div>
+<div id="roomFr" class="hidden"></div>
 <div class="toast" id="toast"></div>
 
 <script src="../assets/config.js"></script>
@@ -327,6 +336,15 @@ function finish(){
   $("again").onclick = () => start(S.cfg); $("other").onclick = menu;
   E7Audio.stopMusic(); clearTimeout(window._mt); if (nr || S.qOk >= 8) E7Audio.jingle("clear"); else E7Audio.jingle("over");
 }
+/* ---------- phòng chơi cả lớp (Cứu công chúa) ---------- */
+function openRoom(src){ stopLoop && stopLoop(); window.E7Audio && E7Audio.stopMusic(); $("roomFr").innerHTML = `<iframe src="${src}" allow="autoplay; fullscreen"></iframe>`; $("roomFr").classList.remove("hidden"); document.body.style.overflow = "hidden"; }
+function closeRoom(){ $("roomFr").innerHTML = ""; $("roomFr").classList.add("hidden"); document.body.style.overflow = ""; history.replaceState(null, "", location.pathname); menu(); }
+window.addEventListener("message", e => { if (e.data === "e7room:close") closeRoom(); });
+$("rGo").onclick = () => { const c = $("rCode").value.replace(/\D/g, ""); if (c.length < 4) { toast("Em nhập mã phòng 4 số cô cho nhé!"); return; } if (!WHO.check(toast)) return; openRoom("../phong/?code=" + c); };
+$("rSolo").onclick = () => { if (!WHO.check(toast)) return; openRoom("../phong/?solo=1"); };
+$("rCo").onclick = e => { e.preventDefault(); openRoom("../phong/co.html"); };
+{ const P = new URLSearchParams(location.search); if (P.get("code")) { $("rCode").value = P.get("code").replace(/\D/g, ""); openRoom("../phong/?code=" + $("rCode").value); } else if (P.has("co")) openRoom("../phong/co.html"); }
+
 menu();
 const q = new URLSearchParams(location.search).get("g"); if (q) { const g = GAMES.find(x => x.id === q); if (g && E7Student.full(E7Student.get())) setup(g); }
 })();

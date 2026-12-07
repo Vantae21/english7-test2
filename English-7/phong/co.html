@@ -31,7 +31,7 @@ select,input[type=text],input[type=password]{font:700 16px Quicksand;padding:9px
 </head>
 <body>
 <div class="wrap">
-  <div class="kicker">English 7 · Phòng chơi cả lớp</div>
+  <div class="kicker">English 7 · Game Arcade · Phòng chơi cả lớp</div><p style="margin:0 0 6px"><a href="../unit5/arcade.html" target="_top" id="cBack">⬅ Về Game Arcade</a></p>
   <h1 style="margin:0 0 10px">👩‍🏫 Điều khiển phòng “Cứu công chúa”</h1>
 
   <div class="card" id="cLogin">
@@ -92,7 +92,7 @@ $("bNew").onclick = async () => { $("nMsg").textContent = "⏳ Đang tạo…";
     if (r.error === "wrong_key") { $("nMsg").textContent = ""; toast("Sai mã giáo viên"); show("cLogin"); return; } $("nMsg").textContent = ""; open(r); }
   catch(e) { $("nMsg").textContent = "Không kết nối được máy chủ."; } };
 $("bOpen").onclick = async () => { const code = $("oCode").value.replace(/\D/g,""); if (!code) return; const r = await api("room_state", { code }); if (r.error) { toast("Không tìm thấy phòng (phòng chỉ lưu 6 giờ)."); return; } open(r); };
-const linkOf = code => location.href.replace(/co\.html.*$/, "") + "?code=" + code;
+const linkOf = code => new window.URL("../unit5/arcade.html?code=" + code, location.href).href;
 function open(r){ R = r; show("cRoom"); $("rCode").textContent = r.code; $("rLink").textContent = linkOf(r.code); try { localStorage.setItem("e7r_last", r.code); } catch(e){} paint(r); poll(); }
 async function poll(){ clearTimeout(timer); try { const r = await api("room_state", { code: R.code }); if (!r.error) paint(r); } catch(e){} timer = setTimeout(poll, 3000); }
 async function ctl(cmd, extra){ try { const r = await api("room_ctl", Object.assign({ code: R.code, cmd }, extra || {})); if (r.error) { toast(r.error === "wrong_key" ? "Sai mã giáo viên" : "Có lỗi, cô thử lại"); return; } paint(r); } catch(e) { toast("Không kết nối được"); } }
@@ -116,6 +116,7 @@ function paint(r){
   $("rPod").innerHTML = r.state === "end" && ps.length ? `<div class="pod">${[1,0,2].map(i => ps[i] ? `<div style="background:${["#F2C14E","#B8C4D6","#D9905A"][i]};height:${[150,110,80][i]}px">${["🥇","🥈","🥉"][i]}<br>${esc(E7Student.parse(ps[i].name).name || ps[i].name)}<br><small>${ps[i].done ? "về đích" : ps[i].m + " m"}</small></div>` : "").join("")}</div>` : "";
   $("rFeed").innerHTML = (r.feed || []).slice().reverse().map(([t, txt]) => `<div><small style="opacity:.55">${new Date(t).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}</small> ${esc(txt)}</div>`).join("");
 }
+$("cBack").onclick = e => { if (window.top !== window.self) { e.preventDefault(); parent.postMessage("e7room:close", "*"); } };
 const qc = new URLSearchParams(location.search).get("code"); if (KEY && qc) { $("oCode").value = qc; $("bOpen").click(); }
 })();
 </script>

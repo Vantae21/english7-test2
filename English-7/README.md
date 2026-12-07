@@ -24,6 +24,7 @@ Kết quả bài làm và trò chơi hiện ở trang quản lý của cô (`IEL
 - Không dùng nhạc/âm thanh gốc của các game thương mại (Mario, Bomberman, Pac-Man, Plants vs. Zombies, Sonic) vì có bản quyền.
 
 ## 🏰 Phòng chơi cả lớp – Cứu công chúa (`phong/`)
+- Mở từ **Game Arcade** (`unit5/arcade.html`): ô “Cứu công chúa · Chơi cả lớp” ở đầu trang; link gửi học sinh `unit5/arcade.html?code=XXXX`; cô mở phòng bằng `unit5/arcade.html?co` (nút nhỏ cuối trang arcade, hoặc nút trên trang quản lý). Các trang trong `phong/` chạy lồng bên trong trang arcade.
 - `phong/co.html` – trang của cô: nhập mã giáo viên → tạo phòng (tên, loại câu hỏi, 300/600/1000 m, 5–20 phút) → chiếu **mã 4 số** → 🚀 Bắt đầu / 🏁 Kết thúc / 🔄 Ván mới, xem đường đua trực tiếp, mời học sinh ra khỏi phòng.
 - `phong/index.html?code=XXXX` – trang học sinh: nhập mã, họ tên – lớp, chọn màu nhân vật → chờ cô bắt đầu → chạy về lâu đài cứu công chúa.
   - ⚡ năng lượng: đi 0,5⚡/m, nhảy 2⚡; trả lời đúng +15⚡ (+2 mỗi câu đúng liên tiếp, tối đa +10).

@@ -62,7 +62,7 @@ body{display:flex;flex-direction:column;background:#2B2140}
   <div class="en" id="en"><i id="enI"></i><b id="enT">⚡ 0</b></div>
   <span class="chip" id="hLife">❤️ 5</span><span class="chip" id="hStreak">🔥 0</span><span class="chip">⛰ <b id="hM">0</b> m</span>
   <span class="chip" id="hRank">🏅 #1</span><span class="chip hm">✅ <b id="hOk">0/0</b></span><span class="chip">🪙 <b id="hCoin">0</b></span><span class="chip">⏱ <b id="hTime">00:00</b></span>
-  <button class="btn sm mango" id="bShop">🎒</button><button class="btn sm" id="bEnd">🏁 Nộp</button>
+  <button class="btn sm mango" id="bShop">🎒</button><button class="btn sm" id="bEnd">🏁 Nộp</button><button class="btn sm ghost" id="bBack" title="Về Game Arcade">✖</button>
 </div>
 <div id="stage">
   <canvas id="cv"></canvas>
@@ -85,6 +85,7 @@ body{display:flex;flex-direction:column;background:#2B2140}
       👸 Công chúa đang bị nhốt ở cuối đường — về đích trước để giải cứu nàng!</div>
     <div class="err" id="jErr"></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="jGo" style="flex:1">🚀 Vào chơi!</button><button class="btn ghost" id="jSolo">🎮 Chơi thử một mình</button></div>
+    <p style="text-align:center;margin:10px 0 0"><a href="../unit5/arcade.html" target="_top" id="jBack">⬅ Về Game Arcade</a></p>
   </div></div>
 
   <!-- chờ -->
@@ -380,7 +381,7 @@ function finish(why){
       <div style="font:800 46px 'Baloo 2';color:#8B6CF0">${SOLO ? s.m + " m" : "Hạng " + rank + "/" + nPlayers}</div>
       <p>⛰ ${s.m} m · ✅ ${G.ok}/${G.n} câu đúng · 🪙 ${G.coin} xu · ❤️ ${G.lives}</p></div>
       ${!SOLO && ps.length ? `<table class="rk">${ps.slice(0, 12).map((p, i) => `<tr class="${p.pid === PID ? "me" : ""}"><td>${i < 3 ? ["🥇","🥈","🥉"][i] : i + 1}</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${p.color}"></span> ${esc(E7Student.parse(p.name).name || p.name)}</td><td>${p.done ? "👸 về đích" : p.m + " m"}</td><td>✅ ${p.ok}</td></tr>`).join("")}</table>` : ""}
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">${SOLO ? `<button class="btn" onclick="location.reload()">🔄 Chơi lại</button>` : ""}<a class="btn ghost" href="../garden.html">🌻 Khu vườn của em</a><a class="btn ghost" href="../unit5/">🍜 Về Unit 5</a></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">${SOLO ? `<button class="btn" onclick="location.reload()">🔄 Chơi lại</button>` : ""}<a class="btn ghost" href="../unit5/arcade.html" target="_top">🕹️ Game Arcade</a><a class="btn ghost" href="../garden.html" target="_top">🌻 Khu vườn của em</a></div>
       ${KATrack.enabled ? `<p style="text-align:center;color:var(--ok);font-size:13px">✅ Kết quả đã gửi cho cô.</p>` : ""}`;
     $("ovRes").classList.remove("hidden"); $("ovRes").dataset.done = "1";
   }
@@ -395,6 +396,10 @@ document.addEventListener("keyup", e => { const k = KM[e.key]; if (k) K[k] = 0; 
 [["bL","left"],["bR","right"],["bJ","up"]].forEach(([id, k]) => { const b = $(id);
   const on = e => { e.preventDefault(); K[k] = 1; b.classList.add("dn"); }, off = e => { e.preventDefault(); K[k] = 0; b.classList.remove("dn"); };
   b.addEventListener("pointerdown", on); b.addEventListener("pointerup", off); b.addEventListener("pointerleave", off); b.addEventListener("pointercancel", off); });
+const INFR = window.top !== window.self, back = () => { if (INFR) parent.postMessage("e7room:close", "*"); else location.href = "../unit5/arcade.html"; };
+$("jBack").onclick = e => { if (INFR) { e.preventDefault(); back(); } };
+$("bBack").onclick = () => { if (!G || G.over || confirm("Thoát khỏi phòng chơi? Kết quả lượt này sẽ không được tính.")) { if (G) G.over = true; back(); } };
+if (new URLSearchParams(location.search).get("solo") && E7Student.full(E7Student.get())) setTimeout(() => $("jSolo").click(), 50);
 window.addEventListener("beforeunload", e => { if (G && !G.over) { e.preventDefault(); e.returnValue = ""; } });
 fit();
 })();
