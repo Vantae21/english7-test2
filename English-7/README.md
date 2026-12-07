@@ -17,3 +17,7 @@ Sửa câu hỏi: mở file trong `unit5/data/`. Mỗi câu `{ t:"mc", q, o:[…
 `t:"fill"` gõ đáp án (a có thể là danh sách đáp án chấp nhận), `t:"order"` sắp xếp từ, `t:"sel"` chọn trong danh sách.
 
 Kết quả bài làm và trò chơi hiện ở trang quản lý của cô (`IELTS-vocabulary/quan-ly-761e31.html`), chọn bài **English 7 · Unit 5: Food and drink**.
+
+## Âm thanh
+- `unit5/sfx/jump.mp3` (tiếng nhảy) và `unit5/sfx/race-bgm.mp3` (nhạc đua xe): từ Pixabay, giấy phép Pixabay (dùng miễn phí). Các âm thanh khác được tạo bằng Web Audio trong `unit5/arcade-audio.js`.
+- Không dùng nhạc/âm thanh gốc của các game thương mại (Mario, Bomberman, Pac-Man, Plants vs. Zombies, Sonic) vì có bản quyền.

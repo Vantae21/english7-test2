@@ -79,7 +79,12 @@
     nope: () => tone("square", 160, 140, .15, .1),
     winGarden: () => arp("triangle", [72, 76, 79, 84, 79, 84, 88], .12, .16)
   };
-  function play(n) { if (!on || !FX[n] || !init()) return; try { FX[n](); } catch (e) {} }
+  /* âm thanh từ file (Pixabay – giấy phép miễn phí): tiếng nhảy */
+  const FILES = { jump: ["sfx/jump.mp3", 1, .7], hop: ["sfx/jump.mp3", 1, .6], hop2: ["sfx/jump.mp3", 1.3, .55] }, BUF = {};
+  function loadFiles() { [...new Set(Object.values(FILES).map(f => f[0]))].forEach(u => { if (BUF[u] !== undefined) return; BUF[u] = null;
+    fetch(u).then(r => r.arrayBuffer()).then(a => ctx.decodeAudioData(a)).then(b => BUF[u] = b).catch(() => {}); }); }
+  function playFile(n) { const f = FILES[n], b = f && BUF[f[0]]; if (!b) return false; const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.playbackRate.value = f[1]; g.gain.value = f[2]; s.connect(g).connect(master); s.start(); return true; }
+  function play(n) { if (!on || !init()) return; loadFiles(); try { if (playFile(n)) return; FX[n] && FX[n](); } catch (e) {} }
 
   /* ---- nhạc nền (giai điệu tự soạn) ---- */
   const SONGS = {
@@ -91,8 +96,12 @@
     vuon:{ bpm: 96, lead: [69, 0, 72, 0, 76, 0, 74, 72, 71, 0, 69, 0, 68, 0, 71, 0, 69, 0, 72, 0, 76, 79, 77, 76, 74, 0, 71, 0, 69, 0, 0, 0], bass: [45, 52, 57, 52, 44, 52, 56, 52, 45, 52, 57, 52, 40, 47, 52, 47], lt: "triangle", bt: "triangle" }
   };
   let mTimer = null, mStep = 0, sirenOsc = null, sirenRate = 1;
+  /* nhạc nền từ file (Pixabay – giấy phép miễn phí): đua xe */
+  const MFILES = { xe: ["sfx/race-bgm.mp3", .32] }; let mAudio = null;
   function music(name) {
-    stopMusic(); if (!musicOn || !on || !init()) return; const S = SONGS[name]; if (!S) return;
+    stopMusic(); if (!musicOn || !on || !init()) return; loadFiles();
+    if (MFILES[name]) { mAudio = mAudio && mAudio._src === MFILES[name][0] ? mAudio : Object.assign(new Audio(MFILES[name][0]), { loop: true, _src: MFILES[name][0] }); mAudio.volume = MFILES[name][1]; mAudio.play().catch(() => {}); return; }
+    const S = SONGS[name]; if (!S) return;
     if (S.siren) { sirenOsc = ctx.createOscillator(); const g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
       sirenOsc.type = "triangle"; sirenOsc.frequency.value = 420; lfo.frequency.value = 2.2; lg.gain.value = 110; lfo.connect(lg).connect(sirenOsc.frequency); g.gain.value = .07;
       sirenOsc.connect(g).connect(musicGain); sirenOsc.start(); lfo.start(); sirenOsc._lfo = lfo; return; }
@@ -105,7 +114,7 @@
       mStep++; }, step * 1000);
   }
   function siren(rate) { if (sirenOsc && sirenOsc._lfo) sirenOsc._lfo.frequency.value = 2.2 * rate; }
-  function stopMusic() { clearInterval(mTimer); mTimer = null; if (sirenOsc) { try { sirenOsc.stop(); sirenOsc._lfo.stop(); } catch (e) {} sirenOsc = null; } engineOff(); }
+  function stopMusic() { if (mAudio) mAudio.pause(); clearInterval(mTimer); mTimer = null; if (sirenOsc) { try { sirenOsc.stop(); sirenOsc._lfo.stop(); } catch (e) {} sirenOsc = null; } engineOff(); }
   /* động cơ xe */
   let eng = null;
   function engine(speed) { if (!on || !init()) return; if (!eng) { const o = ctx.createOscillator(), o2 = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();

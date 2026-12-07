@@ -31,6 +31,16 @@ body{background-color:#F3EEFF;background-image:radial-gradient(rgba(139,108,240,
 .setcard select{width:100%;font:700 16px Quicksand,sans-serif;padding:12px 14px;border-radius:16px;border:2.5px solid #E4DBFF;background:#fff;color:var(--ink)}
 .setcard select:focus{outline:none;border-color:#8B6CF0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.skins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.skin{border:2.5px solid #E4DBFF;background:#FDFBFF;border-radius:16px;padding:6px 4px 8px;text-align:center;color:var(--ink);transition:.12s}
+.skin canvas{width:90px;height:90px;display:block;margin:0 auto;aspect-ratio:auto}
+.skin b{display:block;font-size:13.5px}.skin small{display:block;font-size:11.5px;color:var(--muted);line-height:1.25;min-height:28px}
+.skin.on{border-color:#E5487A;background:#FFF0F6;box-shadow:0 4px 0 #F7B5CD;transform:translateY(-2px)}
+.levels{display:flex;flex-wrap:wrap;gap:6px}
+.lvb{width:46px;height:46px;border-radius:14px;border:2.5px solid #E4DBFF;background:#fff;font:800 16px 'Baloo 2',sans-serif;color:#5B45C4;position:relative}
+.lvb.on{background:#8B6CF0;border-color:#5B45C4;color:#fff;box-shadow:0 3px 0 #5B45C4}
+.lvb.lock{opacity:.4;cursor:not-allowed}.lvb .st{position:absolute;top:-8px;right:-6px;font-size:13px}
+@media (max-width:620px){.skins{grid-template-columns:repeat(2,1fr)}}
 /* play */
 #play{max-width:1000px;margin:0 auto}
 .hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
@@ -93,6 +103,10 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
   <section id="setup" class="hidden">
     <div class="card setcard">
       <div class="gi"><span class="ic" id="sIc"></span><div><h2 style="margin:0" id="sName"></h2><small style="color:var(--muted)" id="sDesc"></small></div></div>
+      <label>🧑 Chọn nhân vật</label>
+      <div class="skins" id="skins"></div>
+      <label>🗺️ Chọn màn <small style="color:var(--muted);font-weight:600">· qua màn nào sẽ mở khoá màn tiếp theo, màn sau khó hơn màn trước</small></label>
+      <div class="levels" id="levels"></div>
       <label>🎚️ Độ khó</label>
       <select id="cDiff"><option value="0">🌱 Dễ — chậm, ít quái, câu hỏi từ vựng</option><option value="1">🔥 Vừa — vừa sức, quái & chướng ngại nhiều hơn</option><option value="2">⚡ Khó — nhanh, nhiều quái, thêm câu ngữ pháp</option><option value="3">💀 Siêu khó — dành cho cao thủ, câu hỏi tổng hợp</option></select>
       <label>⏱️ Thời gian chơi</label>
@@ -178,6 +192,16 @@ function setup(g){
   $("sIc").textContent = g.icon; $("sName").textContent = g.name; $("sDesc").textContent = g.desc;
   let c = {}; try { c = JSON.parse(localStorage.getItem("e7a_cfg") || "{}"); } catch(e){}
   $("cDiff").value = c.diff ?? 1; $("cTime").value = c.time ?? 10; $("cPer").value = c.per ?? 50; $("cMax").value = c.max ?? 300;
+  /* nhân vật */
+  let sk = 0; try { sk = +(localStorage.getItem("e7a_skin_" + g.id) || 0); } catch(e){}
+  const SK = $("skins"); SK.innerHTML = (g.skins || []).map((s, i) => `<button class="skin ${i === sk ? "on" : ""}" data-i="${i}"><canvas width="180" height="180"></canvas><b>${s.name}</b><small>${s.perk}</small></button>`).join("");
+  SK.querySelectorAll(".skin").forEach((b, i) => { const cc = b.querySelector("canvas").getContext("2d"); cc.scale(2, 2); try { g.drawSkin.call(g, cc, i); } catch(e){}
+    b.onclick = () => { SK.querySelectorAll(".skin").forEach(x => x.classList.toggle("on", x === b)); try { localStorage.setItem("e7a_skin_" + g.id, i); } catch(e){} sfx("pop"); }; });
+  /* màn chơi */
+  let best = 1; try { best = Math.max(1, +(localStorage.getItem("e7a_lv_" + g.id) || 1)); } catch(e){}
+  const maxShow = Math.max(10, best + 1); let selLv = best;
+  const LV = $("levels"); LV.innerHTML = Array.from({ length: maxShow }, (_, i) => i + 1).map(n => `<button class="lvb ${n === selLv ? "on" : ""} ${n > best ? "lock" : ""}" data-n="${n}">${n > best ? "🔒" : n}${n < best ? '<span class="st">⭐</span>' : ""}</button>`).join("");
+  LV.querySelectorAll(".lvb").forEach(b => b.onclick = () => { const n = +b.dataset.n; if (n > best) { toast("🔒 Qua màn " + (n - 1) + " để mở khoá màn này"); return; } LV.querySelectorAll(".lvb").forEach(x => x.classList.toggle("on", x === b)); sfx("pop"); });
   $("sKeys").textContent = g.keys + (g.touch ? "" : " · 📱 Điện thoại: dùng nút bấm dưới màn hình");
 }
 $("back2").onclick = menu;
@@ -188,16 +212,17 @@ const K = { left:0, right:0, up:0, down:0, a:0 };
 const cv = $("cv"), ctx = cv.getContext("2d");
 function fit(){ const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = 800 * dpr; cv.height = 450 * dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
 $("go").onclick = () => {
-  const cfg = { diff:+$("cDiff").value, time:+$("cTime").value, per:+$("cPer").value, max:+$("cMax").value };
+  const on = $("skins").querySelector(".skin.on"), lv = $("levels").querySelector(".lvb.on");
+  const cfg = { diff:+$("cDiff").value, time:+$("cTime").value, per:+$("cPer").value, max:+$("cMax").value, skin: on ? +on.dataset.i : 0, level: lv ? +lv.dataset.n : 1 };
   try { localStorage.setItem("e7a_cfg", JSON.stringify(cfg)); } catch(e){}
   start(cfg);
 };
 function start(cfg){
   fit(); buildBank(cfg.diff);
-  S = { cfg, energy: cfg.max * .6, left: cfg.time * 60, score: 0, qN: 0, qOk: 0, words: new Set(), paused: false, quiz: false, hurts: 0, t0: Date.now() };
-  const api = { W: 800, H: 450, diff: cfg.diff,
+  S = { cfg, bestLv: cfg.level || 1, energy: cfg.max * .6, left: cfg.time * 60, score: 0, qN: 0, qOk: 0, words: new Set(), paused: false, quiz: false, hurts: 0, t0: Date.now() };
+  const api = { W: 800, H: 450, diff: cfg.diff, skin: cfg.skin || 0, startLevel: cfg.level || 1,
     score: n => { S.score += n; }, toast, snd: n => E7Audio.play(n), sfx: n => E7Audio.play(n),
-    hurt: silent => { S.hurts++; S.energy -= cfg.max * .15; if (!silent) E7Audio.play("hurt"); flash(); },
+    hurt: (silent, f) => { S.hurts++; S.energy -= cfg.max * .15 * (f == null ? 1 : f); if (!silent) E7Audio.play("hurt"); flash(); },
     next: msg => banner(msg) };
   GAME.init(api);
   show("play"); buildPad(); $("pKeys").textContent = $("sKeys").textContent;
@@ -211,6 +236,7 @@ function loop(t){
   if (!S.paused && !S.quiz) {
     const d = S.cfg.diff; S.energy -= S.cfg.max / (120 - d * 20) * dt; S.left -= dt;
     GAME.update(dt, K);
+    if ((GAME.lv || 1) > S.bestLv) { S.bestLv = GAME.lv; try { if (GAME.lv > +(localStorage.getItem("e7a_lv_" + GAME.id) || 1)) localStorage.setItem("e7a_lv_" + GAME.id, GAME.lv); } catch(e){} }
     if (S.left <= 0) return finish();
     if (S.energy <= 0) { S.energy = 0; openQuiz(true); }
   }
@@ -283,11 +309,12 @@ stage.addEventListener("pointerup", () => { if (GAME && !GAME.touch) K.a = 0; })
 document.addEventListener("visibilitychange", () => { if (document.hidden && S && !S.quiz && !$("play").classList.contains("hidden")) { S.paused = true; $("pause").textContent = "▶"; E7Audio.stopMusic(); } });
 
 /* ---------- end ---------- */
+function cfg0(){ return S.cfg.level || 1; }
 function finish(){
   stopLoop(); const sc = Math.floor(S.score), mins = Math.round((S.cfg.time * 60 - Math.max(0, S.left)) / 6) / 10;
   let nr = false; try { const old = +(localStorage.getItem("e7a_best_" + GAME.id) || 0); if (sc > old) { localStorage.setItem("e7a_best_" + GAME.id, sc); nr = true; } } catch(e){}
   const pts = 3 + Math.min(15, S.qOk);
-  KATrack.send("game", { game: "Arcade: " + GAME.name, result: `${sc} điểm · màn ${GAME.lv || 1} · đúng ${S.qOk}/${S.qN} câu · ${DIFF[S.cfg.diff]} · ${mins} phút`, score: Math.min(15, S.qOk), pairs: [...S.words] });
+  KATrack.send("game", { game: "Arcade: " + GAME.name, result: `${sc} điểm · màn ${cfg0()} → ${GAME.lv || 1} · ${(GAME.skins && GAME.skins[S.cfg.skin || 0] || {}).name || ""} · đúng ${S.qOk}/${S.qN} câu · ${DIFF[S.cfg.diff]} · ${mins} phút`, score: Math.min(15, S.qOk), pairs: [...S.words] });
   KATrack.set({ status: "Xem kết quả: Arcade " + GAME.name });
   show("end");
   $("end").innerHTML = `<div class="card endcard"><div style="font-size:70px">${nr ? "🏆" : "🎮"}</div><div class="kicker">${GAME.icon} ${GAME.name} · ${DIFF[S.cfg.diff]}</div><div class="sc">${sc} điểm</div>${nr ? `<b style="color:var(--tomato-d)">🎊 Kỷ lục mới!</b>` : ""}
