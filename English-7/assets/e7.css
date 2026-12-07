@@ -1,15 +1,16 @@
 /* English 7 · Ms. Kim Anh — giao diện chung (chủ đề Food & Drink) */
 :root{
-  --cream:#FFF8EE;--paper:#FFFFFF;--ink:#3B2A20;--muted:#8A7564;--line:#F1E3D3;
-  --tomato:#FF6B4A;--tomato-d:#E2502F;--mango:#FFB443;--mango-d:#E89A20;--mint:#2FBF94;--mint-d:#1E9C77;
+  --cream:#F5EFE1;--paper:#FFFDF7;--ink:#3A3226;--muted:#857761;--line:#E9DDC6;
+  --tomato:#E07B4F;--tomato-d:#B95A33;--mango:#F2B84B;--mango-d:#C98E22;--mint:#6FA35A;--mint-d:#4E7E3E;
+  --forest:#3F5B3A;--forest-d:#2C4429;--leaf:#8DB36A;--wood:#9A6A3E;--wood-d:#6E4726;--sky2:#BFE1EA;--blush:#F4C1B4;
   --berry:#E5487A;--sky:#3D9BF0;--grape:#8B6CF0;--rose:#C9505E;
   --ok:#1DAA6E;--ok-bg:#DDF7EA;--no:#E5486F;--no-bg:#FFE4EA;
-  --r:22px;--shadow:0 6px 0 rgba(120,70,30,.12);
+  --r:24px;--shadow:0 6px 0 rgba(120,90,50,.10);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:Quicksand,system-ui,sans-serif;font-weight:600;color:var(--ink);background:var(--cream);min-height:100vh;
-  background-image:radial-gradient(rgba(255,107,74,.13) 1.6px,transparent 1.6px);background-size:24px 24px;background-attachment:fixed;overflow-x:hidden}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%237FA55A' fill-opacity='.10'%3E%3Cpath d='M20 30c6-10 18-10 22-2-8 2-14 6-22 2z'/%3E%3Cpath d='M86 82c4-9 15-11 20-4-7 3-12 6-20 4z'/%3E%3Ccircle cx='70' cy='26' r='2.2'/%3E%3Ccircle cx='30' cy='92' r='2'/%3E%3C/g%3E%3C/svg%3E");background-size:120px 120px;background-attachment:fixed;overflow-x:hidden}
 h1,h2,h3,h4,.baloo{font-family:"Baloo 2",Quicksand,sans-serif;line-height:1.15}
 a{color:inherit}
 button{font-family:inherit;cursor:pointer}
@@ -22,7 +23,7 @@ button{font-family:inherit;cursor:pointer}
 @keyframes fl{0%{transform:translateY(105vh) rotate(0)}100%{transform:translateY(-15vh) rotate(360deg)}}
 
 /* top bar */
-.topbar{position:sticky;top:0;z-index:30;background:rgba(255,248,238,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(250,245,233,.9);box-shadow:0 2px 0 rgba(154,106,62,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
 .topbar .in{max-width:900px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:10px}
 .back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;white-space:nowrap}
 .back:hover{border-color:var(--tomato)}
@@ -42,7 +43,7 @@ button{font-family:inherit;cursor:pointer}
 .btn[disabled]{opacity:.45;pointer-events:none}
 
 /* cards */
-.card{background:var(--paper);border-radius:var(--r);border:2px solid var(--line);box-shadow:var(--shadow);padding:20px}
+.card{background:var(--paper);border-radius:var(--r);border:2px solid var(--line);box-shadow:0 6px 0 rgba(120,90,50,.10),0 14px 30px -18px rgba(70,60,30,.35);padding:20px}
 .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:26px}
 .kicker{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tomato-d)}
 .emo{font-size:58px;line-height:1.1;display:inline-block}
