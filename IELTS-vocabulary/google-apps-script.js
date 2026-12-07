@@ -31,6 +31,9 @@ function sheet_(key) {
 const norm_ = s => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
 const clip_ = (s, n) => String(s == null ? '' : s).slice(0, n || 300);
 
+/* chấp nhận cả mảng lẫn chuỗi */
+function arr_(v) { return Array.isArray(v) ? v : (v == null || v === '' ? [] : String(v).split(/;\s*|,\s*/)); }
+
 function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return out_('bad'); }
@@ -48,11 +51,12 @@ function doPost(e) {
       let attempt = 1;
       const n = sh.getLastRow() - 1;
       if (n > 0) sh.getRange(2, 2, n, 2).getValues().forEach(r => { if (norm_(r[0]) === key && r[1] === lesson) attempt++; });
-      sh.appendRow([now, name, lesson, clip_(d.set, 80), +d.ok || 0, +d.n || 0, +d.mark || 0, +d.used || 0, attempt, d.timeUp ? 'Có' : '', +d.blank || 0,
-        (d.wrong || []).join('; '), (d.pairs || []).join('; '), clip_((d.qids || []).join(','), 4000), clip_(d.lang, 4), clip_(d.device, 60), clip_(d.sid, 20)]);
+      const w = d.when ? new Date(d.when) : null, when = w && !isNaN(w) && now - w < 30 * 864e5 && w <= now ? w : now;
+      sh.appendRow([when, name, lesson, clip_(d.set, 80), +d.ok || 0, +d.n || 0, +d.mark || 0, +d.used || 0, attempt, d.timeUp ? 'Có' : '', +d.blank || 0,
+        arr_(d.wrong).join('; '), arr_(d.pairs).join('; '), clip_(arr_(d.qids).join(','), 4000), clip_(d.lang, 4), clip_(d.device, 60), clip_(d.sid, 20)]);
       upsertOnline_(d, name, now);
     } else if (d.type === 'game') {
-      sheet_('game').appendRow([now, name, clip_(d.lesson, 80), clip_(d.game, 40), clip_(d.result, 160), d.score == null ? '' : +d.score || 0, (d.pairs || []).join('; '), clip_(d.device, 60), clip_(d.sid, 20)]);
+      sheet_('game').appendRow([now, name, clip_(d.lesson, 80), clip_(d.game, 40), clip_(d.result, 160), d.score == null ? '' : +d.score || 0, arr_(d.pairs).join('; '), clip_(d.device, 60), clip_(d.sid, 20)]);
       upsertOnline_(d, name, now);
     } else if (d.type === 'review') {
       sheet_('review').appendRow([now, name, clip_(d.lesson, 80), clip_(d.pair, 80), clip_(d.sid, 20)]);

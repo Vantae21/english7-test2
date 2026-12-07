@@ -413,7 +413,7 @@ function submit(timeUp){
   R.querySelectorAll(".bl").forEach(b => b.classList.remove("ans"));
   if (mark >= 8) { confetti(); sfx("fanfare"); setTimeout(()=>sfx("applause"), 600); } else sfx("soft");
   /* tracking */
-  const wrong = S.list.filter(q => !correct(q)).map(q => "Câu " + q.num).slice(0, 40).join(", ");
+  const wrong = S.list.filter(q => !correct(q)).map(q => "Câu " + q.num).slice(0, 40);
   KATrack.set({ status: `Xem kết quả: ${SET.title} · ${mark}/10` });
   KATrack.send("submit", { set: SET.title + (S.retry ? " (làm lại câu sai)" : ""), ok, n, mark, used, blank: S.list.filter(q => !answered(q)).length, timeUp: !!timeUp, wrong, pairs: [], qids: S.list.map(q => ID + ":" + q.key) });
   if (KATrack.enabled) { $("sentOk").textContent = "✅ Kết quả đã được gửi cho cô lúc " + new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"}); $("sentOk").classList.remove("hidden"); }
