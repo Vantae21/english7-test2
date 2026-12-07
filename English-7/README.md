@@ -52,3 +52,7 @@ Kết quả bài làm và trò chơi hiện ở trang quản lý của cô (`IEL
 - `unit6/`: 8 bài (từ vựng, phát âm /tʃ/–/dʒ/ & trọng âm, giới từ, word form, đọc, viết, nghe 5 phần dùng audio & lời thoại của cô, đề kiểm tra 35 câu) + danh sách 28 từ vựng (chạm để nghe).
 - `on-tap/`: tóm tắt kiến thức Units 1–6 + 2 đề ôn cuối kì I (10 phần theo cấu trúc đề cương).
 - `nang-cao/data/extra1.js, extra2.js`: thêm bộ 3 (từ vựng chuyên sâu kiểu Destination) và bộ 4 (nghe kiểu Cambridge A2 Key / B1 Preliminary, đọc bằng giọng máy – Web Speech API) cho cả 12 Unit.
+
+## 📚 Bài học theo Unit (`bai-hoc/?u=N`, Units 1–4 & 7–12)
+- Mỗi Unit: 3 bài luyện tập cơ bản (Phát âm & từ vựng · Ngữ pháp · Đọc & viết) + 4 bộ nâng cao, lý thuyết trọng tâm, họ từ (word families), danh sách từ vựng có phát âm.
+- Units 1–4 bám khung "Ngữ pháp – từ vựng cơ bản và nâng cao tập 1"; Units 7–12 bám khung "Ngữ pháp Tiếng Anh 7 nâng cao"; trang Ôn tập HK I bổ sung đầy đủ bảng ngữ pháp theo đề cương. Câu hỏi biên soạn mới (không chép nguyên văn sách).

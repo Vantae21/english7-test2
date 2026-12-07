@@ -167,6 +167,7 @@ tr.click{cursor:pointer}
 <script src="nang-cao/data/extra2.js"></script>
 <script src="unit6/data/sets6.js"></script>
 <script src="on-tap/data/hk1.js"></script>
+<script src="bai-hoc/data/u1.js"></script><script src="bai-hoc/data/u2.js"></script><script src="bai-hoc/data/u3.js"></script><script src="bai-hoc/data/u4.js"></script><script src="bai-hoc/data/u7.js"></script><script src="bai-hoc/data/u8.js"></script><script src="bai-hoc/data/u9.js"></script><script src="bai-hoc/data/u10.js"></script><script src="bai-hoc/data/u11.js"></script><script src="bai-hoc/data/u12.js"></script>
 <script src="assets/progress.js"></script>
 <script>
 (function(){
@@ -252,6 +253,7 @@ function paint(){
 const SETS = window.E7_SETS || {};
 $("aSet").innerHTML = `<optgroup label="Unit 5 · Luyện tập & kiểm tra">` + ["v1","g1","g2","g3","g4","w1","s1","s2","r1","r2","l1","t2","t3"].filter(id => SETS[id]).map(id => `<option value="${id}">${SETS[id].icon} ${esc(SETS[id].title)} — ${esc(SETS[id].sub)}</option>`).join("") + `</optgroup>`
   + `<optgroup label="Unit 6 · A visit to a school">` + ["v6","p6","g6","wf6","r6","w6","l6","t6"].filter(id => SETS[id]).map(id => `<option value="${id}">${SETS[id].icon} ${esc(SETS[id].title)}</option>`).join("") + `</optgroup>`
+  + Object.keys(window.E7_BH || {}).map(n => `<optgroup label="📚 Luyện tập Unit ${n}: ${esc(E7_BH[n].title)}">` + ["p","g","r"].map(k => "bh" + n + k).filter(id => SETS[id]).map(id => `<option value="${id}">${SETS[id].icon} ${esc(SETS[id].title)}</option>`).join("") + `</optgroup>`).join("")
   + `<optgroup label="📒 Ôn tập cuối học kì I">` + ["hk1a","hk1b"].filter(id => SETS[id]).map(id => `<option value="${id}">${SETS[id].icon} ${esc(SETS[id].title)}</option>`).join("") + `</optgroup>`
   + Object.keys(window.E7_NC || {}).map(n => `<optgroup label="🚀 Nâng cao · Unit ${n}: ${esc(E7_NC[n].title)}">` + ["a","b","c","d"].map(k => "nc" + n + k).filter(id => SETS[id]).map(id => `<option value="${id}">${SETS[id].icon} ${esc(SETS[id].title)}</option>`).join("") + `</optgroup>`).join("");
 $("aCls").innerHTML = E7Student.CLASSES.map(c => `<label><input type="checkbox" value="${c}"> ${c}</label>`).join("");

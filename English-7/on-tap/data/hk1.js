@@ -20,7 +20,22 @@ E7_THEORY.hk1 = `<h4>📒 Tóm tắt kiến thức Units 1–6</h4>
 <li>A is different from B = A is not like B = A is not the same as B</li>
 <li>A is more … than B = B is not as … as A</li>
 <li>There is no + N = There isn't any + N · a lot of = lots of</li>
-<li>It's necessary for you to V = You must / need to V</li></ul>`;
+<li>It's necessary for you to V = You must / need to V</li></ul>
+<h4>⏰ Thì hiện tại đơn (Unit 1–2)</h4><table><tr><th></th><th>to be</th><th>Động từ thường</th></tr>
+<tr><td>(+)</td><td>I am · He/She/It/N số ít, N không đếm được + is · We/You/They/N số nhiều + are</td><td>He/She/It/N số ít + V-s/es · I/You/We/They/N số nhiều + V</td></tr>
+<tr><td>(–)</td><td>am/is/are + not (isn't, aren't)</td><td>doesn't / don't + V</td></tr>
+<tr><td>(?)</td><td>Am/Is/Are + S …? – Yes, S + am/is/are. / No, S + 'm not/isn't/aren't.</td><td>Does/Do + S + V …? – Yes, S + does/do. / No, S + doesn't/don't.</td></tr>
+<tr><td>Wh-</td><td>Wh- + am/is/are + S …?</td><td>Wh- + do/does + S + V …?</td></tr></table>
+<p>Cách dùng: thói quen hằng ngày; sự thật hiển nhiên (<i>The sun rises in the east.</i>); lịch trình, thời gian biểu (<i>The film starts at 9 p.m.</i>). Dấu hiệu: always, usually, often, sometimes, rarely/hardly, never, every day/week…, once, twice, three times…</p>
+<h4>⏪ Thì quá khứ đơn (Unit 3)</h4><table><tr><th></th><th>to be</th><th>Động từ thường</th></tr>
+<tr><td>(+)</td><td>I/He/She/It/N số ít + was · We/You/They/N số nhiều + were</td><td>S + V-ed / V cột 2</td></tr>
+<tr><td>(–)</td><td>was not (wasn't) / were not (weren't)</td><td>S + didn't + V</td></tr>
+<tr><td>(?)</td><td>Was/Were + S …? – Yes, S + was/were. / No, S + wasn't/weren't.</td><td>Did + S + V …? – Yes, S + did. / No, S + didn't.</td></tr></table>
+<p>Dấu hiệu: yesterday, last night/week/month/year, … ago (two hours ago), in + năm quá khứ, in the past.</p>
+<h4>⚖️ So sánh (Unit 4)</h4><ul><li>Giống: S1 + be (not) + like + S2 · S1 + be (not) + as/so + adj + as + S2 · S1 + be + the same as + S2</li><li>Khác: S1 + be + different from + S2</li></ul>
+<h4>🍎 Danh từ đếm được / không đếm được (Unit 5)</h4><table><tr><th>Đếm được số ít</th><th>Đếm được số nhiều</th><th>Không đếm được</th></tr>
+<tr><td>a + N (a student) · an + N bắt đầu bằng u, e, o, a, i (an apple)</td><td>many + Ns · some (khẳng định, lời mời) · any (phủ định, nghi vấn) · a few (một vài – đủ dùng) · few (rất ít – không đủ) · How many + Ns …?</td><td>much + N · some / any · a little (một ít – đủ dùng) · little (rất ít – không đủ) · How much + N …?</td></tr></table>
+<p>a lot of / lots of dùng cho cả hai loại, thường trong câu khẳng định. Một số danh từ số nhiều đặc biệt: person → people, child → children.</p>`;
 
 E7_SETS.hk1a = { title: "Đề ôn tập cuối kì I · Đề 1", sub: "Units 1–6 · 10 phần · 55 câu", icon: "📒", cat: "test", time: 60, instant: false, exam: true, theory: "hk1",
   sections: [

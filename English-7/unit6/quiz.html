@@ -191,6 +191,8 @@ audio{width:100%;margin:10px 0 2px}
 <script src="../assets/sound.js"></script>
 <script src="../assets/student.js"></script>
 <script src="data/sets6.js"></script>
+<script>Object.keys(window.E7_SETS || {}).forEach(id => { const S = E7_SETS[id]; if (S.listening) return; let s = 0; for (const ch of id) s = (s * 31 + ch.charCodeAt(0)) >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  S.sections.forEach(sec => sec.items.forEach(q => { if (q.t !== "mc" || /<sup>/.test(q.q) || /^[A-D]$/.test(q.o[0])) return; const idx = q.o.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; } q.o = idx.map(i => q.o[i]); q.a = idx.indexOf(q.a); })); });</script>
 <script>
 (function(){
 const $ = id => document.getElementById(id);

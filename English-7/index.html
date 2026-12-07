@@ -129,6 +129,7 @@ footer.ft2{text-align:center;color:var(--muted);font-size:13.5px;padding-top:4px
     <nav class="nav">
       <a href="./" class="on"><span class="ni">🏡</span>Trang chủ</a>
       <a href="hoc-tap.html"><span class="ni">📋</span>Được giao<span class="badge hidden" id="navBadge"></span></a>
+      <a href="bai-hoc/?u=1"><span class="ni">📚</span>Bài học Unit 1–12</a>
       <a href="unit5/"><span class="ni">🍜</span>Unit 5 · Bài học</a>
       <a href="unit6/"><span class="ni">🏫</span>Unit 6 · Bài học</a>
       <a href="nang-cao/"><span class="ni">🚀</span>Nâng cao</a>
@@ -274,9 +275,10 @@ const U = [[1,"🎨","My hobbies","#FFE9C9"],[2,"🥗","Healthy living","#E3EED6
   [10,"⚡","Energy sources","#FFF2BF"],[11,"🚀","Travelling in the future","#DDEFF5"],[12,"🌍","English-speaking countries","#E3EED6"]];
 const best = id => { try { const v = localStorage.getItem("e7_best_" + id); return v == null ? null : +v; } catch(e) { return null; } };
 const U5 = ["v1","g1","g2","g3","g4","w1","s1","s2","r1","r2","l1","t2","t3"];
-$("units").innerHTML = U.map(([n, ic, t, tint, x]) => { const nc = `<a href="nang-cao/#u${n}">🚀 Nâng cao</a>`, ncDone = ["a","b"].filter(k => best("nc" + n + k) != null).length;
+$("units").innerHTML = U.map(([n, ic, t, tint, x]) => { const nc = `<a href="nang-cao/#u${n}">🚀 Nâng cao</a>`, ncDone = ["a","b","c","d"].filter(k => best("nc" + n + k) != null).length;
   if (x === "hot") { const d = U5.filter(id => best(id) != null).length; return `<div class="u hot" style="--tint:${tint}"><span class="n">UNIT ${n} · ✨ ĐANG HỌC</span><span class="ic">${ic}</span><h4>${t}</h4><small style="color:var(--muted)">Từ vựng · Ngữ pháp · Đọc · Viết · Nghe · 2 đề test · 7 trò chơi · ${d}/${U5.length} bài đã làm</small><div class="pg"><i style="width:${d / U5.length * 100}%"></i></div><div class="links"><a href="unit5/" style="background:#fff">📚 Vào học</a><a href="unit5/games.html" style="background:#fff">🃏 Trò chơi</a>${nc.replace('">', '" style="background:#fff">')}</div></div>`; }
-  return `<div class="u" style="--tint:${tint}"><span class="n">UNIT ${n}</span><span class="ic">${ic}</span><h4>${t}</h4>${ncDone ? `<small style="color:var(--muted)">🚀 ${ncDone}/2 bài nâng cao</small>` : ""}<div class="links">${(Array.isArray(x) ? x : []).map(l => `<a href="${l[1]}">${l[0]}</a>`).join("")}${nc}</div></div>`; }).join("");
+  const bh = n === 6 ? "" : `<a href="bai-hoc/?u=${n}">📚 Bài học</a>`;
+  return `<div class="u" style="--tint:${tint}"><span class="n">UNIT ${n}</span><span class="ic">${ic}</span><h4>${t}</h4>${ncDone ? `<small style="color:var(--muted)">🚀 ${ncDone}/4 bài nâng cao</small>` : ""}<div class="links">${bh}${(Array.isArray(x) ? x : []).map(l => `<a href="${l[1]}">${l[0]}</a>`).join("")}${nc}</div></div>`; }).join("");
 
 /* ---------- dữ liệu của em ---------- */
 const WHO = E7Student.mount("who");

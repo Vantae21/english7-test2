@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài học theo Unit · English 7 · Ms. Kim Anh</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/e7.css">
+<style>
+.wrap{max-width:1000px}
+.utabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.utabs a{text-decoration:none;font-weight:800;font-size:14px;border:2px solid #EADFC8;background:#FFFDF7;border-radius:999px;padding:6px 12px;color:var(--ink)}
+.utabs a.on{background:#3F5B3A;border-color:#3F5B3A;color:#fff}
+.hero{border-radius:28px;padding:24px 26px;background:linear-gradient(120deg,#EAF3DC,#FFF2BF);border:3px solid #FFFDF7;box-shadow:0 8px 0 rgba(90,70,40,.1);margin-top:12px;display:flex;gap:18px;align-items:center}
+.hero .ic{font-size:76px}.hero h1{font-size:clamp(28px,5.5vw,46px);margin:2px 0;color:#2F4A2C}
+h2.sec{display:flex;align-items:center;gap:10px;font-size:25px;margin:26px 0 10px;color:#3F5B3A}h2.sec small{font:700 14px Quicksand;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.tile{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:#FFFDF7;border:2px solid #EADFC8;border-radius:20px;padding:14px;box-shadow:0 5px 0 rgba(120,90,50,.08);transition:.15s}
+.tile:hover{transform:translateY(-4px);border-color:#8DB36A}.tile .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;flex:none;background:var(--bg,#F1ECD9)}
+.tile b{display:block;font-size:16px}.tile small{color:var(--muted);font-size:12.5px}.tile .sc{margin-left:auto;font:800 18px 'Baloo 2';color:#5E9147}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.w{background:#FFFDF7;border:2px solid #EADFC8;border-radius:16px;padding:8px 12px;cursor:pointer}.w b{font-size:15px}.w small{display:block;color:var(--muted)}.w .vi{display:none;color:#3F5B3A;font-weight:800}.w.on .vi{display:block}
+.wf{width:100%;border-collapse:collapse;font-size:14.5px}.wf td{border-bottom:1.5px dashed #EADFC8;padding:7px 8px}.wf td:first-child{font-weight:800;color:#3F5B3A;width:30%}
+.th table{width:100%;border-collapse:collapse;font-size:14.5px}.th td,.th th{border:1.5px solid #EADFC8;padding:6px 8px;text-align:left}.th th{background:#F6F0E2}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in"><a class="back" href="../">⬅ <span>English 7</span></a><div class="ttl" id="ttl">📚 Bài học theo Unit</div></div></div>
+<div class="wrap">
+  <div class="utabs" id="utabs"></div>
+  <section class="hero"><span class="ic" id="hIc"></span><div><div class="kicker" style="color:#5E7D3E" id="hK"></div><h1 id="hT"></h1><p style="margin:2px 0" id="hS"></p></div></section>
+  <h2 class="sec">📝 Luyện tập cơ bản</h2><div class="grid" id="sets"></div>
+  <h2 class="sec">🚀 Nâng cao A2+ → B1</h2><div class="grid" id="adv"></div>
+  <h2 class="sec">📘 Lý thuyết trọng tâm</h2><div class="card th" id="th"></div>
+  <h2 class="sec">🔤 Họ từ (word families) <small>· hay gặp trong bài tập dạng từ</small></h2><div class="card"><table class="wf" id="wf"></table></div>
+  <h2 class="sec">🗂️ Từ vựng <small>· chạm để xem nghĩa và nghe phát âm</small></h2><div class="voc" id="voc"></div>
+  <footer class="ft">Made with 🧡 by <span class="sig" style="font-size:20px">Ms. Kim Anh</span></footer>
+</div>
+<script src="../assets/config.js"></script>
+<script src="../assets/tracker.js"></script>
+<script>
+const U = Math.max(1, Math.min(12, +(new URLSearchParams(location.search).get("u") || 1)));
+const LIST = [1,2,3,4,7,8,9,10,11,12];
+document.write('<script src="data/u' + (LIST.indexOf(U) >= 0 ? U : 1) + '.js"><\/script><script src="../nang-cao/data/u' + U + '.js"><\/script><script src="../nang-cao/data/extra' + (U <= 6 ? 1 : 2) + '.js"><\/script>');
+</script>
+<script>
+(function(){
+const $ = id => document.getElementById(id), u = LIST.indexOf(U) >= 0 ? U : 1, M = E7_BH[u];
+if (U === 5) location.replace("../unit5/"); if (U === 6) location.replace("../unit6/");
+const NAMES = {1:"🎨",2:"🥗",3:"🤝",4:"🎵",5:"🍜",6:"🏫",7:"🚦",8:"🎬",9:"🎆",10:"⚡",11:"🚀",12:"🌍"};
+$("utabs").innerHTML = Object.keys(NAMES).map(n => `<a href="${n == 5 ? "../unit5/" : n == 6 ? "../unit6/" : "?u=" + n}" class="${+n === u ? "on" : ""}">${NAMES[n]} Unit ${n}</a>`).join("");
+document.title = `Unit ${u} · ${M.title} · English 7`;
+$("ttl").textContent = `${M.icon} Unit ${u} · ${M.title}`; $("hIc").textContent = M.icon; $("hK").textContent = `English 7 · Global Success · Unit ${u}`; $("hT").textContent = M.title;
+$("hS").innerHTML = `🔊 ${M.sound} · ✏️ ${M.grammar}`;
+const best = id => { try { const v = localStorage.getItem("e7_best_" + id); return v == null ? null : +v; } catch(e) { return null; } };
+const BG = { vocab:"#FFE9C9", grammar:"#E3EED6", reading:"#DDEFF5", adv:"#E8E1F6" };
+const tile = (id, href) => { const S = E7_SETS[id]; if (!S) return ""; const b = best(id), n = S.sections.reduce((a, s) => a + s.items.length, 0);
+  return `<a class="tile" href="${href}" style="--bg:${BG[S.cat] || "#F1ECD9"}"><span class="ic">${S.icon}</span><div><b>${S.title.replace(/^Unit \d+ · /, "")}</b><small>${S.sub} · ${n} câu</small></div>${b != null ? `<span class="sc">${b}</span>` : ""}</a>`; };
+$("sets").innerHTML = ["p","g","r"].map(k => tile("bh" + u + k, `quiz.html?u=${u}&id=bh${u}${k}`)).join("");
+$("adv").innerHTML = ["a","b","c","d"].map(k => tile("nc" + u + k, `../nang-cao/quiz.html?u=${u}&id=nc${u}${k}`)).join("");
+$("th").innerHTML = E7_THEORY["bh" + u] || "";
+$("wf").innerHTML = M.wf.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+const say = w => { try { const x = new SpeechSynthesisUtterance(w); x.lang = "en-GB"; x.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(x); } catch(e){} };
+$("voc").innerHTML = M.vocab.map((w, i) => `<div class="w" data-i="${i}"><b>${w[0]}</b> <small>(${w[1]}) ${w[2]}</small><span class="vi">${w[3]}</span></div>`).join("");
+$("voc").querySelectorAll(".w").forEach(el => el.onclick = () => { el.classList.toggle("on"); say(M.vocab[+el.dataset.i][0]); });
+KATrack.set({ lesson: "English 7 · Unit " + u + ": " + M.title, status: "Trang bài học Unit " + u });
+})();
+</script>
+</body>
+</html>
