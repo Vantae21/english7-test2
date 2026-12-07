@@ -15,9 +15,10 @@ const SHEETS = {
   online: ['Phiên', 'Học sinh', 'Trạng thái', 'Bài học', 'Lần cuối', 'Vào lúc', 'Thiết bị'],
   game:   ['Thời gian', 'Học sinh', 'Bài học', 'Trò chơi', 'Kết quả', 'Điểm / thành tích', 'Nhóm từ đã ôn', 'Thiết bị', 'Phiên'],
   assign: ['Mã', 'Ngày giao', 'Lớp', 'Mã bài', 'Tên bài', 'Hạn nộp', 'Ghi chú', 'Giáo viên', 'Trạng thái'],
-  note:   ['Thời gian', 'Học sinh', 'Lớp', 'Nhận xét']
+  note:   ['Thời gian', 'Học sinh', 'Lớp', 'Nhận xét'],
+  garden: ['Học sinh', 'Lớp', 'Dữ liệu khu vườn', 'Cập nhật']
 };
-const NAMES = { sub: 'Bài nộp', review: 'Ôn tập', visit: 'Truy cập', online: 'Online', game: 'Trò chơi', assign: 'Giao bài', note: 'Nhận xét' };
+const NAMES = { sub: 'Bài nộp', review: 'Ôn tập', visit: 'Truy cập', online: 'Online', game: 'Trò chơi', assign: 'Giao bài', note: 'Nhận xét', garden: 'Vườn' };
 
 function sheet_(key) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -60,6 +61,11 @@ function doPost(e) {
     } else if (d.type === 'game') {
       sheet_('game').appendRow([now, name, clip_(d.lesson, 80), clip_(d.game, 40), clip_(d.result, 160), d.score == null ? '' : +d.score || 0, arr_(d.pairs).join('; '), clip_(d.device, 60), clip_(d.sid, 20)]);
       upsertOnline_(d, name, now);
+    } else if (d.type === 'garden') {
+      const data = String(d.data || ''); if (data.length > 40000) return out_('too_big');
+      const sh = sheet_('garden'), key = norm_(name), n = sh.getLastRow() - 1;
+      if (n > 0) { const names = sh.getRange(2, 1, n, 1).getValues(); for (let i = 0; i < n; i++) if (norm_(names[i][0]) === key) { sh.getRange(i + 2, 3, 1, 2).setValues([[data, now]]); return out_('ok'); } }
+      sh.appendRow([name, clip_((name.match(/7A1[0-3]/i) || [''])[0], 6), data, now]);
     } else if (d.type === 'review') {
       sheet_('review').appendRow([now, name, clip_(d.lesson, 80), clip_(d.pair, 80), clip_(d.sid, 20)]);
     }
@@ -92,6 +98,9 @@ function doGet(e) {
   if (p.action === 'e7board') return e7board_();
   if (String(p.action || '').indexOf('room_') === 0) return room_(p);
   if (p.action === 'e7assign') return e7assign_(p);
+  if (p.action === 'garden_get') { const sh = sheet_('garden'), n = sh.getLastRow() - 1, k = norm_(p.name); let data = '';
+    if (n > 0) sh.getRange(2, 1, n, 3).getValues().forEach(r => { if (norm_(r[0]) === k) data = String(r[2]); });
+    return out_(JSON.stringify({ data }), true); }
   if (p.key !== TEACHER_KEY) return out_(JSON.stringify({ error: 'wrong_key' }), true);
   if (p.action === 'assign_add' || p.action === 'assign_del' || p.action === 'note_set') return e7teach_(p);
   // scope=e7 → chỉ dữ liệu English 7; mặc định → chỉ dữ liệu IELTS

@@ -50,6 +50,34 @@ h2{font-size:28px;margin:34px 0 10px}
 .note{font-size:13px;color:var(--muted);margin-top:8px}
 .levelup{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,248,238,.75);font-family:"Baloo 2";font-size:34px;text-align:center;animation:fadeout 3.2s forwards;pointer-events:none}
 @keyframes fadeout{0%,70%{opacity:1}100%{opacity:0}}
+.g2{height:min(68vh,620px);min-height:380px;box-shadow:8px 8px 0 #3E2C23;touch-action:none}
+.g2 canvas{width:100%;height:100%;display:block;cursor:grab}
+.hud{position:absolute;left:12px;top:12px;display:flex;gap:8px;align-items:center;pointer-events:none}
+.coin{background:linear-gradient(#FFE58A,#F7B733);border:3px solid #8A5A00;border-radius:999px;padding:4px 14px 4px 10px;font:800 20px 'Baloo 2';color:#5A3A00;box-shadow:0 3px 0 #8A5A00}
+.pill2{background:rgba(255,255,255,.88);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px}
+.hudr{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.rb{width:42px;height:42px;border-radius:50%;border:3px solid #3E2C23;background:#FFF8EC;font:800 20px Quicksand;box-shadow:0 3px 0 #3E2C23;cursor:pointer}
+.editbtn{position:absolute;right:14px;bottom:14px;font-size:17px;padding:12px 18px;background:linear-gradient(#7ED957,#3FA34D);box-shadow:0 5px 0 #23702F;border:3px solid #23702F}
+.editbtn.on{background:linear-gradient(#FFD36E,#F2A541);box-shadow:0 5px 0 #A86A12;border-color:#A86A12;color:#4A2C00}
+.selbar,.placebar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:#FFF8EC;border:3px solid #3E2C23;border-radius:18px;padding:7px 10px;box-shadow:0 4px 0 #3E2C23;white-space:nowrap;max-width:calc(100% - 180px);overflow-x:auto}
+.shop{background:#FFF8EC;border:3px solid #3E2C23;border-radius:0 0 24px 24px;border-top:0;margin:-6px 6px 0;padding:10px 12px 12px;box-shadow:6px 6px 0 #3E2C23}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.stabs button{border:2.5px solid #3E2C23;background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;color:var(--ink)}.stabs button.on{background:#3E2C23;color:#FFF8EE}
+.sitems{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.it2{flex:none;width:118px;border:2.5px solid #E3D3BA;background:#fff;border-radius:16px;padding:6px;text-align:center;cursor:pointer;position:relative}
+.it2:hover{border-color:#3E2C23}.it2.on{border-color:#3FA34D;box-shadow:0 0 0 3px #3FA34D55}
+.it2 .im{height:78px;display:flex;align-items:flex-end;justify-content:center}.it2 img{max-width:104px;max-height:78px}
+.it2 b{display:block;font-size:12.5px;line-height:1.2;margin-top:4px;min-height:30px}.it2 .p{font:800 15px 'Baloo 2';color:#A86A12}
+.it2.lock{opacity:.5;cursor:not-allowed}.it2.lock::after{content:attr(data-lock);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.6);border-radius:14px;font-weight:800;font-size:13px}
+.it2.poor .p{color:#C0392B}
+.g2row{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;margin-top:18px}.g2row h3{margin:0 0 8px}
+.q{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1.5px dashed #EADBC4}.q .qi{font-size:24px}.q div{flex:1}.q small{color:var(--muted);display:block}
+.q .qb{height:8px;border-radius:9px;background:#EFE4D2;overflow:hidden;margin-top:4px}.q .qb i{display:block;height:100%;background:#7ED957}
+.q.done{opacity:.55}
+.mdl{position:fixed;inset:0;background:rgba(40,28,20,.55);z-index:80;display:flex;align-items:center;justify-content:center;padding:14px}
+.mdl .card{max-width:440px;width:100%;text-align:center}.mdl.big .card{max-width:1000px}
+.vcv{width:100%;height:min(70vh,560px);border-radius:18px;border:3px solid #3E2C23;display:block;touch-action:none}
+.row .visit{border:2px solid #3E2C23;background:#fff;border-radius:999px;padding:4px 10px;font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap}
+@media (max-width:760px){.g2row{grid-template-columns:1fr}.editbtn{font-size:14px;padding:9px 12px}.selbar,.placebar{max-width:calc(100% - 20px);bottom:70px}}
 @media (max-width:600px){.chips{grid-template-columns:1fr 1fr}.row .mini{width:64px}.podium{gap:6px}.pd b{font-size:13px}}
 </style>
 </head>
@@ -62,7 +90,7 @@ h2{font-size:28px;margin:34px 0 10px}
 <div class="wrap">
   <div class="kicker">English 7 · Ms. Kim Anh</div>
   <h1>🌻 Khu vườn của em</h1>
-  <p class="lead">Mỗi bài em làm, mỗi trò chơi em chơi, mỗi từ em ôn đều giúp khu vườn lớn thêm. Chăm chỉ mỗi ngày để mở khoá cầu vồng nhé! 🌈</p>
+  <p class="lead">Học bài để kiếm 🪙 xu, rồi tự tay dọn dẹp, trồng cây, đào ao, đặt ghế… và mở rộng khu vườn theo ý thích của em! 🌳🌷</p>
 
   <div class="card" id="askName" style="max-width:600px">
     <b>👋 Em là ai?</b><div id="who" style="margin-top:8px"></div>
@@ -72,13 +100,28 @@ h2{font-size:28px;margin:34px 0 10px}
   <div id="mine" class="hidden">
     <div class="gtop"><div class="lvbadge" id="lvIcon">🌱</div><div class="lvl" id="lvName"></div>
       <div class="xp"><div class="xpbar"><i id="xpBar"></i></div><small id="xpTxt"></small></div></div>
-    <div class="gframe" id="gframe"></div>
-    <div class="chips"><div class="chip"><b id="cPts">0</b><small>🌼 điểm vườn</small></div><div class="chip"><b id="cWords">0</b><small>📚 từ đã ôn /50</small></div>
-      <div class="chip"><b id="cTests">0</b><small>📝 lần làm bài</small></div><div class="chip"><b id="cBest">–</b><small>🏆 điểm cao nhất</small></div></div>
-    <div class="how"><b>Cách chăm vườn 🪴</b><br>📝 Mỗi lần nộp bài: <b>4 + điểm × 2</b> (bài mới làm lần đầu thưởng thêm <b>+10</b>) · 🔁 Làm lại câu sai: <b>2 + điểm</b><br>
-      🎮 Mỗi lượt chơi trò chơi / arcade: <b>3 + điểm trò chơi</b> (tối đa 18) · 📚 Mỗi từ vựng mới ôn qua trò chơi: <b>+2</b>
-      <div class="unlock" id="unlock"></div></div>
-    <p class="note" id="src"></p>
+    <div class="gframe g2" id="gframe">
+      <canvas id="gcv"></canvas>
+      <div class="hud"><span class="coin">🪙 <b id="coins">0</b></span><span class="pill2" id="zoneInfo"></span></div>
+      <div class="hudr"><button class="rb" id="zIn" title="Phóng to">＋</button><button class="rb" id="zOut" title="Thu nhỏ">－</button><button class="rb" id="zHome" title="Về sân trước">🏠</button></div>
+      <button class="btn editbtn" id="editBtn">✏️ Trang trí vườn</button>
+      <div class="selbar hidden" id="selbar"><b id="selName"></b><button class="btn sm ghost" id="sFlip">↔️ Lật</button><button class="btn sm ghost" id="sMove">✋ Di chuyển</button><button class="btn sm ghost" id="sSell">💰 Bán</button><button class="btn sm ghost" id="sX">✖</button></div>
+      <div class="placebar hidden" id="placebar"><span id="placeTxt"></span><button class="btn sm" id="pDone">✔ Xong</button></div>
+      <div class="levelup hidden" id="lvup"></div>
+    </div>
+    <div class="shop hidden" id="shop">
+      <div class="stabs" id="stabs"></div>
+      <div class="sitems" id="sitems"></div>
+    </div>
+    <div class="g2row">
+      <div class="quests card"><h3>📋 Nhiệm vụ làm vườn</h3><div id="quests"></div></div>
+      <div class="card"><h3>🪙 Kiếm xu bằng cách học</h3><div class="how" style="border:0;padding:0;background:none">📝 Mỗi lần nộp bài: <b>4 + điểm × 2</b> xu (bài mới làm lần đầu thưởng thêm <b>+10</b>) · 🔁 Làm lại câu sai: <b>2 + điểm</b><br>
+        🎮 Mỗi lượt chơi trò chơi / arcade: <b>3 + điểm trò chơi</b> (tối đa 18) · 📚 Mỗi từ vựng mới ôn qua trò chơi: <b>+2</b><br>
+        🌍 Lên cấp để <b>mở rộng</b> vườn: cấp 3 → vườn hoa phía đông · cấp 5 → bờ ao · cấp 7 → vườn cây ăn quả · cấp 9 → vườn Nhật · cấp 11 → đồi oải hương. Đồ trang trí mới cũng mở dần theo cấp.</div>
+        <div class="chips"><div class="chip"><b id="cPts">0</b><small>🌼 điểm vườn</small></div><div class="chip"><b id="cWords">0</b><small>📚 từ đã ôn</small></div>
+          <div class="chip"><b id="cTests">0</b><small>📝 lần làm bài</small></div><div class="chip"><b id="cBest">–</b><small>🏆 điểm cao nhất</small></div></div>
+        <p class="note" id="src"></p><p class="note" id="saveNote"></p></div>
+    </div>
   </div>
 
   <h2>🏅 Bảng xếp hạng</h2>
@@ -96,6 +139,7 @@ h2{font-size:28px;margin:34px 0 10px}
 <script src="assets/tracker.js"></script>
 <script src="assets/student.js"></script>
 <script src="assets/garden.js"></script>
+<script src="assets/garden2.js"></script>
 <script src="assets/board.js"></script>
 <script src="unit5/data/vocab.js"></script>
 <script>
@@ -111,22 +155,97 @@ const DATA = await E7Board.load();
 let ALL = E7Garden.stats(DATA.subs, DATA.games);
 const empty = n => Object.assign({ name:n, cls:E7Student.parse(n).cls, points:0, wordCount:0, attempts:0, best:null, nDays:0, diligence:0, sumBest:0, nSets:0, games:0 }, { level: E7Garden.levelInfo(0) });
 
-function showMine(){
-  if (!ME) return; $("askName").classList.add("hidden"); $("mine").classList.remove("hidden");
-  const me = ALL.find(x => norm(x.name) === norm(ME)) || empty(ME);
-  const L = me.level;
-  $("lvIcon").textContent = L.icon;
-  $("lvName").innerHTML = `${esc(E7Student.parse(ME).name)} <small>${esc(me.cls||"")} · Cấp ${L.i}: ${L.name}</small>`;
-  $("xpBar").style.width = L.pct + "%";
-  $("xpTxt").textContent = L.next ? `${me.points}/${L.next} điểm · còn ${L.next - me.points} điểm nữa để có ${L.nextIcon} ${L.nextName}` : `${me.points} điểm · Khu vườn đã đạt cấp cao nhất! 🌈`;
-  $("gframe").innerHTML = E7Garden.svg(me.points, ME, "me");
-  $("cPts").textContent = me.points; $("cWords").textContent = me.wordCount; $("cTests").textContent = me.attempts + (me.retries||0); $("cBest").textContent = me.best == null ? "–" : me.best;
-  $("unlock").innerHTML = E7Garden.LEVELS.slice(1).map((l,i) => `<span class="${i+1 <= L.i ? "" : "lock"}" title="${l[0]} điểm">${l[2]} ${l[1]}</span>`).join("");
-  let prev = -1; try { prev = +(localStorage.getItem("e7_lv") ?? -1); localStorage.setItem("e7_lv", L.i); } catch(e){}
-  if (prev >= 0 && L.i > prev) { const d = document.createElement("div"); d.className = "levelup"; d.innerHTML = `🎉 Lên cấp!<br>${L.icon} ${L.name}`; $("gframe").appendChild(d); window.SFX && SFX.play("fanfare"); }
-  $("src").textContent = DATA.source === "server" ? "🔄 Dữ liệu cập nhật từ hệ thống của cô." : DATA.source === "demo" ? "🧪 Đang xem dữ liệu mẫu." : "📱 Đang hiển thị theo lịch sử trên máy này (chưa kết nối được bảng xếp hạng chung).";
+/* ================= KHU VƯỜN TỰ TRANG TRÍ ================= */
+const URL_ = (window.KA_CONFIG && KA_CONFIG.SCRIPT_URL || "").trim(), DEMO = /[?&]demo/.test(location.search);
+const G2 = E7Garden2; let GV = null, ME_PTS = 0, saveT = null;
+const LKEY = () => "e7g2_" + norm(ME);
+async function loadLayout(name){
+  let loc = null; try { loc = JSON.parse(localStorage.getItem("e7g2_" + norm(name)) || "null"); } catch(e){}
+  if (!URL_ || DEMO) return loc;
+  try { const r = await fetch(URL_ + "?action=garden_get&name=" + encodeURIComponent(name) + "&t=" + Date.now()); const j = await r.json(); const srv = j && j.data ? JSON.parse(j.data) : null;
+    if (srv && (!loc || (srv.t || 0) > (loc.t || 0))) return srv; } catch(e){}
+  return loc;
 }
-$("see").onclick = () => { const f = who.check(toast); if (!f) return; ME = f; if (!ALL.find(x => norm(x.name) === norm(ME))) {} showMine(); };
+function saveLayout(l){
+  l.t = Date.now(); try { localStorage.setItem(LKEY(), JSON.stringify(l)); } catch(e){}
+  $("saveNote").textContent = "💾 Đã lưu trên máy này" + (URL_ && !DEMO ? " · đang gửi lên máy chủ…" : "");
+  clearTimeout(saveT); if (!URL_ || DEMO) return;
+  saveT = setTimeout(() => { fetch(URL_, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ type: "garden", name: ME, data: JSON.stringify(l) }) })
+    .then(() => $("saveNote").textContent = "☁️ Đã lưu khu vườn lên máy chủ — mở trên máy khác vẫn còn nguyên.").catch(() => $("saveNote").textContent = "⚠️ Chưa gửi được lên máy chủ, vườn vẫn được lưu trên máy này."); }, 2500);
+}
+const QUESTS = [
+  { id: "clean0", ic: "🧹", t: "Dọn sạch rác ở Sân trước nhà", r: 15, p: L => [G2.DEBRIS.filter(d => d.z === 0).length - GV.debrisLeft(0), G2.DEBRIS.filter(d => d.z === 0).length] },
+  { id: "flowers", ic: "🌷", t: "Trồng 3 khóm hoa", r: 10, p: L => [L.it.filter(i => G2.CATBY[i[0]].cat === "flower").length, 3] },
+  { id: "path", ic: "🪨", t: "Lát lối đi bằng 6 viên đá", r: 10, p: L => [L.it.filter(i => i[0] === "path").length, 6] },
+  { id: "trees", ic: "🌳", t: "Trồng 2 cây to", r: 15, p: L => [L.it.filter(i => G2.CATBY[i[0]].cat === "tree").length, 2] },
+  { id: "zone", ic: "🗺️", t: "Mở rộng khu vườn lần đầu", r: 20, p: L => [L.z.length - 1, 1] },
+  { id: "pond", ic: "🦆", t: "Đào ao 4 ô và thả một chú vịt", r: 25, p: L => [Math.min(4, L.it.filter(i => i[0] === "pond").length) + (L.it.some(i => i[0] === "duck") ? 1 : 0), 5] },
+  { id: "animals", ic: "🐈", t: "Nuôi 3 con vật", r: 25, p: L => [L.it.filter(i => G2.CATBY[i[0]].cat === "animal").length, 3] },
+  { id: "fountain", ic: "⛲", t: "Xây đài phun nước", r: 30, p: L => [L.it.some(i => i[0] === "fountain") ? 1 : 0, 1] },
+  { id: "gazebo", ic: "🏛️", t: "Xây vọng lâu", r: 40, p: L => [L.it.some(i => i[0] === "gazebo") ? 1 : 0, 1] }
+];
+function paintQuests(){
+  const L = GV.getLayout(); let shown = 0;
+  $("quests").innerHTML = QUESTS.map(q => { const [a, b] = q.p(L), done = L.q.indexOf(q.id) >= 0, ready = !done && a >= b; if (done) return ""; if (shown++ >= 4) return "";
+    return `<div class="q"><span class="qi">${q.ic}</span><div><b>${q.t}</b><small>Thưởng 🪙 ${q.r}</small><div class="qb"><i style="width:${Math.min(100, a / b * 100)}%"></i></div></div>${ready ? `<button class="btn sm mint" data-q="${q.id}">Nhận 🪙${q.r}</button>` : `<small>${Math.min(a, b)}/${b}</small>`}</div>`; }).join("") || `<p class="note">🎉 Em đã hoàn thành mọi nhiệm vụ! Tiếp tục trang trí theo ý thích nhé.</p>`;
+  $("quests").querySelectorAll("[data-q]").forEach(btn => btn.onclick = () => { const q = QUESTS.find(x => x.id === btn.dataset.q), L2 = GV.getLayout(); L2.q.push(q.id); L2.bn = (L2.bn || 0) + q.r; GV.setLayout(L2); saveLayout(GV.getLayout()); paintCoins(); paintQuests(); paintShop(); toast("🎁 Nhận " + q.r + " xu!"); window.SFX && SFX.play("fanfare"); });
+}
+const CATS2 = [["tree","🌳 Cây"],["flower","🌷 Hoa"],["bush","🌿 Bụi cây"],["decor","🪑 Trang trí"],["ground","🪨 Lối đi & ao"],["animal","🐈 Con vật"]];
+let TAB = "flower", ICONS = {};
+function paintShop(){
+  $("stabs").innerHTML = CATS2.map(([k, n]) => `<button data-k="${k}" class="${k === TAB ? "on" : ""}">${n}</button>`).join("");
+  $("stabs").querySelectorAll("button").forEach(b => b.onclick = () => { TAB = b.dataset.k; paintShop(); });
+  const lv = GV.level(), c = GV.coins(), cur = GV.isPlacing();
+  $("sitems").innerHTML = G2.CATALOG.filter(d => d.cat === TAB || (TAB === "decor" && false)).map(d => { ICONS[d.id] = ICONS[d.id] || G2.icon(d.id); const lock = lv < d.lv;
+    return `<div class="it2 ${lock ? "lock" : ""} ${!lock && c < d.price ? "poor" : ""} ${cur === d.id ? "on" : ""}" data-id="${d.id}" data-lock="🔒 Cấp ${d.lv + 1}"><div class="im"><img src="${ICONS[d.id]}" alt=""></div><b>${d.name}</b><span class="p">🪙 ${d.price}</span>${d.water === "only" ? `<small class="note" style="display:block;margin:0">đặt trên ao</small>` : ""}</div>`; }).join("");
+  $("sitems").querySelectorAll(".it2").forEach(el => el.onclick = () => { const d = G2.CATBY[el.dataset.id]; if (GV.level() < d.lv) { toast("🔒 Đạt cấp " + (d.lv + 1) + " để mở " + d.name); return; } if (GV.coins() < d.price) { toast("🪙 Chưa đủ xu. Làm thêm bài để có xu nhé!"); return; }
+    GV.place(d.id); $("placebar").classList.remove("hidden"); $("placeTxt").innerHTML = `Chạm vào ô trống để đặt <b>${d.name}</b> (🪙${d.price})`; paintShop(); });
+}
+function paintCoins(){ $("coins").textContent = GV.coins(); }
+function ask(html, okTxt, onOk){ const m = document.createElement("div"); m.className = "mdl"; m.innerHTML = `<div class="card">${html}<div style="display:flex;gap:10px;justify-content:center;margin-top:14px"><button class="btn mint" id="aOk">${okTxt}</button><button class="btn ghost" id="aNo">Để sau</button></div></div>`; document.body.appendChild(m);
+  m.querySelector("#aOk").onclick = () => { m.remove(); onOk(); }; m.querySelector("#aNo").onclick = () => m.remove(); m.onclick = e => { if (e.target === m) m.remove(); }; }
+let SEL = null;
+async function showMine(){
+  if (!ME) return; $("askName").classList.add("hidden"); $("mine").classList.remove("hidden");
+  let me = ALL.find(x => norm(x.name) === norm(ME)) || empty(ME); if (DEMO && me.points < 700) me = Object.assign({}, me, { points: 700, level: E7Garden.levelInfo(700) }); const L = me.level; ME_PTS = me.points;
+  $("lvIcon").textContent = L.icon;
+  $("lvName").innerHTML = `${esc(E7Student.parse(ME).name)} <small>${esc(me.cls||"")} · Cấp ${L.i + 1}: ${L.name}</small>`;
+  $("xpBar").style.width = L.pct + "%";
+  $("xpTxt").textContent = L.next ? `${me.points}/${L.next} điểm · còn ${L.next - me.points} điểm để lên cấp ${L.i + 2}` : `${me.points} điểm · Đã đạt cấp cao nhất! 🌈`;
+  $("cPts").textContent = me.points; $("cWords").textContent = me.wordCount; $("cTests").textContent = me.attempts + (me.retries||0); $("cBest").textContent = me.best == null ? "–" : me.best;
+  $("src").textContent = DATA.source === "server" ? "🔄 Xu tính từ kết quả học tập trên hệ thống của cô." : DATA.source === "demo" ? "🧪 Đang xem dữ liệu mẫu." : "📱 Đang tính theo lịch sử trên máy này.";
+  GV = G2.create($("gcv"), { on: (type, d) => {
+    if (type === "toast") toast(d);
+    if (type === "change") { paintCoins(); saveLayout(d.layout); paintQuests(); paintShop(); if (d.msg) toast("✅ " + d.msg); }
+    if (type === "sfx") window.SFX && SFX.play(d === "zone" ? "fanfare" : "pop");
+    if (type === "sel") { SEL = d; $("selbar").classList.toggle("hidden", !d); if (d) { $("placebar").classList.add("hidden"); $("selName").textContent = d.d.name; $("sSell").textContent = "💰 Bán (+" + Math.floor(d.d.price / 2) + ")"; } }
+    if (type === "ask" && d.type === "debris") ask(`<div style="font-size:50px">🧹</div><h3>Dọn chỗ này?</h3><p>Tốn <b>🪙 ${d.cost}</b> xu. Sau khi dọn em có thể trồng cây, đặt đồ ở đây.</p>`, "🧹 Dọn ngay", () => { GV.clearDebris(d.d); });
+    if (type === "ask" && d.type === "zone") ask(`<div style="font-size:50px">🗺️</div><h3>Mở rộng: ${d.z.name}</h3><p>Tốn <b>🪙 ${d.cost}</b> xu để mở vùng đất mới.</p>`, "🎉 Mở rộng", () => { GV.openZone(d.z); paintShop(); });
+  } });
+  GV.setPoints(ME_PTS); GV.setLayout(await loadLayout(ME)); if (DEMO) window.__g2 = GV; paintCoins(); paintShop(); paintQuests();
+  $("zoneInfo").textContent = `🗺️ ${GV.getLayout().z.length}/${G2.ZONES.length} vùng đất`;
+  let prev = -1; try { prev = +(localStorage.getItem("e7_lv") ?? -1); localStorage.setItem("e7_lv", L.i); } catch(e){}
+  if (prev >= 0 && L.i > prev) { $("lvup").classList.remove("hidden"); $("lvup").innerHTML = `🎉 Lên cấp ${L.i + 1}!<br><small style="font-size:18px">Có đồ trang trí mới và có thể đã mở được vùng đất mới</small>`; window.SFX && SFX.play("fanfare"); setTimeout(() => $("lvup").classList.add("hidden"), 3300); }
+}
+let EDIT = false;
+$("editBtn").onclick = () => { EDIT = !EDIT; GV.setEdit(EDIT); $("editBtn").classList.toggle("on", EDIT); $("editBtn").textContent = EDIT ? "✔ Xong trang trí" : "✏️ Trang trí vườn"; $("shop").classList.toggle("hidden", !EDIT); $("placebar").classList.add("hidden"); $("selbar").classList.add("hidden"); if (EDIT) { paintShop(); toast("Chọn đồ bên dưới rồi chạm vào ô trống. Chạm vào cỏ dại, đá để dọn."); } };
+$("pDone").onclick = () => { GV.cancel(); $("placebar").classList.add("hidden"); paintShop(); };
+$("sX").onclick = () => GV.cancel();
+$("sFlip").onclick = () => SEL && GV.flip(SEL.i);
+$("sMove").onclick = () => { if (!SEL) return; GV.move(SEL.i); $("selbar").classList.add("hidden"); $("placebar").classList.remove("hidden"); $("placeTxt").innerHTML = "Chạm vào chỗ mới để chuyển <b>" + SEL.d.name + "</b>"; };
+$("sSell").onclick = () => { if (!SEL) return; const s0 = SEL; ask(`<h3>Bán ${s0.d.name}?</h3><p>Em nhận lại <b>🪙 ${Math.floor(s0.d.price / 2)}</b>.</p>`, "💰 Bán", () => GV.sell(s0.i)); };
+$("zIn").onclick = () => GV.zoom(1.2); $("zOut").onclick = () => GV.zoom(1 / 1.2); $("zHome").onclick = () => GV.focus(0);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && GV) { GV.cancel(); $("placebar").classList.add("hidden"); paintShop(); } });
+
+/* thăm vườn của bạn */
+async function visit(name, pts){
+  const m = document.createElement("div"); m.className = "mdl big"; m.innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0">🌳 Khu vườn của ${esc(E7Student.parse(name).name)}</h3><button class="btn sm ghost" id="vX">✖ Đóng</button></div><canvas class="vcv" id="vcv"></canvas><p class="note" id="vNote">⏳ Đang tải…</p></div>`; document.body.appendChild(m);
+  const close = () => m.remove(); m.querySelector("#vX").onclick = close; m.onclick = e => { if (e.target === m) close(); };
+  const v = G2.create(m.querySelector("#vcv"), { readonly: true }); v.setPoints(pts); const l = await loadLayout(name); v.setLayout(l);
+  m.querySelector("#vNote").textContent = l ? "Kéo để xem quanh vườn, lăn chuột hoặc chụm hai ngón để phóng to." : "Bạn ấy chưa trang trí khu vườn (hoặc chưa lưu lên máy chủ).";
+}
+window._visit = visit;
+$("see").onclick = () => { const f = who.check(toast); if (!f) return; ME = f; showMine(); };
 if (ME) showMine();
 
 /* leaderboard */
@@ -149,7 +268,8 @@ function paint(){
   const top = list.slice(0,3), ord = [top[1], top[0], top[2]], med = ["🥈","🥇","🥉"], pc = ["p2","p1","p3"];
   $("podium").innerHTML = ord.map((x,i) => x ? `<div class="pd ${pc[i]}"><div class="m">${med[i]}</div><div class="mini">${E7Garden.svg(x.points, x.name, "pd"+i)}</div><b>${esc(short(x.name))}</b><small>${esc(x.cls)}</small><div class="v">${MET==="words"?x.wordCount:M.val(x)}</div></div>` : `<div></div>`).join("");
   $("rows").innerHTML = list.slice(0, 60).map((x,i) => `<div class="row ${norm(x.name)===norm(ME)?"me":""}"><div class="rk">${i<3?["🥇","🥈","🥉"][i]:i+1}</div><div class="mini">${E7Garden.svg(x.points, x.name, "r"+i)}</div>
-    <div class="nm"><b>${esc(E7Student.parse(x.name).name)}${norm(x.name)===norm(ME)?" (em)":""}</b><small>${esc(x.cls)} · ${x.level.icon} ${x.level.name}</small></div><div class="v">${M.fmt(x)}</div></div>`).join("");
+    <div class="nm"><b>${esc(E7Student.parse(x.name).name)}${norm(x.name)===norm(ME)?" (em)":""}</b><small>${esc(x.cls)} · ${x.level.icon} ${x.level.name}</small></div><button class="visit" data-v="${i}">👀 Thăm vườn</button><div class="v">${M.fmt(x)}</div></div>`).join("");
+  $("rows").querySelectorAll("[data-v]").forEach(b => b.onclick = () => { const x = list[+b.dataset.v]; visit(x.name, x.points); });
 }
 paint();
 })();
