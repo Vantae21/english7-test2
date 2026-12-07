@@ -37,3 +37,13 @@ Kết quả bài làm và trò chơi hiện ở trang quản lý của cô (`IEL
 - `hoc-tap.html` (học sinh): lịch hoạt động kiểu ô vuông 14 tuần, 🔥 streak (7 ngày liên tiếp được 1 🧊 đóng băng, giữ tối đa 2), mục **Được giao** (Tất cả / Hôm nay / Quá hạn / Cần làm / Đã xong) với cột Bài · Giáo viên · Trạng thái · Điểm, lời nhắn của cô, biểu đồ điểm và kỹ năng cần cải thiện. Thử với `?demo`.
 - `quan-ly-e7.html` (cô): 📌 Giao bài (chọn bài, hạn nộp, lớp, lời dặn; xem bao nhiêu em đã làm, ai chưa nộp; xoá), 📈 Tiến bộ của lớp (biểu đồ đường điểm TB theo ngày, kỹ năng của lớp, danh sách cần chú ý), bảng học sinh thêm cột Bài được giao / Xu hướng / Streak, chi tiết từng em có biểu đồ, kỹ năng cần cải thiện, lịch học và ô **nhận xét** (gợi ý sẵn câu).
 - `assets/progress.js`: hàm dùng chung. Máy chủ: trang tính `Giao bài`, `Nhận xét`; `?action=e7assign`, `assign_add`, `assign_del`, `note_set` (Apps Script phiên bản 9).
+
+## 🌳 Khu vườn tự trang trí (`garden.html`, `assets/garden2.js`)
+- Vẽ bằng canvas, tự vẽ toàn bộ (không dùng hình/nhân vật của game nào). Xu 🪙 = điểm vườn (từ bài làm & trò chơi) + thưởng nhiệm vụ − xu đã tiêu.
+- ✏️ Trang trí: cửa hàng 6 nhóm (cây, hoa, bụi, trang trí, lối đi & ao, con vật) ~35 món, mở dần theo cấp; dọn rác (cỏ dại, đá, gốc cây…); chọn đồ để lật / di chuyển / bán (lấy lại ½ giá).
+- 6 vùng đất mở rộng theo cấp: Sân trước (cấp 1) · Vườn hoa phía đông (cấp 3) · Bờ ao (cấp 5) · Vườn cây ăn quả (cấp 7) · Vườn Nhật Bản (cấp 9) · Đồi oải hương (cấp 11).
+- Nhiệm vụ làm vườn có thưởng xu; 👀 Thăm vườn của bạn từ bảng xếp hạng. Xem thử: `garden.html?demo`.
+- Lưu trên máy (localStorage) + máy chủ (trang tính `Vườn`, `?action=garden_get`, POST `type: "garden"`; Apps Script phiên bản 10).
+
+## 🚀 Bài tập nâng cao (`nang-cao/`)
+- `nang-cao/data/u1.js … u12.js`: mỗi Unit 2 bộ (Từ vựng & ngữ pháp · Đọc & viết), ~28 câu/Unit, trình độ A2+ → B1, có lý thuyết và giải thích. `nang-cao/quiz.html?u=N&id=ncNa` dùng chung bộ máy làm bài với Unit 5 (thứ tự đáp án được trộn cố định).
