@@ -13,9 +13,11 @@ const SHEETS = {
   review: ['Thời gian', 'Học sinh', 'Bài học', 'Nhóm từ (thẻ ghi nhớ)', 'Phiên'],
   visit:  ['Thời gian', 'Học sinh', 'Trang', 'Thiết bị', 'Ngôn ngữ', 'Phiên'],
   online: ['Phiên', 'Học sinh', 'Trạng thái', 'Bài học', 'Lần cuối', 'Vào lúc', 'Thiết bị'],
-  game:   ['Thời gian', 'Học sinh', 'Bài học', 'Trò chơi', 'Kết quả', 'Điểm / thành tích', 'Nhóm từ đã ôn', 'Thiết bị', 'Phiên']
+  game:   ['Thời gian', 'Học sinh', 'Bài học', 'Trò chơi', 'Kết quả', 'Điểm / thành tích', 'Nhóm từ đã ôn', 'Thiết bị', 'Phiên'],
+  assign: ['Mã', 'Ngày giao', 'Lớp', 'Mã bài', 'Tên bài', 'Hạn nộp', 'Ghi chú', 'Giáo viên', 'Trạng thái'],
+  note:   ['Thời gian', 'Học sinh', 'Lớp', 'Nhận xét']
 };
-const NAMES = { sub: 'Bài nộp', review: 'Ôn tập', visit: 'Truy cập', online: 'Online', game: 'Trò chơi' };
+const NAMES = { sub: 'Bài nộp', review: 'Ôn tập', visit: 'Truy cập', online: 'Online', game: 'Trò chơi', assign: 'Giao bài', note: 'Nhận xét' };
 
 function sheet_(key) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -89,7 +91,9 @@ function doGet(e) {
   const p = e && e.parameter || {};
   if (p.action === 'e7board') return e7board_();
   if (String(p.action || '').indexOf('room_') === 0) return room_(p);
+  if (p.action === 'e7assign') return e7assign_(p);
   if (p.key !== TEACHER_KEY) return out_(JSON.stringify({ error: 'wrong_key' }), true);
+  if (p.action === 'assign_add' || p.action === 'assign_del' || p.action === 'note_set') return e7teach_(p);
   // scope=e7 → chỉ dữ liệu English 7; mặc định → chỉ dữ liệu IELTS
   const E7 = p.scope === 'e7', keep = l => (String(l || '').indexOf('English 7') === 0) === E7;
   const now = new Date();
@@ -120,7 +124,38 @@ function doGet(e) {
   });
   const list = Object.keys(students).map(k => { const s = students[k]; return Object.assign({}, s, { pairs: Object.keys(s.pairs), qcount: Object.keys(s.qids).length, qids: undefined }); });
   subs.forEach(s => delete s.qids);
-  return out_(JSON.stringify({ now, online, students: list, submissions: subs.slice(-1500).reverse(), games: games.slice(-1500).reverse() }), true);
+  const extra = E7 ? { assigns: assigns_(false), notes: rows('note').map(r => ({ time: r[0], name: r[1], cls: r[2], text: r[3] })) } : {};
+  return out_(JSON.stringify(Object.assign({ now, online, students: list, submissions: subs.slice(-1500).reverse(), games: games.slice(-1500).reverse() }, extra)), true);
+}
+
+/* ================= GIAO BÀI & NHẬN XÉT (English 7) ================= */
+function assigns_(all) {
+  const sh = sheet_('assign'), n = sh.getLastRow() - 1; if (n <= 0) return [];
+  return sh.getRange(2, 1, n, SHEETS.assign.length).getValues().filter(r => r[0] && (all || r[8] !== 'Đã xoá'))
+    .map(r => ({ id: String(r[0]), at: r[1], cls: String(r[2]), set: String(r[3]), title: r[4], due: r[5] || '', note: r[6], teacher: r[7] || 'Ms. Kim Anh' }));
+}
+/* học sinh: danh sách bài được giao (+ nhận xét của cô dành cho em, nếu gửi kèm tên) */
+function e7assign_(p) {
+  const out = { now: new Date(), assigns: assigns_(false) };
+  if (p.name) { const k = norm_(p.name), sh = sheet_('note'), n = sh.getLastRow() - 1;
+    out.notes = n > 0 ? sh.getRange(2, 1, n, 4).getValues().filter(r => norm_(r[1]) === k).slice(-5).map(r => ({ time: r[0], text: r[3] })) : []; }
+  return out_(JSON.stringify(out), true);
+}
+function e7teach_(p) {
+  const lock = LockService.getScriptLock(); if (!lock.tryLock(15000)) return out_(JSON.stringify({ error: 'busy' }), true);
+  try {
+    if (p.action === 'assign_add') {
+      const id = Utilities.getUuid().slice(0, 8), due = p.due ? new Date(p.due) : '';
+      String(p.cls || '').split(',').filter(String).forEach(c =>
+        sheet_('assign').appendRow([id, new Date(), clip_(c, 10), clip_(p.set, 20), clip_(p.title, 120), due && !isNaN(due) ? due : '', clip_(p.note, 300), 'Ms. Kim Anh', '']));
+    }
+    if (p.action === 'assign_del') {
+      const sh = sheet_('assign'), n = sh.getLastRow() - 1;
+      if (n > 0) sh.getRange(2, 1, n, 1).getValues().forEach((r, i) => { if (String(r[0]) === String(p.id)) sh.getRange(i + 2, 9).setValue('Đã xoá'); });
+    }
+    if (p.action === 'note_set') sheet_('note').appendRow([new Date(), clip_(p.name, 80), clip_(p.cls, 10), clip_(p.text, 1000)]);
+    return out_(JSON.stringify({ ok: 1, assigns: assigns_(false) }), true);
+  } finally { lock.releaseLock(); }
 }
 
 /* English 7: dữ liệu công khai cho bảng xếp hạng & khu vườn (chỉ tên, bài, điểm – không có mật khẩu) */
