@@ -9,10 +9,10 @@
   const baseTitle = s => String(s || "").replace(/\s*\(làm lại.*$/, "").trim();
 
   /* ---- kỹ năng ---- */
-  const CATS = { vocab: ["📚", "Từ vựng"], grammar: ["✏️", "Ngữ pháp"], reading: ["📖", "Đọc hiểu"], writing: ["✍️", "Viết"], order: ["🧩", "Sắp xếp câu"], listening: ["🎧", "Nghe"], test: ["🏆", "Bài kiểm tra"] };
+  const CATS = { vocab: ["📚", "Từ vựng"], grammar: ["✏️", "Ngữ pháp"], reading: ["📖", "Đọc hiểu"], writing: ["✍️", "Viết"], order: ["🧩", "Sắp xếp câu"], listening: ["🎧", "Nghe"], test: ["🏆", "Bài kiểm tra"], adv: ["🚀", "Nâng cao"] };
   const TIPS = { vocab: "ôn lại thẻ từ vựng và chơi game Ghép thẻ / Chọn nghĩa", grammar: "xem lại 📘 Lý thuyết a/an/some/any, much/many rồi làm lại bài ngữ pháp",
     reading: "đọc chậm, gạch chân từ khoá trong câu hỏi rồi tìm trong bài", writing: "chú ý thì của động từ và mạo từ khi viết câu",
-    order: "tìm chủ ngữ + động từ trước rồi mới ghép phần còn lại", listening: "nghe lại từng phần, xem lời thoại sau khi làm", test: "làm lại các câu sai và luyện thêm từng phần" };
+    order: "tìm chủ ngữ + động từ trước rồi mới ghép phần còn lại", listening: "nghe lại từng phần, xem lời thoại sau khi làm", test: "làm lại các câu sai và luyện thêm từng phần", adv: "đọc kỹ 📘 lý thuyết và phần giải thích, rồi làm lại bài nâng cao" };
   function setInfo() {
     const m = {}; const S = window.E7_SETS || {};
     Object.keys(S).forEach(id => { m[norm(S[id].title)] = { id, title: S[id].title, icon: S[id].icon, cat: S[id].cat }; });

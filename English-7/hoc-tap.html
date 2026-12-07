@@ -78,6 +78,18 @@ h2.sec{display:flex;align-items:baseline;gap:10px;margin:28px 0 4px;font-size:30
 <script src="unit5/data/vocab.js"></script>
 <script src="unit5/data/sets-practice.js"></script>
 <script src="unit5/data/sets-tests.js"></script>
+<script src="nang-cao/data/u1.js"></script>
+<script src="nang-cao/data/u2.js"></script>
+<script src="nang-cao/data/u3.js"></script>
+<script src="nang-cao/data/u4.js"></script>
+<script src="nang-cao/data/u5.js"></script>
+<script src="nang-cao/data/u6.js"></script>
+<script src="nang-cao/data/u7.js"></script>
+<script src="nang-cao/data/u8.js"></script>
+<script src="nang-cao/data/u9.js"></script>
+<script src="nang-cao/data/u10.js"></script>
+<script src="nang-cao/data/u11.js"></script>
+<script src="nang-cao/data/u12.js"></script>
 <script src="assets/progress.js"></script>
 <script>
 (function(){
@@ -128,7 +140,7 @@ function paint(){
   $("tabs").innerHTML = Object.keys(F).map(t => `<button data-t="${t}" class="${t===TAB?"on":""}">${NM[t]}${rows.filter(F[t]).length && t !== "all" ? `<span class="c">${rows.filter(F[t]).length}</span>` : ""}</button>`).join("");
   $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { TAB = b.dataset.t; paint(); });
   const list = rows.filter(F[TAB]), SN = { todo:"Cần làm", overdue:"Quá hạn", done:"Đã xong", "late-done":"Nộp muộn" };
-  $("tbl").innerHTML = `<div class="tr h"><span>Bài</span><span class="gv">Giáo viên</span><span>Trạng thái</span><span>Điểm</span></div>` + (list.length ? list.map(r => { const S = (window.E7_SETS||{})[r.a.set] || {}, href = "unit5/quiz.html?id=" + encodeURIComponent(r.a.set), left = r.due ? r.due - now : 0;
+  $("tbl").innerHTML = `<div class="tr h"><span>Bài</span><span class="gv">Giáo viên</span><span>Trạng thái</span><span>Điểm</span></div>` + (list.length ? list.map(r => { const S = (window.E7_SETS||{})[r.a.set] || {}, href = (/^nc\d/.test(r.a.set) ? "nang-cao/quiz.html?id=" : "unit5/quiz.html?id=") + encodeURIComponent(r.a.set), left = r.due ? r.due - now : 0;
     return `<div class="tr"><div class="b"><a href="${href}">${S.icon || "📝"} ${esc(r.a.title)}</a><small>${r.a.note ? "📌 " + esc(r.a.note) : esc(S.sub || "")}</small></div><div class="gv">👩‍🏫 ${esc(r.a.teacher || "Ms. Kim Anh")}</div>
       <div class="s"><span class="st ${r.state}">${SN[r.state]}</span><span class="due ${r.state === "overdue" || (r.state === "todo" && left < 864e5 && left > 0) ? "red" : ""}">⏰ ${P.fmtDue(r.due)}${r.state === "todo" && left > 0 && left < 864e5 ? " · còn " + Math.max(1, Math.round(left / 3600e3)) + " giờ" : ""}</span></div>
       <div class="m">${r.mark == null ? `<a class="btn sm" href="${href}">Làm bài</a>` : `<span class="mk ${r.mark >= 8 ? "hi" : r.mark >= 5 ? "mid" : "lo"}">${r.mark}</span>${r.tries > 1 ? `<small class="muted"> · ${r.tries} lần</small>` : ""}`}</div></div>`; }).join("")

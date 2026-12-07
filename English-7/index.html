@@ -34,6 +34,7 @@ a.u:hover{transform:translateY(-5px) rotate(-.6deg)}
 .gbanner{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:linear-gradient(120deg,#EAF6DF,#FFF6D8);border:2.5px solid #3E2C23;border-radius:22px;padding:14px 18px;margin:0 0 18px;box-shadow:5px 5px 0 #3E2C23;transition:.15s}
 .gbanner:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #3E2C23}.gbanner .gi{font-size:44px}.gbanner b{font-family:"Baloo 2";font-size:21px;display:block}.gbanner small{color:var(--muted)}.gbanner .go{margin-left:auto;font-size:22px;font-weight:800}
 @media (max-width:480px){.u.hot{grid-column:span 1}}
+.u.hot .hotl a{color:#3E2C23!important;background:#fff!important}
 </style>
 </head>
 <body>
@@ -42,6 +43,7 @@ a.u:hover{transform:translateY(-5px) rotate(-.6deg)}
   <div class="top"><div class="avatar">KA</div><div><span class="sig">Ms. Kim Anh's</span><h1><span>English 7</span> 📚</h1></div></div>
   <p class="lead">Tiếng Anh 7 · Global Success. Chọn một Unit để luyện bài tập, chơi trò chơi từ vựng, luyện nghe và làm đề kiểm tra nhé! ✨</p>
   <a class="gbanner" href="hoc-tap.html" style="margin-bottom:10px;background:linear-gradient(120deg,#EEE9FF,#E3EFFF)"><span class="gi">📚</span><div><b>Góc học tập của em</b><small>Bài cô giao · lịch học & 🔥 streak · biểu đồ điểm · lời nhắn của cô</small></div><span class="go">➜</span></a>
+  <a class="gbanner" href="nang-cao/" style="margin-bottom:10px;background:linear-gradient(120deg,#E3E6FF,#F3E8FF)"><span class="gi">🚀</span><div><b>Bài tập nâng cao A2+ → B1</b><small>12 Unit · từ vựng, ngữ pháp, đọc hiểu, viết lại câu – có giải thích chi tiết</small></div><span class="go">➜</span></a>
   <a class="gbanner" href="garden.html"><span class="gi">🌻</span><div><b>Khu vườn của em & Bảng xếp hạng</b><small>Học chăm → vườn nở hoa. Xem bảng xếp hạng lớp 7A10 · 7A11 · 7A12 · 7A13</small></div><span class="go">➜</span></a>
   <div class="units" id="units"></div>
   <footer class="ft">Made with 🧡 by <span class="sig" style="font-size:20px">Ms. Kim Anh</span></footer>
@@ -56,9 +58,10 @@ const U = [
   [5,"🍜","Food and drink","hot"],[6,"🏫","A visit to a school"],[7,"🚦","Traffic"],[8,"🎬","Films"],[9,"🎆","Festivals around the world"],
   [10,"⚡","Energy sources"],[11,"🚀","Travelling in the future"],[12,"🌍","English-speaking countries"]];
 document.getElementById("units").innerHTML = U.map(([n,ic,t,x]) => {
-  if (x === "hot") return `<a class="u hot" href="unit5/"><span class="new">✨ MỚI</span><span class="n">UNIT ${n}</span><span class="ic">${ic}</span><h3>${t}</h3><small>Từ vựng · Ngữ pháp · Đọc · Viết · Nghe · 2 đề test · 7 trò chơi</small><span class="go">Vào học ➜</span></a>`;
-  if (Array.isArray(x)) return `<div class="u"><span class="n">UNIT ${n}</span><span class="ic">${ic}</span><h3>${t}</h3><div class="links">${x.map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("")}</div></div>`;
-  return `<div class="u soon"><span class="n">UNIT ${n}</span><span class="ic">${ic}</span><h3>${t}</h3></div>`; }).join("");
+  const nc = `<a href="nang-cao/#u${n}">🚀 Nâng cao A2+→B1</a>`;
+  if (x === "hot") return `<div class="u hot"><span class="new">✨ MỚI</span><span class="n">UNIT ${n}</span><span class="ic">${ic}</span><h3>${t}</h3><small>Từ vựng · Ngữ pháp · Đọc · Viết · Nghe · 2 đề test · 7 trò chơi</small><div class="links hotl"><a href="unit5/">📚 Vào học Unit ${n} ➜</a>${nc}</div></div>`;
+  if (Array.isArray(x)) return `<div class="u"><span class="n">UNIT ${n}</span><span class="ic">${ic}</span><h3>${t}</h3><div class="links">${x.map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("")}${nc}</div></div>`;
+  return `<div class="u"><span class="n">UNIT ${n}</span><span class="ic">${ic}</span><h3>${t}</h3><div class="links">${nc}</div></div>`; }).join("");
 const F = ["📚","✏️","🍜","🎵","🌍","⭐","🍋","🎧"];
 for (let i=0;i<10;i++){ const s=document.createElement("span"); s.textContent=F[i%F.length]; s.style.left=(Math.random()*96)+"%"; s.style.animationDelay=(-Math.random()*18)+"s"; document.getElementById("floaty").appendChild(s); }
 KATrack.set({ lesson: "English 7", status: "Trang English 7" });

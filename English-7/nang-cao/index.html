@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🚀 Bài tập nâng cao A2+ → B1 · English 7 · Ms. Kim Anh</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/e7.css">
+<style>
+.wrap{max-width:1100px}
+.hero{background:linear-gradient(120deg,#2E3A9E,#7C5CFF);color:#fff;border-radius:26px;padding:22px 24px;margin-top:14px;box-shadow:0 8px 0 #2E3A9E33}
+.hero h1{margin:0;font-size:clamp(28px,5vw,42px);color:#fff}.hero p{margin:6px 0 0;opacity:.92}
+.lv{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.lv span{background:#ffffff26;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px}
+.ug{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:18px}
+.u{background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px 16px;scroll-margin-top:80px}
+.u.hl{border-color:#7C5CFF;box-shadow:0 0 0 4px #7C5CFF22}
+.u .hd{display:flex;align-items:center;gap:10px}.u .ic{font-size:36px}.u .n{font:800 12px Quicksand;color:#7C5CFF;letter-spacing:.08em}.u h3{margin:0;font-size:20px}
+.u .f{font-size:13px;color:var(--muted);margin:6px 0 10px}
+.s{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:#F7F4FF;margin-top:6px;text-decoration:none;color:var(--ink);font-weight:800}
+.s:hover{background:#EDE6FF}.s small{display:block;font-weight:600;color:var(--muted);font-size:12.5px}.s .b{margin-left:auto;font:800 18px 'Baloo 2'}
+.s .b.hi{color:#1DAA6E}.s .b.mid{color:#C27A00}.s .b.lo{color:#E5486F}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in"><a class="back" href="../">⬅ <span>English 7</span></a><div class="ttl">🚀 Bài tập nâng cao</div></div></div>
+<div class="wrap">
+  <div class="hero"><h1>🚀 Bài tập nâng cao</h1><p>Dành cho học sinh muốn thử thách bản thân. Mỗi Unit có 2 bộ: <b>Từ vựng & ngữ pháp</b> và <b>Đọc & viết</b>, có giải thích chi tiết và 📘 lý thuyết.</p>
+    <div class="lv"><span>Trình độ A2+ → B1</span><span>12 Unit · 24 bộ bài</span><span>~30 câu mỗi Unit</span></div></div>
+  <div class="ug" id="ug"></div>
+  <footer class="ft">Made with 🧡 by <span class="sig" style="font-size:20px">Ms. Kim Anh</span></footer>
+</div>
+<script src="../assets/config.js"></script>
+<script src="../assets/tracker.js"></script>
+<script>window.E7_SETS = {}; window.E7_THEORY = {};</script>
+<script src="data/u1.js"></script><script src="data/u2.js"></script><script src="data/u3.js"></script><script src="data/u4.js"></script>
+<script src="data/u5.js"></script><script src="data/u6.js"></script><script src="data/u7.js"></script><script src="data/u8.js"></script>
+<script src="data/u9.js"></script><script src="data/u10.js"></script><script src="data/u11.js"></script><script src="data/u12.js"></script>
+<script>
+(function(){
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const best = id => { try { const v = localStorage.getItem("e7_best_" + id); return v == null ? null : +v; } catch(e) { return null; } };
+const count = S => S.sections.reduce((a, s) => a + s.items.length, 0);
+document.getElementById("ug").innerHTML = Object.keys(E7_NC).map(Number).sort((a,b)=>a-b).map(n => { const M = E7_NC[n];
+  return `<div class="u" id="u${n}"><div class="hd"><span class="ic">${M.icon}</span><div><div class="n">UNIT ${n}</div><h3>${esc(M.title)}</h3></div></div><div class="f">🎯 ${esc(M.focus)}</div>
+    ${["a","b"].map(k => { const id = "nc" + n + k, S = E7_SETS[id], b = best(id); return `<a class="s" href="quiz.html?u=${n}&id=${id}"><span style="font-size:22px">${S.icon}</span><div>${esc(S.title.replace(/^Unit \d+ · /, ""))}<small>${esc(S.sub)} · ${count(S)} câu · ${S.time} phút</small></div><span class="b ${b == null ? "" : b >= 8 ? "hi" : b >= 5 ? "mid" : "lo"}">${b == null ? "➜" : b}</span></a>`; }).join("")}</div>`; }).join("");
+const h = location.hash.slice(1); if (h && document.getElementById(h)) { document.getElementById(h).classList.add("hl"); setTimeout(() => document.getElementById(h).scrollIntoView({ behavior: "smooth" }), 100); }
+KATrack.set({ lesson: "English 7", status: "Xem bài tập nâng cao" });
+})();
+</script>
+</body>
+</html>

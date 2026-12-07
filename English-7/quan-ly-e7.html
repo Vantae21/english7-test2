@@ -151,6 +151,18 @@ tr.click{cursor:pointer}
 <script src="unit5/data/vocab.js"></script>
 <script src="unit5/data/sets-practice.js"></script>
 <script src="unit5/data/sets-tests.js"></script>
+<script src="nang-cao/data/u1.js"></script>
+<script src="nang-cao/data/u2.js"></script>
+<script src="nang-cao/data/u3.js"></script>
+<script src="nang-cao/data/u4.js"></script>
+<script src="nang-cao/data/u5.js"></script>
+<script src="nang-cao/data/u6.js"></script>
+<script src="nang-cao/data/u7.js"></script>
+<script src="nang-cao/data/u8.js"></script>
+<script src="nang-cao/data/u9.js"></script>
+<script src="nang-cao/data/u10.js"></script>
+<script src="nang-cao/data/u11.js"></script>
+<script src="nang-cao/data/u12.js"></script>
 <script src="assets/progress.js"></script>
 <script>
 (function(){
@@ -234,7 +246,8 @@ function paint(){
 
 /* ---------- giao bài ---------- */
 const SETS = window.E7_SETS || {};
-$("aSet").innerHTML = ["v1","g1","g2","g3","g4","w1","s1","s2","r1","r2","l1","t2","t3"].filter(id => SETS[id]).map(id => `<option value="${id}">${SETS[id].icon} ${esc(SETS[id].title)} — ${esc(SETS[id].sub)}</option>`).join("");
+$("aSet").innerHTML = `<optgroup label="Unit 5 · Luyện tập & kiểm tra">` + ["v1","g1","g2","g3","g4","w1","s1","s2","r1","r2","l1","t2","t3"].filter(id => SETS[id]).map(id => `<option value="${id}">${SETS[id].icon} ${esc(SETS[id].title)} — ${esc(SETS[id].sub)}</option>`).join("") + `</optgroup>`
+  + Object.keys(window.E7_NC || {}).map(n => `<optgroup label="🚀 Nâng cao · Unit ${n}: ${esc(E7_NC[n].title)}">` + ["a","b"].map(k => "nc" + n + k).filter(id => SETS[id]).map(id => `<option value="${id}">${SETS[id].icon} ${esc(SETS[id].title)}</option>`).join("") + `</optgroup>`).join("");
 $("aCls").innerHTML = E7Student.CLASSES.map(c => `<label><input type="checkbox" value="${c}"> ${c}</label>`).join("");
 { const d = new Date(Date.now() + 3*864e5); d.setHours(21, 0, 0, 0); $("aDue").value = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T21:00`; }
 async function teach(action, params){
