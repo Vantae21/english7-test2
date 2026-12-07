@@ -138,5 +138,6 @@
     .sk{display:flex;flex-direction:column;gap:8px}.skr{display:grid;grid-template-columns:130px 1fr 36px;gap:8px;align-items:center;font-size:14px;font-weight:700}.skb{height:12px;border-radius:99px;background:#F1E6D8;overflow:hidden}.skb i{display:block;height:100%;border-radius:99px}.skr b{text-align:right}`;
   if (!document.getElementById("e7prog-css")) { const st = document.createElement("style"); st.id = "e7prog-css"; st.textContent = CSS; document.head.appendChild(st); }
 
-  window.E7Prog = { norm, esc, dkey, baseTitle, CATS, TIPS, setInfo: INFO, catOf, cats, weak, trend, days, streak, heatmap, legend, mascot, status, isToday, fmtDue, linkOf, line, daily, bars };
+  const hrefOf = id => (/^nc\d/.test(id) ? "nang-cao/quiz.html?id=" : /^(v6|p6|g6|wf6|r6|w6|l6|t6)$/.test(id) ? "unit6/quiz.html?id=" : /^hk1/.test(id) ? "on-tap/quiz.html?id=" : "unit5/quiz.html?id=") + encodeURIComponent(id);
+  window.E7Prog = { hrefOf, norm, esc, dkey, baseTitle, CATS, TIPS, setInfo: INFO, catOf, cats, weak, trend, days, streak, heatmap, legend, mascot, status, isToday, fmtDue, linkOf, line, daily, bars };
 })();

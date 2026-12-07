@@ -191,7 +191,7 @@ audio{width:100%;margin:10px 0 2px}
 <script src="../assets/sound.js"></script>
 <script src="../assets/student.js"></script>
 <script>window.E7_SETS = {}; window.E7_THEORY = {}; (function(){ const id = new URLSearchParams(location.search).get("id") || "", u = +(new URLSearchParams(location.search).get("u") || (id.match(/^nc(\d+)/) || [])[1] || 1);
-  window.E7_NCU = u; document.write('<script src="data/u' + u + '.js"><\/script>'); })();</script>
+  window.E7_NCU = u; document.write('<script src="data/u' + u + '.js"><\/script><script src="data/extra' + (u <= 6 ? 1 : 2) + '.js"><\/script>'); })();</script>
 <script>(function(){ const u = window.E7_NCU, M = (window.E7_NC || {})[u] || { title: "" };
   window.E7_LESSON = { name: "English 7 · Unit " + u + ": " + M.title };
   /* trộn thứ tự đáp án (cố định theo bài) — trừ câu tìm lỗi sai A/B/C/D */
@@ -255,6 +255,26 @@ function start(list, retry){
   KATrack.set({ status: "Đang làm: " + SET.title }); KATrack.send("start", { set: SET.title + (retry?" (làm lại câu sai)":""), n: list.length });
 }
 
+
+/* ---- nghe bằng giọng đọc tự động (Web Speech API) ---- */
+const TTS = window.speechSynthesis;
+function voices(){ const v = (TTS && TTS.getVoices() || []).filter(x => /^en/i.test(x.lang));
+  const fem = /female|samantha|karen|serena|moira|tessa|zira|susan|libby|sonia|hazel|victoria|kate|fiona|aria|jenny|natasha/i, mal = /male|daniel|alex|david|fred|george|ryan|arthur|oliver|thomas|guy|mark|james|rishi/i;
+  const gb = v.filter(x => /GB|UK/i.test(x.lang + x.name));
+  const pick = re => (gb.find(x => re.test(x.name) && !/female/i.test(x.name) === (re === mal)) || gb.find(x => re.test(x.name)) || v.find(x => re.test(x.name)) || gb[0] || v[0] || null);
+  return { f: pick(fem), m: pick(mal) }; }
+function ttsBox(si){ if (!TTS) return `<div class="audiobox"><b>🎧 Phần nghe</b> <small>· Máy em chưa hỗ trợ giọng đọc. Em mở bằng Chrome/Safari bản mới, hoặc nhờ cô đọc lời thoại.</small></div>`;
+  return `<div class="audiobox tts" data-si="${si}"><b>🎧 Nghe</b> <small>· giọng đọc tự động · nghe lại được nhiều lần</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><button class="btn sm mint tplay">▶ Nghe</button><button class="btn sm ghost tstop">⏹ Dừng</button><label style="font-weight:700;font-size:14px"><input type="checkbox" class="tslow"> 🐢 Đọc chậm</label><span class="tnow" style="font-size:13px;color:var(--muted)"></span></div></div>`; }
+function wireTTS(root){ root.querySelectorAll(".audiobox.tts").forEach(box => { const si = +box.dataset.si, lines = SET.sections[si].tts;
+  box.querySelector(".tplay").onclick = () => { TTS.cancel(); const V = voices(), slow = box.querySelector(".tslow").checked; let i = 0;
+    lines.forEach((l, k) => { const u = new SpeechSynthesisUtterance(l[1]); u.lang = "en-GB"; const v = V[l[0]] || V.f; if (v) u.voice = v; u.rate = slow ? .72 : .9;
+      u.pitch = l[0] === "f" ? (V.f && V.m && V.f !== V.m ? 1 : 1.25) : (V.f && V.m && V.f !== V.m ? 1 : .8);
+      u.onstart = () => { box.querySelector(".tnow").textContent = `🔊 ${k + 1}/${lines.length}`; }; u.onend = () => { if (k === lines.length - 1) box.querySelector(".tnow").textContent = "✔ Hết bài nghe"; };
+      TTS.speak(u); }); KATrack.set({ status: "Đang nghe: " + SET.title }); };
+  box.querySelector(".tstop").onclick = () => { TTS.cancel(); box.querySelector(".tnow").textContent = ""; }; }); }
+if (TTS) { TTS.getVoices(); TTS.onvoiceschanged = () => TTS.getVoices(); }
+window.addEventListener("beforeunload", () => TTS && TTS.cancel());
+
 /* ---- render paper ---- */
 function render(){
   const P = $("paper"); P.innerHTML = "";
@@ -265,8 +285,9 @@ function render(){
     const sec = document.createElement("div"); sec.className = "sec";
     let h = `<div class="inst">${s.part?`<span class="part">${s.part}</span>`:""}<span>${s.inst}</span></div>`;
     if (s.audio) h += `<div class="audiobox"><b>🎧 Nghe audio ${s.part||""}</b> <small>· Em có thể nghe lại nhiều lần</small><audio controls preload="none" src="${s.audio}"></audio></div>`;
+    if (s.tts) h += ttsBox(si);
     if (s.passage) h += `<div class="passage">${s.passage}</div>`;
-    sec.innerHTML = h; P.appendChild(sec);
+    sec.innerHTML = h; P.appendChild(sec); wireTTS(sec);
     qs.forEach(q => { num++; q.num = num; P.appendChild(qBox(q, s)); });
   });
   dots(); progress();
@@ -409,8 +430,9 @@ function submit(timeUp){
     const sec = document.createElement("div"); sec.className = "sec";
     let h = `<div class="inst">${s.part?`<span class="part">${s.part}</span>`:""}<span>${s.inst}</span></div>`;
     if (s.passage) h += `<div class="passage">${s.passage}</div>`;
+    if (s.tts) h += ttsBox(si) + `<details class="script"><summary>📜 Xem lời thoại</summary>${s.tts.map(l => `<p><b>${l[0] === "f" ? "👩" : "👨"}</b> ${esc(l[1])}</p>`).join("")}</details>`;
     if (s.audio && window.E7_SCRIPTS && E7_SCRIPTS[s.audio]) h += `<div class="audiobox"><audio controls preload="none" src="${s.audio}"></audio><details class="script"><summary>📜 Xem lời thoại (audio script)</summary>${E7_SCRIPTS[s.audio]}</details></div>`;
-    sec.innerHTML = h; R.appendChild(sec);
+    sec.innerHTML = h; R.appendChild(sec); wireTTS(sec);
     qs.forEach(q => { const d = $("q-"+q.key).cloneNode(true); d.id = "r-"+q.key; d.classList.remove("ok","no"); d.querySelectorAll(".feedback").forEach(f=>f.remove()); R.appendChild(d);
       const ok2 = correct(q); paintQ(q, d, false);
       const f = document.createElement("div"); f.className = "feedback " + (ok2?"ok":"no");

@@ -130,7 +130,9 @@ footer.ft2{text-align:center;color:var(--muted);font-size:13.5px;padding-top:4px
       <a href="./" class="on"><span class="ni">🏡</span>Trang chủ</a>
       <a href="hoc-tap.html"><span class="ni">📋</span>Được giao<span class="badge hidden" id="navBadge"></span></a>
       <a href="unit5/"><span class="ni">🍜</span>Unit 5 · Bài học</a>
+      <a href="unit6/"><span class="ni">🏫</span>Unit 6 · Bài học</a>
       <a href="nang-cao/"><span class="ni">🚀</span>Nâng cao</a>
+      <a href="on-tap/"><span class="ni">📒</span>Ôn tập HK I</a>
       <a href="unit5/games.html"><span class="ni">🃏</span>Trò chơi từ vựng</a>
       <a href="unit5/arcade.html"><span class="ni">🕹️</span>Game Arcade</a>
       <a href="garden.html"><span class="ni">🌳</span>Khu vườn</a>
@@ -193,7 +195,7 @@ footer.ft2{text-align:center;color:var(--muted);font-size:13.5px;padding-top:4px
           <a class="gm" href="unit5/arcade.html" style="--bg:#FFE3D3"><span>🕹️</span>Arcade</a>
           <a class="gm" href="unit5/games.html" style="--bg:#E3EED6"><span>🃏</span>Thẻ từ</a>
           <a class="gm" href="unit5/arcade.html" style="--bg:#F4E1F0"><span>🏰</span>Cứu công chúa</a>
-          <a class="gm" href="nang-cao/" style="--bg:#DDEFF5"><span>🚀</span>Nâng cao</a>
+          <a class="gm" href="on-tap/" style="--bg:#DDEFF5"><span>📒</span>Ôn tập HK I</a>
         </div></section>
     </div>
 
@@ -213,6 +215,8 @@ footer.ft2{text-align:center;color:var(--muted);font-size:13.5px;padding-top:4px
 <script src="unit5/data/vocab.js"></script>
 <script src="unit5/data/sets-practice.js"></script>
 <script src="unit5/data/sets-tests.js"></script>
+<script src="unit6/data/sets6.js"></script>
+<script src="nang-cao/data/extra1.js"></script>
 <script src="assets/progress.js"></script>
 <script>
 (function(){
@@ -266,7 +270,7 @@ $("tipTxt").innerHTML = TIPS[(now.getDate() + now.getMonth()) % TIPS.length];
 /* ---------- Unit ---------- */
 const U = [[1,"🎨","My hobbies","#FFE9C9"],[2,"🥗","Healthy living","#E3EED6",[["🎧 Nghe","../unit2-listening/"]]],[3,"🤝","Community service","#FDE2D6"],
   [4,"🎵","Music and arts","#F4E1F0",[["🎧 Nghe","../listening-unit4/"],["📝 Test 01","../kiem-tra-unit4-test1/"],["🎮 Game","../game-unit4-vocab/"],["⚖️ So sánh","../so-sanh-unit4/"]]],
-  [5,"🍜","Food and drink","#FFE3D3","hot"],[6,"🏫","A visit to a school","#DDEFF5"],[7,"🚦","Traffic","#FFF2BF"],[8,"🎬","Films","#E8E1F6"],[9,"🎆","Festivals around the world","#FDE2D6"],
+  [5,"🍜","Food and drink","#FFE3D3","hot"],[6,"🏫","A visit to a school","#DDEFF5",[["📚 Vào học","unit6/"],["🎧 Nghe","unit6/quiz.html?id=l6"],["🏆 Test","unit6/quiz.html?id=t6"]]],[7,"🚦","Traffic","#FFF2BF"],[8,"🎬","Films","#E8E1F6"],[9,"🎆","Festivals around the world","#FDE2D6"],
   [10,"⚡","Energy sources","#FFF2BF"],[11,"🚀","Travelling in the future","#DDEFF5"],[12,"🌍","English-speaking countries","#E3EED6"]];
 const best = id => { try { const v = localStorage.getItem("e7_best_" + id); return v == null ? null : +v; } catch(e) { return null; } };
 const U5 = ["v1","g1","g2","g3","g4","w1","s1","s2","r1","r2","l1","t2","t3"];
@@ -304,7 +308,7 @@ const AVC = ["#E07B4F","#6FA35A","#7FB3D5","#C38BD9","#F2B84B","#E5487A","#4E9C8
   const todo = rows.filter(r => !/done/.test(r.state)); if (todo.length) { $("navBadge").textContent = todo.length; $("navBadge").classList.remove("hidden"); }
   const QI = { todo: "📝", overdue: "⏰", done: "✅", "late-done": "🕘" };
   const extra = [{ ic: "🔥", t: "Giữ streak 7 ngày", a: Math.min(7, st.cur), b: 7, href: "hoc-tap.html" }, { ic: "🌳", t: "Lên cấp khu vườn tiếp theo", a: L.pct, b: 100, href: "garden.html", txt: L.next ? (L.next - pts) + " điểm nữa" : "Tối đa" }, { ic: "📚", t: "Làm hết 13 bài Unit 5", a: U5.filter(id => best(id) != null).length, b: 13, href: "unit5/" }];
-  $("tasks").innerHTML = rows.slice(0, 3).map(r => { const href = (/^nc\d/.test(r.a.set) ? "nang-cao/quiz.html?id=" : "unit5/quiz.html?id=") + r.a.set;
+  $("tasks").innerHTML = rows.slice(0, 3).map(r => { const href = E7Prog.hrefOf(r.a.set);
       return `<a class="task ${r.state === "overdue" ? "late" : ""}" href="${href}"><span class="ti">${QI[r.state]}</span><div><b>${esc(r.a.title)}</b><div class="bar"><i style="width:${/done/.test(r.state) ? 100 : 0}%"></i></div></div><span class="v">${/done/.test(r.state) ? "Điểm " + r.mark : r.state === "overdue" ? "Quá hạn" : "Hạn " + E7Prog.fmtDue(r.due).split(" · ")[1]}</span></a>`; }).join("")
     + extra.slice(0, Math.max(1, 5 - Math.min(3, rows.length))).map(e => `<a class="task" href="${e.href}"><span class="ti">${e.ic}</span><div><b>${e.t}</b><div class="bar"><i style="width:${e.a / e.b * 100}%"></i></div></div><span class="v">${e.txt || e.a + " / " + e.b}</span></a>`).join("");
   $("notes").innerHTML = (A.notes || []).slice(-2).reverse().map(n => `<div class="note">${esc(n.text)}<small>👩‍🏫 Cô Kim Anh · ${new Date(n.time).toLocaleDateString("vi-VN")}</small></div>`).join("") || `<div class="note">Chào các em! Mỗi ngày học một chút, cô tin các em sẽ tiến bộ thật nhiều 🌱<small>👩‍🏫 Cô Kim Anh</small></div>`;

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập cuối học kì I · English 7 · Ms. Kim Anh</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/e7.css">
+<style>
+.wrap{max-width:980px}
+.hero{border-radius:28px;padding:24px 26px;background:linear-gradient(120deg,#FDE2D6,#FFF2BF);border:3px solid #FFFDF7;box-shadow:0 8px 0 rgba(90,70,40,.1);margin-top:14px}
+.hero h1{font-size:clamp(30px,6vw,48px);margin:4px 0;color:#6E3A1F}
+.tests{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.t{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:#FFFDF7;border:2px solid #EADFC8;border-radius:22px;padding:16px;box-shadow:0 5px 0 rgba(120,90,50,.08)}
+.t:hover{border-color:#E07B4F;transform:translateY(-3px)}.t .ic{font-size:42px}.t b{font-size:19px;display:block}.t small{color:var(--muted)}.t .sc{margin-left:auto;font:800 22px 'Baloo 2';color:#5E9147}
+.th table{width:100%;border-collapse:collapse;font-size:14.5px}.th td,.th th{border:1.5px solid #EADFC8;padding:7px 9px;text-align:left;vertical-align:top}.th th{background:#F6F0E2}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.links a{text-decoration:none;background:#FFFDF7;border:2px solid #EADFC8;border-radius:14px;padding:9px 12px;font-weight:800;color:var(--ink)}
+@media (max-width:640px){.tests{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in"><a class="back" href="../">⬅ <span>English 7</span></a><div class="ttl">📒 Ôn tập cuối học kì I</div></div></div>
+<div class="wrap">
+  <section class="hero"><div class="kicker" style="color:#B95A33">English 7 · Global Success · Units 1–6</div><h1>Ôn tập cuối học kì I</h1>
+    <p>Hệ thống kiến thức 6 Unit và 2 đề ôn tập theo đúng cấu trúc đề cương: phát âm · trọng âm · trắc nghiệm · đọc hiểu · điền từ · biển báo · sắp xếp câu · viết lại câu · dựng câu · tìm lỗi sai.</p></section>
+  <div class="tests" id="tests"></div>
+  <h2 style="margin-top:26px">📚 Ôn theo từng Unit</h2>
+  <div class="links">
+    <a href="../nang-cao/#u1">🎨 Unit 1 · nâng cao</a><a href="../nang-cao/#u2">🥗 Unit 2 · nâng cao</a><a href="../nang-cao/#u3">🤝 Unit 3 · nâng cao</a>
+    <a href="../nang-cao/#u4">🎵 Unit 4 · nâng cao</a><a href="../unit5/">🍜 Unit 5 · bài học</a><a href="../unit6/">🏫 Unit 6 · bài học</a></div>
+  <h2 style="margin-top:26px">📘 Tóm tắt kiến thức</h2>
+  <div class="card th" id="th"></div>
+  <footer class="ft">Made with 🧡 by <span class="sig" style="font-size:20px">Ms. Kim Anh</span></footer>
+</div>
+<script src="../assets/config.js"></script>
+<script src="../assets/tracker.js"></script>
+<script src="data/hk1.js"></script>
+<script>
+const best = id => { try { const v = localStorage.getItem("e7_best_" + id); return v == null ? null : +v; } catch(e) { return null; } };
+document.getElementById("tests").innerHTML = ["hk1a","hk1b"].map(id => { const S = E7_SETS[id], b = best(id), n = S.sections.reduce((a, s) => a + s.items.length, 0);
+  return `<a class="t" href="quiz.html?id=${id}"><span class="ic">${S.icon}</span><div><b>${S.title}</b><small>${n} câu · ${S.time} phút · chấm điểm tự động, có giải thích</small></div>${b != null ? `<span class="sc">${b}</span>` : ""}</a>`; }).join("");
+document.getElementById("th").innerHTML = E7_THEORY.hk1;
+KATrack.set({ lesson: "English 7", status: "Ôn tập cuối học kì I" });
+</script>
+</body>
+</html>

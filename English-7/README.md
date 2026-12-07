@@ -47,3 +47,8 @@ Kết quả bài làm và trò chơi hiện ở trang quản lý của cô (`IEL
 
 ## 🚀 Bài tập nâng cao (`nang-cao/`)
 - `nang-cao/data/u1.js … u12.js`: mỗi Unit 2 bộ (Từ vựng & ngữ pháp · Đọc & viết), ~28 câu/Unit, trình độ A2+ → B1, có lý thuyết và giải thích. `nang-cao/quiz.html?u=N&id=ncNa` dùng chung bộ máy làm bài với Unit 5 (thứ tự đáp án được trộn cố định).
+
+## 🏫 Unit 6 (`unit6/`) · 📒 Ôn tập HK I (`on-tap/`) · 🚀 Nâng cao mở rộng
+- `unit6/`: 8 bài (từ vựng, phát âm /tʃ/–/dʒ/ & trọng âm, giới từ, word form, đọc, viết, nghe 5 phần dùng audio & lời thoại của cô, đề kiểm tra 35 câu) + danh sách 28 từ vựng (chạm để nghe).
+- `on-tap/`: tóm tắt kiến thức Units 1–6 + 2 đề ôn cuối kì I (10 phần theo cấu trúc đề cương).
+- `nang-cao/data/extra1.js, extra2.js`: thêm bộ 3 (từ vựng chuyên sâu kiểu Destination) và bộ 4 (nghe kiểu Cambridge A2 Key / B1 Preliminary, đọc bằng giọng máy – Web Speech API) cho cả 12 Unit.

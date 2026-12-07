@@ -24,8 +24,8 @@
 <body>
 <div class="topbar"><div class="in"><a class="back" href="../">⬅ <span>English 7</span></a><div class="ttl">🚀 Bài tập nâng cao</div></div></div>
 <div class="wrap">
-  <div class="hero"><h1>🚀 Bài tập nâng cao</h1><p>Dành cho học sinh muốn thử thách bản thân. Mỗi Unit có 2 bộ: <b>Từ vựng & ngữ pháp</b> và <b>Đọc & viết</b>, có giải thích chi tiết và 📘 lý thuyết.</p>
-    <div class="lv"><span>Trình độ A2+ → B1</span><span>12 Unit · 24 bộ bài</span><span>~30 câu mỗi Unit</span></div></div>
+  <div class="hero"><h1>🚀 Bài tập nâng cao</h1><p>Dành cho học sinh muốn thử thách bản thân. Mỗi Unit có 4 bộ: <b>Từ vựng & ngữ pháp</b> · <b>Đọc & viết</b> · <b>Từ vựng chuyên sâu</b> (collocations, phrasal verbs, giới từ, viết lại câu với từ cho sẵn – kiểu sách Destination) · <b>Nghe</b> kiểu đề Cambridge A2 Key / B1 Preliminary.</p>
+    <div class="lv"><span>Trình độ A2+ → B1</span><span>12 Unit · 48 bộ bài</span><span>~55 câu mỗi Unit</span><span>🎧 Có phần nghe</span></div></div>
   <div class="ug" id="ug"></div>
   <footer class="ft">Made with 🧡 by <span class="sig" style="font-size:20px">Ms. Kim Anh</span></footer>
 </div>
@@ -35,6 +35,7 @@
 <script src="data/u1.js"></script><script src="data/u2.js"></script><script src="data/u3.js"></script><script src="data/u4.js"></script>
 <script src="data/u5.js"></script><script src="data/u6.js"></script><script src="data/u7.js"></script><script src="data/u8.js"></script>
 <script src="data/u9.js"></script><script src="data/u10.js"></script><script src="data/u11.js"></script><script src="data/u12.js"></script>
+<script src="data/extra1.js"></script><script src="data/extra2.js"></script>
 <script>
 (function(){
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -42,7 +43,7 @@ const best = id => { try { const v = localStorage.getItem("e7_best_" + id); retu
 const count = S => S.sections.reduce((a, s) => a + s.items.length, 0);
 document.getElementById("ug").innerHTML = Object.keys(E7_NC).map(Number).sort((a,b)=>a-b).map(n => { const M = E7_NC[n];
   return `<div class="u" id="u${n}"><div class="hd"><span class="ic">${M.icon}</span><div><div class="n">UNIT ${n}</div><h3>${esc(M.title)}</h3></div></div><div class="f">🎯 ${esc(M.focus)}</div>
-    ${["a","b"].map(k => { const id = "nc" + n + k, S = E7_SETS[id], b = best(id); return `<a class="s" href="quiz.html?u=${n}&id=${id}"><span style="font-size:22px">${S.icon}</span><div>${esc(S.title.replace(/^Unit \d+ · /, ""))}<small>${esc(S.sub)} · ${count(S)} câu · ${S.time} phút</small></div><span class="b ${b == null ? "" : b >= 8 ? "hi" : b >= 5 ? "mid" : "lo"}">${b == null ? "➜" : b}</span></a>`; }).join("")}</div>`; }).join("");
+    ${["a","b","c","d"].map(k => { const id = "nc" + n + k, S = E7_SETS[id], b = best(id); return `<a class="s" href="quiz.html?u=${n}&id=${id}"><span style="font-size:22px">${S.icon}</span><div>${esc(S.title.replace(/^Unit \d+ · /, ""))}<small>${esc(S.sub)} · ${count(S)} câu · ${S.time} phút</small></div><span class="b ${b == null ? "" : b >= 8 ? "hi" : b >= 5 ? "mid" : "lo"}">${b == null ? "➜" : b}</span></a>`; }).join("")}</div>`; }).join("");
 const h = location.hash.slice(1); if (h && document.getElementById(h)) { document.getElementById(h).classList.add("hl"); setTimeout(() => document.getElementById(h).scrollIntoView({ behavior: "smooth" }), 100); }
 KATrack.set({ lesson: "English 7", status: "Xem bài tập nâng cao" });
 })();
