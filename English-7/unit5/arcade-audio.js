@@ -80,7 +80,8 @@
     winGarden: () => arp("triangle", [72, 76, 79, 84, 79, 84, 88], .12, .16)
   };
   /* âm thanh từ file (Pixabay – giấy phép miễn phí): tiếng nhảy */
-  const FILES = { jump: ["sfx/jump.mp3", 1, .7], hop: ["sfx/jump.mp3", 1, .6], hop2: ["sfx/jump.mp3", 1.3, .55] }, BUF = {};
+  const FILES = { jump: ["sfx/jump.mp3", 1, .7], hop: ["sfx/jump.mp3", 1, .6], hop2: ["sfx/jump.mp3", 1.3, .55],
+    hurt: ["sfx/lose.mp3", 1, .7], pacDie: ["sfx/lose.mp3", 1, .7] }, BUF = {};   /* lose.mp3: hiệu ứng "mất mạng" (TiengDong.com) */
   function loadFiles() { [...new Set(Object.values(FILES).map(f => f[0]))].forEach(u => { if (BUF[u] !== undefined) return; BUF[u] = null;
     fetch(u).then(r => r.arrayBuffer()).then(a => ctx.decodeAudioData(a)).then(b => BUF[u] = b).catch(() => {}); }); }
   function playFile(n) { const f = FILES[n], b = f && BUF[f[0]]; if (!b) return false; const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.playbackRate.value = f[1]; g.gain.value = f[2]; s.connect(g).connect(master); s.start(); return true; }
