@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>🏰 Cứu công chúa · Phòng chơi cả lớp · Ms. Kim Anh</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/e7.css">
+<style>
+html,body{height:100%;overflow:hidden;touch-action:manipulation;overscroll-behavior:none}
+body{display:flex;flex-direction:column;background:#2B2140}
+#hud{flex:0 0 58px;display:flex;align-items:center;gap:6px;padding:0 10px;background:linear-gradient(90deg,#FFE3F1,#E3EFFF 50%,#EFE6FF);box-shadow:0 2px 12px #0005;z-index:5;overflow-x:auto}
+#hud .ttl{font:800 17px/1.05 'Baloo 2',sans-serif;white-space:nowrap}
+#hud .ttl small{display:block;font:700 11px Quicksand,sans-serif;opacity:.65}
+.chip{display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:5px 10px;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 2px 0 #0001}
+.en{flex:1;min-width:110px;max-width:300px;height:26px;border-radius:14px;background:#fff;border:2px solid #C9B8FF;position:relative;overflow:hidden}
+.en i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#7EE0B5,#5AB0FF,#B59CFF);transition:width .2s}
+.en b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.en.low{animation:glow 1s infinite}@keyframes glow{50%{border-color:#FF7EB6;box-shadow:0 0 0 4px #FF7EB655}}
+#hud .btn{padding:7px 11px;font-size:14px;border-radius:12px}
+#stage{flex:1;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{display:block;width:100%;height:100%}
+#ans{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;font-size:17px;padding:12px 20px;border-radius:999px;background:#FFC93C;color:#4A2C00;box-shadow:0 5px 0 #D99A12}
+#ans.pulse{animation:bob 1s infinite}@keyframes bob{50%{transform:translateX(-50%) scale(1.08)}}
+.pb{position:absolute;bottom:14px;width:72px;height:72px;border-radius:50%;border:0;background:#FFFFFFCC;font-size:28px;font-weight:800;color:#6B4FC0;box-shadow:0 4px 0 #B9A6E8;touch-action:none;z-index:3;display:none}
+.pb.dn{background:#D9CCFF;transform:translateY(3px);box-shadow:0 1px 0 #B9A6E8}
+#bL{left:12px}#bR{left:94px}#bJ{right:14px;width:86px;height:86px;background:#FFE0EF;color:#E0569A;box-shadow:0 4px 0 #F3A5C8}
+@media (hover:none),(pointer:coarse){.pb{display:block}#ans{bottom:110px}}
+#feed{position:absolute;left:10px;top:10px;z-index:2;display:flex;flex-direction:column;gap:4px;max-width:60%;pointer-events:none}
+#feed div{background:#0008;color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:10px;animation:fin 6s forwards}
+@keyframes fin{0%{opacity:0;transform:translateX(-10px)}8%,80%{opacity:1;transform:none}100%{opacity:0}}
+.ov{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:14px;background:radial-gradient(circle at 50% 30%,#4B3A7A,#1E1730);overflow:auto}
+.ov.dim{background:rgba(20,14,40,.72)}
+.ov .card{max-width:560px;width:100%;max-height:100%;overflow:auto}
+.ov h1{font-size:clamp(28px,6vw,40px);margin:0 0 4px;text-align:center}
+.ov label{display:block;font-weight:800;margin:12px 0 6px;color:#6A55C9}
+.code{width:100%;font:800 34px 'Baloo 2';letter-spacing:10px;text-align:center;padding:8px;border-radius:16px;border:3px solid #C9B8FF;color:#3E2C23}
+.code:focus{outline:none;border-color:#8B6CF0}
+.cols{display:flex;gap:8px;flex-wrap:wrap}
+.col{width:42px;height:42px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #ddd;cursor:pointer}
+.col.on{box-shadow:0 0 0 4px #3E2C23}
+.rules{font-size:14px;line-height:1.65;background:#FFF8EC;border-radius:14px;padding:10px 14px;margin-top:12px}
+.err{color:#D7263D;font-weight:800;margin-top:8px;min-height:20px}
+.wlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.wlist span{padding:5px 10px;border-radius:999px;color:#fff;font-weight:800;font-size:13px}
+.qq{font-size:20px;font-weight:700;margin:6px 0 12px;line-height:1.5}.qq .emo{font-size:48px}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qo button{border:2.5px solid #EDE6FF;background:#FDFBFF;border-radius:14px;padding:11px;font-weight:700;font-size:16px;text-align:left;color:var(--ink)}
+.qo button.right{border-color:var(--ok);background:var(--ok-bg)}.qo button.wrong{border-color:var(--no);background:var(--no-bg)}
+.fb{margin-top:10px;border-radius:14px;padding:9px 12px;font-size:14.5px}.fb.ok{background:var(--ok-bg);color:#0E6D45}.fb.no{background:var(--no-bg);color:#9B1C3F}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.it{border:2.5px solid #EDE6FF;border-radius:16px;padding:10px;text-align:left;background:#fff;color:var(--ink)}
+.it b{font-size:16px;display:block}.it small{color:var(--muted);display:block;font-size:12.5px}.it .pr{font-weight:800;color:#C27A00}
+.it[disabled]{opacity:.45}
+.rk{width:100%;border-collapse:collapse;margin-top:10px;font-size:14.5px}.rk td{padding:6px 8px;border-bottom:1.5px dashed #EEE}.rk tr.me{background:#FFF3D6}
+@media (max-width:560px){.qo,.shop{grid-template-columns:1fr}.hm{display:none}}
+</style>
+</head>
+<body>
+<div id="hud">
+  <div class="ttl" id="hName">🏰 Cứu công chúa<small id="hSub">Phòng chơi cả lớp</small></div>
+  <div class="en" id="en"><i id="enI"></i><b id="enT">⚡ 0</b></div>
+  <span class="chip" id="hLife">❤️ 5</span><span class="chip" id="hStreak">🔥 0</span><span class="chip">⛰ <b id="hM">0</b> m</span>
+  <span class="chip" id="hRank">🏅 #1</span><span class="chip hm">✅ <b id="hOk">0/0</b></span><span class="chip">🪙 <b id="hCoin">0</b></span><span class="chip">⏱ <b id="hTime">00:00</b></span>
+  <button class="btn sm mango" id="bShop">🎒</button><button class="btn sm" id="bEnd">🏁 Nộp</button>
+</div>
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="feed"></div>
+  <button class="btn" id="ans">⚡ Trả lời để nạp năng lượng <small style="opacity:.7">(E)</small></button>
+  <button class="pb" id="bL">◀</button><button class="pb" id="bR">▶</button><button class="pb" id="bJ">⤒</button>
+
+  <!-- vào phòng -->
+  <div class="ov" id="ovJoin"><div class="card">
+    <div class="kicker" style="text-align:center">English 7 · Ms. Kim Anh</div>
+    <h1>🏰 Cứu công chúa</h1>
+    <p style="text-align:center;color:var(--muted);margin:0">Vào phòng của cô để chơi cùng cả lớp</p>
+    <label>🔢 Mã phòng</label><input class="code" id="jCode" inputmode="numeric" maxlength="6" placeholder="– – – –">
+    <label>👤 Họ tên và lớp</label><div id="who"></div>
+    <label>🎨 Chọn màu nhân vật</label><div class="cols" id="cols"></div>
+    <div class="rules">⚡ Trả lời <b>ĐÚNG</b> để nạp năng lượng · đúng liên tiếp 🔥 được thưởng thêm<br>
+      🏃 Đi và nhảy đều tốn ⚡ — hết ⚡ là đứng im, phải trả lời tiếp<br>
+      🍄 Nhảy lên đầu nấm để giẫm bẹp (+10⚡) · đụng ngang bị hất văng, mất ⚡ · 🦔 nhím gai phải né (mất ❤️)<br>
+      🪙 Nhặt xu để mua đồ trong 🎒 cửa hàng<br>
+      👸 Công chúa đang bị nhốt ở cuối đường — về đích trước để giải cứu nàng!</div>
+    <div class="err" id="jErr"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="jGo" style="flex:1">🚀 Vào chơi!</button><button class="btn ghost" id="jSolo">🎮 Chơi thử một mình</button></div>
+  </div></div>
+
+  <!-- chờ -->
+  <div class="ov hidden" id="ovWait"><div class="card" style="text-align:center">
+    <div style="font-size:60px">⏳</div><h2 style="margin:4px 0" id="wTitle">Chờ cô bấm bắt đầu…</h2>
+    <p style="color:var(--muted);margin:0" id="wSub"></p>
+    <div class="wlist" id="wList"></div>
+    <p style="margin-top:14px">🔥 Khởi động ngón tay đi — chuẩn bị bứt tốc nào!</p>
+  </div></div>
+
+  <!-- câu hỏi -->
+  <div class="ov dim hidden" id="ovQ"><div class="card" id="qCard"></div></div>
+  <!-- cửa hàng -->
+  <div class="ov dim hidden" id="ovShop"><div class="card" id="sCard"></div></div>
+  <!-- kết quả -->
+  <div class="ov hidden" id="ovRes"><div class="card" id="rCard"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/tracker.js"></script>
+<script src="../assets/sound.js"></script>
+<script src="../assets/student.js"></script>
+<script src="../unit5/data/vocab.js"></script>
+<script src="../unit5/data/sets-practice.js"></script>
+<script src="../unit5/data/sets-tests.js"></script>
+<script src="../unit5/arcade-audio.js"></script>
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const URL = (window.KA_CONFIG && KA_CONFIG.SCRIPT_URL || "").trim();
+const au = n => window.E7Audio && E7Audio.play(n);
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("on"),2200); }
+function feed(txt){ const d=document.createElement("div"); d.textContent=txt; $("feed").appendChild(d); setTimeout(()=>d.remove(),6000); while($("feed").children.length>4) $("feed").firstChild.remove(); }
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+async function api(action, params){ const q = new URLSearchParams(Object.assign({ action, t: Date.now() }, params)); const r = await fetch(URL + "?" + q.toString()); return r.json(); }
+
+/* ---------- vào phòng ---------- */
+const WHO = E7Student.mount("who");
+const COLORS = ["#E5484D","#F2852B","#F2C14E","#2FBF6A","#2EB5C9","#3D6FF0","#8B6CF0","#E5487A"];
+let COLOR = COLORS[0]; try { COLOR = localStorage.getItem("e7r_col") || COLOR; } catch(e){}
+$("cols").innerHTML = COLORS.map(c => `<span class="col ${c===COLOR?"on":""}" data-c="${c}" style="background:${c}"></span>`).join("");
+$("cols").querySelectorAll(".col").forEach(el => el.onclick = () => { COLOR = el.dataset.c; $("cols").querySelectorAll(".col").forEach(x => x.classList.toggle("on", x===el)); try { localStorage.setItem("e7r_col", COLOR); } catch(e){} });
+const qcode = new URLSearchParams(location.search).get("code"); if (qcode) $("jCode").value = qcode.replace(/\D/g,"");
+let ROOM = null, PID = null, ME = "", SOLO = false;
+$("jGo").onclick = async () => {
+  const code = $("jCode").value.replace(/\D/g,""); if (code.length < 4) { $("jErr").textContent = "Em nhập mã phòng 4 số cô cho nhé!"; return; }
+  ME = WHO.check(m => $("jErr").textContent = m); if (!ME) return;
+  $("jErr").textContent = "⏳ Đang vào phòng…"; $("jGo").disabled = true;
+  try { const r = await api("room_join", { code, name: ME, color: COLOR });
+    if (r.error) { $("jErr").textContent = r.error === "no_room" ? "Không tìm thấy phòng này. Em kiểm tra lại mã nhé!" : r.error === "full" ? "Phòng đã đủ người." : "Có lỗi, em thử lại nhé."; $("jGo").disabled = false; return; }
+    PID = r.pid; ROOM = r; KATrack.set({ lesson: E7_LESSON.name, status: "Vào phòng chơi " + code }); try { sessionStorage.setItem("e7r_pid_" + code, PID); } catch(e){}
+    $("ovJoin").classList.add("hidden"); onState(r);
+  } catch(e) { $("jErr").textContent = "Không kết nối được. Em kiểm tra mạng rồi thử lại."; $("jGo").disabled = false; }
+};
+$("jSolo").onclick = () => { ME = WHO.check(m => $("jErr").textContent = m); if (!ME) return; SOLO = true; ROOM = { code: "", title: "Chơi thử", set: "mix", dur: 600, goal: 400, state: "play", t0: Date.now(), now: Date.now(), players: [] }; $("ovJoin").classList.add("hidden"); startGame(); };
+
+/* ---------- đồng bộ với máy chủ ---------- */
+let pollT = null, others = {}, lastFeed = 0, rank = 1, nPlayers = 1, clockSkew = 0, evQ = [];
+function onState(r){
+  if (!r || r.error) return; ROOM = Object.assign(ROOM || {}, r); clockSkew = Date.now() - r.now;
+  (r.feed || []).forEach(([t, txt]) => { if (t > lastFeed) { lastFeed = t; if (G) feed(txt); } });
+  const ps = r.players || []; nPlayers = Math.max(1, ps.length);
+  ps.forEach(p => { if (p.pid === PID) return; const o = others[p.pid] || (others[p.pid] = { m: p.m, dm: p.m }); Object.assign(o, p); });
+  const sorted = ps.slice().sort((a, b) => (a.done || 9e15) - (b.done || 9e15) || b.m - a.m); const i = sorted.findIndex(p => p.pid === PID); if (i >= 0) rank = i + 1;
+  if (r.state === "wait") { $("ovWait").classList.remove("hidden"); $("wTitle").textContent = "⏳ Chờ cô bấm bắt đầu…"; $("wSub").textContent = `${r.title} · mã ${r.code} · về đích ${r.goal} m · ${Math.round(r.dur/60)} phút`;
+    $("wList").innerHTML = ps.map(p => `<span style="background:${p.color}">${esc(E7Student.parse(p.name).name || p.name)}</span>`).join(""); }
+  if (r.state === "play" && !G) { $("ovWait").classList.add("hidden"); startGame(); }
+  if (r.state === "end" && G && !G.over) finish("Cô đã kết thúc phòng chơi");
+  clearTimeout(pollT); pollT = setTimeout(sync, 2500);
+}
+async function sync(){
+  if (SOLO || !ROOM) return;
+  try {
+    let r; if (G && !G.sentFinal) { const s = G.stats(); const ev = evQ.shift(); r = await api("room_upd", Object.assign({ code: ROOM.code, pid: PID }, s, ev ? { ev } : {}, G.over ? { done: G.won ? 1 : "" } : {})); if (G.over) G.sentFinal = true; }
+    else r = await api("room_state", { code: ROOM.code });
+    if (r.error === "no_player") { toast("Em đã bị mời ra khỏi phòng."); return; }
+    onState(r);
+  } catch(e) { clearTimeout(pollT); pollT = setTimeout(sync, 4000); }
+}
+
+/* ---------- câu hỏi ---------- */
+const VOC = E7_VOCAB.map(r => ({ w:r[0], vi:r[3], e:r[4] }));
+function vocabQ(){ const x = VOC[Math.floor(Math.random()*VOC.length)], opts = shuffle([x, ...shuffle(VOC.filter(y => y.w !== x.w && y.vi !== x.vi)).slice(0,3)]), t = Math.random();
+  if (t < .45) return { q:`<b>${esc(x.w)}</b> nghĩa là gì?`, o: opts.map(o => esc(o.vi)), a: opts.indexOf(x), e:`${x.e} <b>${esc(x.w)}</b> = ${esc(x.vi)}`, w:x.w };
+  if (t < .8) return { q:`Từ nào có nghĩa là "<b>${esc(x.vi)}</b>"?`, o: opts.map(o => esc(o.w)), a: opts.indexOf(x), e:`${x.e} ${esc(x.vi)} = <b>${esc(x.w)}</b>`, w:x.w };
+  return { q:`<span class="emo">${x.e}</span><br>Đây là gì?`, o: opts.map(o => esc(o.w)), a: opts.indexOf(x), e:`${x.e} = <b>${esc(x.w)}</b> (${esc(x.vi)})`, w:x.w }; }
+function setQs(ids){ const out = []; ids.forEach(id => { const S = E7_SETS[id]; if (!S) return; S.sections.forEach(sec => { if (sec.passage || sec.audio || sec.choices) return;
+  sec.items.forEach(it => { if (it.t !== "mc" || it.o[0].startsWith("img:") || /<br>/.test(it.q)) return; out.push({ q: it.q || sec.inst, o: it.o, a: it.a, e: it.e, pre: it.q ? sec.inst : "" }); }); }); }); return shuffle(out); }
+let BANK = null, bi = 0;
+function nextQ(){ const set = (ROOM && ROOM.set) || "mix";
+  if (!BANK) BANK = set === "vocab" ? [] : setQs(set === "grammar" ? ["g1","g2","g3","g4","w1"] : ["g1","g2","g3","g4","w1","v1","t2","t3"]);
+  if (!BANK.length || (set !== "grammar" && Math.random() < .5)) return vocabQ(); return BANK[bi++ % BANK.length]; }
+
+/* ---------- GAME ---------- */
+const cv = $("cv"), c = cv.getContext("2d"); let W = 800, H = 448, DPR = 1, SC = 1;
+function fit(){ const r = $("stage").getBoundingClientRect(); DPR = Math.min(2, window.devicePixelRatio || 1); SC = Math.max(.5, r.height / 448); W = r.width / SC; H = 448; cv.width = r.width * DPR; cv.height = r.height * DPR; }
+window.addEventListener("resize", fit);
+const T = 32, ROWS = 14;
+function rng(seed){ let s = (seed * 9301 + 49297) >>> 0 || 7; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+let G = null;
+const K = { left:0, right:0, up:0 };
+function buildMap(seed, goal){
+  const R = rng(seed), ri = (a,b) => a + Math.floor(R() * (b - a + 1)), len = goal + 30, m = []; for (let x = 0; x < len; x++) m[x] = new Array(ROWS).fill(0);
+  let h = 11, x = 0; const coins = [], foes = [], spikes = [];
+  while (x < len) { const seg = ri(6, 12);
+    for (let i = 0; i < seg && x < len; i++, x++) for (let y = h; y < ROWS; y++) m[x][y] = y === h ? 1 : 2;
+    const prog = x / len;
+    if (x > 14 && x < goal - 4) { if (R() < .45 + prog * .25) x += ri(2, 3 + Math.round(prog)); }
+    h = clamp(h + ri(-1, 1), 9, 12); }
+  for (let i = goal - 4; i < len; i++) for (let y = 11; y < ROWS; y++) m[i][y] = y === 11 ? 1 : 2;
+  const top = cx => { for (let y = 0; y < ROWS; y++) if (m[cx] && m[cx][y]) return y; return ROWS; };
+  for (let k = 0; k < len / 8; k++) { const px = ri(12, goal - 10), py = top(px) - ri(3, 4), w = ri(3, 5); if (py < 3) continue;
+    for (let i = 0; i < w; i++) if (m[px + i] && !m[px + i][py]) { m[px + i][py] = 3; if (R() < .7) coins.push({ x: (px + i) * T + 16, y: (py - 1) * T + 14 }); } }
+  for (let k = 0; k < len / 5; k++) { const px = ri(10, goal - 6), ty = top(px); if (ty < ROWS && ty > 3 && R() < .6) coins.push({ x: px * T + 16, y: (ty - 1) * T + 10 - R() * 30 }); }
+  for (let k = 0; k < len / 11; k++) { const px = ri(18, goal - 8), ty = top(px); if (ty >= ROWS || ty < 4) continue; const prog = px / goal;
+    if (R() < .25 + prog * .35) spikes.push({ x: px * T + 2, y: (ty - 1) * T + 10, w: 28, h: 22 });
+    else foes.push({ x: px * T, y: (ty - 1) * T + 6, w: 26, h: 24, vx: -(40 + prog * 50) * (R() < .5 ? 1 : -1), dead: 0, vy: 0, ph: R() * 6 }); }
+  return { m, len, coins, foes, spikes, goalX: goal * T, top };
+}
+function startGame(){
+  fit(); const goal = ROOM.goal || 400, seed = ROOM.code ? +ROOM.code : Math.floor(Math.random() * 9999);
+  const map = buildMap(seed, goal);
+  G = Object.assign(map, { goal, p: { x: 64, y: 100, w: 22, h: 30, vx: 0, vy: 0, on: false, face: 1, inv: 1.5, coy: 0, jt: 0, safeX: 64 }, cam: 0, E: 25, lives: 5, st: 0, ok: 0, n: 0, coin: 0, words: new Set(), over: false, won: false, fx: [], t0: ROOM.t0 ? ROOM.t0 + clockSkew : Date.now(), items: {}, shield: 0, revive: 0,
+    stats(){ return { m: Math.floor(this.p.x / T), ok: this.ok, n: this.n, st: this.st, lv: this.lives, coin: this.coin, sc: Math.floor(this.p.x / T) + this.ok * 10 }; } });
+  $("hSub").textContent = SOLO ? "Chơi thử một mình" : `${ROOM.title} · mã ${ROOM.code}`;
+  KATrack.set({ lesson: E7_LESSON.name, status: "Đang chơi Cứu công chúa" + (SOLO ? " (thử)" : " · phòng " + ROOM.code) });
+  window.E7Audio && E7Audio.jingle && E7Audio.jingle("intro"); setTimeout(() => window.E7Audio && E7Audio.music("nam"), 1300);
+  last = performance.now(); requestAnimationFrame(loop); if (!SOLO) sync();
+  toast("⚡ Trả lời câu hỏi để có năng lượng bắt đầu chạy!");
+}
+const solid = (x, y) => { const tx = Math.floor(x / T), ty = Math.floor(y / T); if (tx < 0) return true; if (tx >= G.len) return true; if (ty < 0 || ty >= ROWS) return false; return G.m[tx][ty] > 0; };
+function move(o, dt, isP){
+  o.x += o.vx * dt;
+  if (o.vx > 0 && (solid(o.x + o.w, o.y + 3) || solid(o.x + o.w, o.y + o.h - 3))) { o.x = Math.floor((o.x + o.w) / T) * T - o.w - .01; if (!isP) o.vx *= -1; else o.vx = 0; }
+  else if (o.vx < 0 && (solid(o.x, o.y + 3) || solid(o.x, o.y + o.h - 3))) { o.x = Math.floor(o.x / T + 1) * T + .01; if (!isP) o.vx *= -1; else o.vx = 0; }
+  o.vy = Math.min(o.vy + 1900 * dt, 900); o.y += o.vy * dt; o.on = false;
+  if (o.vy > 0 && (solid(o.x + 3, o.y + o.h) || solid(o.x + o.w - 3, o.y + o.h))) { o.y = Math.floor((o.y + o.h) / T) * T - o.h - .01; o.vy = 0; o.on = true; }
+  else if (o.vy < 0 && (solid(o.x + 4, o.y) || solid(o.x + o.w - 4, o.y))) { o.y = Math.floor(o.y / T + 1) * T + .01; o.vy = 0; }
+}
+const has = k => G.items[k] && G.items[k] > 0;
+function spend(v){ if (has("shoe")) v *= .5; G.E = Math.max(0, G.E - v); }
+function loseLife(why){ if (G.shield) { G.shield = 0; toast("🛡️ Khiên đã đỡ giúp em!"); au("item"); G.p.inv = 1.2; return; }
+  G.lives--; au("hurt"); G.p.inv = 1.8; evQ.push("mất 1 ❤️ " + why);
+  if (G.lives <= 0) { G.revive = 2; G.lives = 0; toast("💔 Hết mạng! Trả lời đúng 2 câu để hồi sinh"); openQ(); } }
+let last = 0;
+function loop(t){
+  if (!G) return; requestAnimationFrame(loop);
+  const dt = Math.min(.05, (t - last) / 1000); last = t; const p = G.p;
+  const remain = (ROOM.dur || 600) - (Date.now() - G.t0) / 1000;
+  if (!G.over && remain <= 0) finish("Hết giờ!");
+  const busy = !$("ovQ").classList.contains("hidden") || !$("ovShop").classList.contains("hidden") || G.over || G.revive;
+  Object.keys(G.items).forEach(k => G.items[k] = Math.max(0, G.items[k] - dt));
+  if (!busy) {
+    const want = (K.right ? 1 : 0) - (K.left ? 1 : 0), canGo = G.E > 0;
+    const sp = 210 * (has("shoe") ? 1.15 : 1);
+    p.vx += ((canGo ? want : 0) * sp - p.vx) * Math.min(1, dt * (p.on ? 14 : 6)); if (want) p.face = want;
+    p.coy = p.on ? .1 : p.coy - dt;
+    if (K.up && p.coy > 0 && !p.jl && canGo) { p.vy = -(has("spring") ? 700 : 600); p.coy = 0; p.jl = 1; p.jt = .2; spend(2); au("jump"); }
+    if (K.up && p.jt > 0 && p.vy < 0) { p.vy -= 1400 * dt; p.jt -= dt; }
+    if (!K.up) { p.jl = 0; p.jt = 0; }
+    const x0 = p.x; move(p, dt, true); if (p.x > x0) spend((p.x - x0) / T * .5);
+    if (p.on) p.safeX = p.x;
+    p.inv = Math.max(0, p.inv - dt);
+    if (p.y > ROWS * T + 40) { loseLife("vì rơi xuống hố"); p.x = Math.max(64, p.safeX - 40); p.y = 40; p.vy = 0; p.vx = 0; }
+    G.foes.forEach(e => { e.ph += dt * 10; if (e.dead) { e.dead += dt; return; } if (Math.abs(e.x - p.x) > 900) return;
+      move(e, dt, false); const ahead = e.vx > 0 ? e.x + e.w + 2 : e.x - 2; if (!solid(ahead, e.y + e.h + 4)) e.vx *= -1;
+      if (p.x < e.x + e.w && p.x + p.w > e.x && p.y < e.y + e.h && p.y + p.h > e.y) {
+        if (p.vy > 50 && p.y + p.h - e.y < 16) { e.dead = .01; p.vy = -420; G.E = Math.min(100, G.E + 10); au("stomp"); toast("🍄 Giẫm bẹp nấm! +10⚡"); }
+        else if (!p.inv) { p.vx = (p.x < e.x ? -1 : 1) * 380; p.vy = -300; p.inv = 1.2; spend(8); au("bump"); toast("💥 Bị nấm hất văng! −8⚡"); } } });
+    G.spikes.forEach(s => { if (!p.inv && p.x < s.x + s.w - 4 && p.x + p.w > s.x + 4 && p.y + p.h > s.y + 6 && p.y < s.y + s.h) { p.vx = (p.x < s.x ? -1 : 1) * 360; p.vy = -380; loseLife("vì chạm nhím gai"); } });
+    G.coins = G.coins.filter(o => { const d = has("magnet") ? 110 : 20; if (Math.abs(p.x + 11 - o.x) < d && Math.abs(p.y + 15 - o.y) < d + 4) { if (has("magnet") && Math.abs(p.x + 11 - o.x) > 20) { o.x += (p.x + 11 - o.x) * dt * 8; o.y += (p.y + 15 - o.y) * dt * 8; return true; } G.coin++; au("coin"); return false; } return true; });
+    if (p.x + p.w > G.goalX && !G.over) { G.won = true; au("flag"); evQ.push("👸 đã giải cứu công chúa!"); finish("Em đã giải cứu công chúa! 👸"); }
+  }
+  G.cam += (clamp(p.x - W * .38, 0, G.len * T - W) - G.cam) * Math.min(1, dt * 8);
+  Object.values(others).forEach(o => o.dm += (o.m - o.dm) * Math.min(1, dt * 2));
+  draw(); hud(remain);
+}
+function hud(remain){
+  const p = Math.round(G.E); $("enI").style.width = G.E + "%"; $("enT").textContent = "⚡ " + p + (has("shoe") ? " 👟" : "") + (has("spring") ? " 🍀" : "") + (has("magnet") ? " 🧲" : "") + (G.shield ? " 🛡️" : "");
+  $("en").classList.toggle("low", G.E < 10); $("ans").classList.toggle("pulse", G.E < 10);
+  $("hLife").textContent = "❤️ " + G.lives; $("hStreak").textContent = "🔥 " + G.st; $("hM").textContent = Math.floor(G.p.x / T); $("hOk").textContent = G.ok + "/" + G.n; $("hCoin").textContent = G.coin;
+  $("hRank").textContent = SOLO ? "🏅 thử" : `🏅 #${rank}/${nPlayers}`;
+  const r = Math.max(0, Math.ceil(remain)); $("hTime").textContent = String(Math.floor(r / 60)).padStart(2, "0") + ":" + String(r % 60).padStart(2, "0");
+}
+
+/* ---------- vẽ ---------- */
+function rr(x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function shade(hex, a){ const n = parseInt(hex.slice(1), 16), f = v => clamp(v + a, 0, 255); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; }
+function hero(x, y, face, col, leg, alpha, name){
+  c.save(); c.globalAlpha = alpha; c.translate(x, y); c.scale(face, 1);
+  c.fillStyle = "rgba(0,0,0,.2)"; c.beginPath(); c.ellipse(0, 31, 11, 3, 0, 0, 7); c.fill();
+  c.fillStyle = "#4A3426"; rr(-9 + leg, 25, 8, 6, 3); c.fill(); rr(1 - leg, 25, 8, 6, 3); c.fill();
+  c.fillStyle = "#3E5C76"; c.fillRect(-7, 20, 14, 7);
+  c.fillStyle = col; rr(-9, 9, 18, 13, 5); c.fill(); c.fillStyle = shade(col, -40); c.fillRect(-9, 18, 18, 3);
+  c.fillStyle = "#FFDDBB"; c.beginPath(); c.arc(1, 2, 9, 0, 7); c.fill();
+  c.fillStyle = "#3E2C23"; c.beginPath(); c.arc(4, 1, 1.6, 0, 7); c.fill(); c.strokeStyle = "#3E2C23"; c.lineWidth = 1.3; c.beginPath(); c.arc(3, 4, 2.5, .2, Math.PI - .4); c.stroke();
+  c.fillStyle = shade(col, 30); c.beginPath(); c.ellipse(0, -5, 11, 6, 0, Math.PI, 0); c.fill(); c.fillRect(-2, -6, 15, 3);
+  c.fillStyle = "#fff"; c.beginPath(); c.arc(-1, -9, 2, 0, 7); c.fill();
+  c.restore();
+  if (name) { c.save(); c.globalAlpha = Math.min(1, alpha + .3); c.font = "700 11px Quicksand, sans-serif"; c.textAlign = "center"; const w = c.measureText(name).width + 10; c.fillStyle = "rgba(0,0,0,.45)"; rr(x - w / 2, y - 26, w, 15, 7); c.fill(); c.fillStyle = "#fff"; c.fillText(name, x, y - 15); c.restore(); }
+}
+function draw(){
+  const cam = G.cam, t = performance.now() / 1000; c.setTransform(DPR * SC, 0, 0, DPR * SC, 0, 0);
+  const off = Math.max(0, (H - ROWS * T)); // căn đất xuống đáy
+  let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#8FD3F7"); g.addColorStop(.7, "#D7F0FB"); g.addColorStop(1, "#FFF3D9"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = "rgba(255,245,200,.9)"; c.beginPath(); c.arc(W - 90, 70, 32, 0, 7); c.fill();
+  for (let i = -1; i < W / 280 + 2; i++) { const x = i * 280 - (cam * .12) % 280; c.fillStyle = "#A9C3E0"; c.beginPath(); c.moveTo(x, H - 120); c.lineTo(x + 140, H - 290); c.lineTo(x + 280, H - 120); c.fill(); c.fillStyle = "#F4F8FF"; c.beginPath(); c.moveTo(x + 105, H - 248); c.lineTo(x + 140, H - 290); c.lineTo(x + 175, H - 248); c.fill(); }
+  for (let i = -1; i < W / 220 + 2; i++) { const x = i * 220 - (cam * .35) % 220; c.fillStyle = "#93CC74"; c.beginPath(); c.ellipse(x + 110, H - 40, 150, 120, 0, Math.PI, 0); c.fill(); }
+  c.save(); c.translate(-Math.round(cam), off);
+  const x0 = Math.max(0, Math.floor(cam / T)), x1 = Math.min(G.len, x0 + Math.ceil(W / T) + 2);
+  for (let x = x0; x < x1; x++) for (let y = 0; y < ROWS; y++) { const v = G.m[x][y]; if (!v) continue; const px = x * T, py = y * T;
+    if (v === 1) { c.fillStyle = "#A86F43"; c.fillRect(px, py, T, T); c.fillStyle = "#7CC452"; c.fillRect(px, py, T, 10); c.fillStyle = "#5C9E3A"; c.fillRect(px, py + 9, T, 3); }
+    else if (v === 2) { c.fillStyle = (x + y) % 2 ? "#97623A" : "#8E5A34"; c.fillRect(px, py, T, T); }
+    else { c.fillStyle = "#D9824B"; rr(px + 1, py + 1, T - 2, T - 2, 4); c.fill(); c.strokeStyle = "#8C4A24"; c.lineWidth = 2; c.stroke(); c.beginPath(); c.moveTo(px, py + 16); c.lineTo(px + T, py + 16); c.stroke(); } }
+  for (let mm = 50; mm < G.goal; mm += 50) { const px = mm * T; if (px < cam - 40 || px > cam + W + 40) continue; const ty = G.top(mm) * T; c.fillStyle = "#6B4630"; c.fillRect(px, ty - 40, 4, 40); c.fillStyle = "#fff"; rr(px - 16, ty - 58, 36, 18, 5); c.fill(); c.fillStyle = "#3E2C23"; c.font = "800 11px Quicksand"; c.textAlign = "center"; c.fillText(mm + " m", px + 2, ty - 45); }
+  /* lâu đài & công chúa */
+  const gx = G.goalX, gy = 11 * T; c.fillStyle = "#C9B8E8"; c.fillRect(gx + 40, gy - 150, 120, 150); c.fillStyle = "#B3A0DA"; for (let i = 0; i < 5; i++) c.fillRect(gx + 40 + i * 26, gy - 166, 16, 16);
+  c.fillStyle = "#C9B8E8"; c.fillRect(gx + 80, gy - 230, 44, 80); c.fillStyle = "#E5487A"; c.beginPath(); c.moveTo(gx + 74, gy - 230); c.lineTo(gx + 102, gy - 280); c.lineTo(gx + 130, gy - 230); c.fill();
+  c.fillStyle = "#5A3E8A"; rr(gx + 88, gy - 215, 28, 34, 12); c.fill();
+  c.save(); c.translate(gx + 102, gy - 196); c.fillStyle = "#FFDDBB"; c.beginPath(); c.arc(0, 0, 8, 0, 7); c.fill(); c.fillStyle = "#F7C948"; c.beginPath(); c.moveTo(-7, -6); c.lineTo(-5, -14); c.lineTo(-2, -8); c.lineTo(0, -15); c.lineTo(2, -8); c.lineTo(5, -14); c.lineTo(7, -6); c.fill(); c.fillStyle = "#8C4A2B"; c.fillRect(-9, -4, 3, 14); c.fillRect(6, -4, 3, 14); c.restore();
+  c.strokeStyle = "#555"; c.lineWidth = 2; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(gx + 92 + i * 7, gy - 215); c.lineTo(gx + 92 + i * 7, gy - 181); c.stroke(); }
+  c.fillStyle = "#5A3E8A"; rr(gx + 86, gy - 50, 32, 50, 14); c.fill();
+  c.fillStyle = "#6B4630"; c.fillRect(gx - 4, gy - 120, 5, 120); c.fillStyle = "#F7C948"; c.beginPath(); c.moveTo(gx + 1, gy - 120); c.lineTo(gx + 36, gy - 108); c.lineTo(gx + 1, gy - 96); c.fill();
+  /* xu, nấm, nhím */
+  G.coins.forEach(o => { if (o.x < cam - 20 || o.x > cam + W + 20) return; const w = Math.abs(Math.cos(t * 4 + o.x)) * 8 + 1; c.fillStyle = "#F4B92A"; c.beginPath(); c.ellipse(o.x, o.y, w, 10, 0, 0, 7); c.fill(); c.fillStyle = "#FFE680"; c.beginPath(); c.ellipse(o.x - w * .25, o.y - 2, w * .4, 6, 0, 0, 7); c.fill(); });
+  G.spikes.forEach(s => { if (s.x < cam - 40 || s.x > cam + W + 40) return; const x = s.x + 14, y = s.y + 14;
+    c.fillStyle = "#5A3E2B"; for (let i = 0; i < 9; i++) { const a = Math.PI + i / 8 * Math.PI; c.beginPath(); c.moveTo(x + Math.cos(a - .18) * 10, y + Math.sin(a - .18) * 9); c.lineTo(x + Math.cos(a) * 19, y + Math.sin(a) * 17); c.lineTo(x + Math.cos(a + .18) * 10, y + Math.sin(a + .18) * 9); c.fill(); }
+    c.fillStyle = "#8C6440"; c.beginPath(); c.ellipse(x, y, 13, 10, 0, 0, 7); c.fill(); c.fillStyle = "#E8C9A0"; c.beginPath(); c.ellipse(x + 10, y + 2, 6, 5, 0, 0, 7); c.fill(); c.fillStyle = "#222"; c.beginPath(); c.arc(x + 15, y + 1, 1.8, 0, 7); c.arc(x + 9, y - 1, 1.5, 0, 7); c.fill(); });
+  G.foes.forEach(e => { if (e.dead > .5 || e.x < cam - 40 || e.x > cam + W + 40) return; const x = e.x + 13, y = e.y + 12; c.save(); c.translate(x, y); if (e.dead) c.scale(1.3, .3);
+    c.fillStyle = "#F3E3C8"; rr(-7, 0, 14, 12, 4); c.fill(); c.fillStyle = "#3E2C23"; c.fillRect(-5 + Math.sin(e.ph) * 2, 11, 4, 3); c.fillRect(2 - Math.sin(e.ph) * 2, 11, 4, 3);
+    const gg = c.createRadialGradient(-4, -6, 2, 0, 0, 16); gg.addColorStop(0, "#C58AE8"); gg.addColorStop(1, "#6E3A9E"); c.fillStyle = gg; c.beginPath(); c.ellipse(0, 1, 15, 12, 0, Math.PI, 0); c.fill();
+    c.fillStyle = "#F7E8FF"; [[-7, -4, 3], [4, -7, 3.5], [9, -2, 2]].forEach(([a, b, r]) => { c.beginPath(); c.arc(a, b, r, 0, 7); c.fill(); });
+    c.fillStyle = "#222"; c.beginPath(); c.arc(-3, 5, 1.6, 0, 7); c.arc(3, 5, 1.6, 0, 7); c.fill(); c.strokeStyle = "#222"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-6, 2); c.lineTo(-1, 3.5); c.moveTo(6, 2); c.lineTo(1, 3.5); c.stroke(); c.restore(); });
+  /* bạn cùng phòng (bóng mờ) */
+  Object.values(others).forEach(o => { const px = o.dm * T + 11; if (px < cam - 40 || px > cam + W + 40) return; const mx = Math.min(G.len - 1, Math.floor(px / T)); hero(px, G.top(mx) * T - 31, 1, o.color || "#888", Math.sin(t * 10) * 2, .45, E7Student.parse(o.name).name.split(" ").slice(-1)[0]); });
+  const p = G.p; if (!(p.inv && Math.floor(p.inv * 10) % 2)) hero(p.x + 11, p.y, p.face, COLOR, p.on && Math.abs(p.vx) > 20 ? Math.sin(t * 18) * 4 : 0, 1, "Em");
+  if (G.shield) { c.strokeStyle = "rgba(90,176,255,.8)"; c.lineWidth = 3; c.beginPath(); c.arc(p.x + 11, p.y + 14, 24, 0, 7); c.stroke(); }
+  c.restore();
+  if (G.E <= 0 && !G.over) { c.fillStyle = "rgba(0,0,0,.45)"; rr(W / 2 - 170, 16, 340, 34, 17); c.fill(); c.fillStyle = "#fff"; c.font = "800 15px Quicksand"; c.textAlign = "center"; c.fillText("⚡ Hết năng lượng! Trả lời câu hỏi để chạy tiếp", W / 2, 38); }
+}
+
+/* ---------- trả lời câu hỏi ---------- */
+function openQ(){
+  if (!G || G.over) return; $("ovQ").classList.remove("hidden"); Object.keys(K).forEach(k => K[k] = 0);
+  const q = nextQ();
+  $("qCard").innerHTML = `<div class="kicker">${G.revive ? "💔 Hồi sinh: còn " + G.revive + " câu đúng" : "⚡ Trả lời đúng: +" + (15 + Math.min(10, G.st * 2)) + "⚡"} · 🔥 chuỗi ${G.st}</div>${q.pre ? `<div style="font-size:13px;color:var(--muted)">${q.pre}</div>` : ""}<div class="qq">${q.q}</div>
+    <div class="qo">${q.o.map((o,i) => `<button data-i="${i}"><b>${"ABCD"[i]}.</b> ${o}</button>`).join("")}</div><div id="qfb"></div>`;
+  $("qCard").querySelectorAll(".qo button").forEach(b => b.onclick = () => {
+    const i = +b.dataset.i, ok = i === q.a; G.n++;
+    $("qCard").querySelectorAll(".qo button").forEach(x => x.disabled = true); b.classList.add(ok ? "right" : "wrong"); if (!ok) $("qCard").querySelectorAll(".qo button")[q.a].classList.add("right");
+    let msg;
+    if (ok) { G.ok++; G.st++; const gain = 15 + Math.min(10, (G.st - 1) * 2); G.E = Math.min(100, G.E + gain); if (q.w) G.words.add(q.w); au("correct"); msg = `🎉 Đúng rồi! +${gain}⚡`;
+      if (G.st % 5 === 0) { evQ.push(`đúng ${G.st} câu liên tiếp 🔥`); msg += ` · 🔥 ${G.st} câu liên tiếp!`; }
+      if (G.revive) { G.revive--; if (!G.revive) { G.lives = 3; msg += " · ❤️ Hồi sinh với 3 mạng!"; } } }
+    else { G.st = 0; au("wrong"); msg = "😅 Chưa đúng"; }
+    $("qfb").innerHTML = `<div class="fb ${ok?"ok":"no"}"><b>${msg}</b><br>${q.e || ""}</div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">${G.revive || G.E < 100 ? `<button class="btn sm ghost" id="qMore">➕ Câu nữa</button>` : ""}${G.revive ? "" : `<button class="btn sm" id="qClose">▶ Chạy tiếp</button>`}</div>`;
+    const m = $("qMore"); if (m) m.onclick = openQ; const cl = $("qClose"); if (cl) cl.onclick = closeQ;
+  });
+}
+function closeQ(){ $("ovQ").classList.add("hidden"); last = performance.now(); }
+$("ans").onclick = () => { if (!$("ovQ").classList.contains("hidden")) return; openQ(); };
+
+/* ---------- cửa hàng ---------- */
+const SHOP = [ { k:"battery", ic:"🔋", name:"Pin năng lượng", d:"+30⚡ ngay lập tức", pr:10 }, { k:"shoe", ic:"👟", name:"Giày gió", d:"Đi tốn ½ năng lượng, nhanh hơn · 60 giây", pr:25, t:60 },
+  { k:"spring", ic:"🍀", name:"Lò xo", d:"Nhảy cao hơn · 45 giây", pr:20, t:45 }, { k:"magnet", ic:"🧲", name:"Nam châm", d:"Hút xu ở gần · 45 giây", pr:15, t:45 },
+  { k:"shield", ic:"🛡️", name:"Khiên", d:"Đỡ giúp 1 lần mất ❤️", pr:30 }, { k:"life", ic:"❤️", name:"Thêm 1 mạng", d:"Tối đa 7 mạng", pr:35 } ];
+function openShop(){ if (!G || G.over) return; $("ovShop").classList.remove("hidden"); Object.keys(K).forEach(k => K[k] = 0); paintShop(); }
+function paintShop(){
+  $("sCard").innerHTML = `<h2 style="margin:0">🎒 Cửa hàng</h2><p style="margin:2px 0;color:var(--muted)">Em đang có <b>🪙 ${G.coin}</b> xu</p><div class="shop">${SHOP.map(s => `<button class="it" data-k="${s.k}" ${G.coin < s.pr || (s.k === "life" && G.lives >= 7) || (s.k === "shield" && G.shield) ? "disabled" : ""}><b>${s.ic} ${s.name}</b><small>${s.d}</small><span class="pr">🪙 ${s.pr}</span></button>`).join("")}</div>
+    <div style="text-align:right;margin-top:12px"><button class="btn sm" id="sClose">▶ Chơi tiếp</button></div>`;
+  $("sCard").querySelectorAll(".it").forEach(b => b.onclick = () => { const s = SHOP.find(x => x.k === b.dataset.k); if (G.coin < s.pr) return; G.coin -= s.pr; au("item");
+    if (s.k === "battery") G.E = Math.min(100, G.E + 30); else if (s.k === "shield") G.shield = 1; else if (s.k === "life") G.lives = Math.min(7, G.lives + 1); else G.items[s.k] = (G.items[s.k] || 0) + s.t;
+    evQ.push("đã mua " + s.ic + " " + s.name); toast(s.ic + " Đã mua " + s.name); paintShop(); });
+  $("sClose").onclick = () => { $("ovShop").classList.add("hidden"); last = performance.now(); };
+}
+$("bShop").onclick = openShop;
+$("bEnd").onclick = () => { if (G && !G.over && confirm("Em muốn nộp và kết thúc lượt chơi?")) finish("Em đã nộp bài"); };
+
+/* ---------- kết thúc ---------- */
+function finish(why){
+  if (!G || G.over) return; G.over = true; window.E7Audio && E7Audio.stopMusic(); window.E7Audio && E7Audio.jingle && E7Audio.jingle(G.won ? "clear" : "over");
+  ["ovQ","ovShop"].forEach(id => $(id).classList.add("hidden"));
+  const s = G.stats();
+  KATrack.send("game", { game: "Phòng: Cứu công chúa", result: `${G.won ? "về đích 👸" : s.m + " m"} · hạng ${SOLO ? "-" : rank + "/" + nPlayers} · đúng ${G.ok}/${G.n} câu${SOLO ? " · chơi thử" : " · phòng " + ROOM.code}`, score: Math.min(15, G.ok), pairs: [...G.words] });
+  if (!SOLO) { clearTimeout(pollT); sync().then(showRes); setTimeout(showRes, 3000); } else showRes();
+  function showRes(){
+    if ($("ovRes").dataset.done === "1" && SOLO) return;
+    const ps = (ROOM.players || []).slice().sort((a, b) => (a.done || 9e15) - (b.done || 9e15) || b.m - a.m);
+    $("rCard").innerHTML = `<div style="text-align:center"><div style="font-size:70px">${G.won ? "👸" : "🏁"}</div><h2 style="margin:0">${why}</h2>
+      <div style="font:800 46px 'Baloo 2';color:#8B6CF0">${SOLO ? s.m + " m" : "Hạng " + rank + "/" + nPlayers}</div>
+      <p>⛰ ${s.m} m · ✅ ${G.ok}/${G.n} câu đúng · 🪙 ${G.coin} xu · ❤️ ${G.lives}</p></div>
+      ${!SOLO && ps.length ? `<table class="rk">${ps.slice(0, 12).map((p, i) => `<tr class="${p.pid === PID ? "me" : ""}"><td>${i < 3 ? ["🥇","🥈","🥉"][i] : i + 1}</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${p.color}"></span> ${esc(E7Student.parse(p.name).name || p.name)}</td><td>${p.done ? "👸 về đích" : p.m + " m"}</td><td>✅ ${p.ok}</td></tr>`).join("")}</table>` : ""}
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">${SOLO ? `<button class="btn" onclick="location.reload()">🔄 Chơi lại</button>` : ""}<a class="btn ghost" href="../garden.html">🌻 Khu vườn của em</a><a class="btn ghost" href="../unit5/">🍜 Về Unit 5</a></div>
+      ${KATrack.enabled ? `<p style="text-align:center;color:var(--ok);font-size:13px">✅ Kết quả đã gửi cho cô.</p>` : ""}`;
+    $("ovRes").classList.remove("hidden"); $("ovRes").dataset.done = "1";
+  }
+}
+
+/* ---------- điều khiển ---------- */
+const KM = { ArrowLeft:"left", a:"left", A:"left", ArrowRight:"right", d:"right", D:"right", ArrowUp:"up", w:"up", W:"up", " ":"up" };
+document.addEventListener("keydown", e => { if (!G || G.over) return; if ((e.key === "e" || e.key === "E") && $("ovQ").classList.contains("hidden") && $("ovShop").classList.contains("hidden")) { openQ(); return; }
+  if (!$("ovQ").classList.contains("hidden")) { const n = "1234abcd".indexOf(e.key.toLowerCase()); if (n >= 0) { const b = $("qCard").querySelectorAll(".qo button")[n % 4]; if (b && !b.disabled) b.click(); } if (e.key === "Enter") { const x = $("qClose") || $("qMore"); x && x.click(); } return; }
+  const k = KM[e.key]; if (k) { K[k] = 1; e.preventDefault(); } });
+document.addEventListener("keyup", e => { const k = KM[e.key]; if (k) K[k] = 0; });
+[["bL","left"],["bR","right"],["bJ","up"]].forEach(([id, k]) => { const b = $(id);
+  const on = e => { e.preventDefault(); K[k] = 1; b.classList.add("dn"); }, off = e => { e.preventDefault(); K[k] = 0; b.classList.remove("dn"); };
+  b.addEventListener("pointerdown", on); b.addEventListener("pointerup", off); b.addEventListener("pointerleave", off); b.addEventListener("pointercancel", off); });
+window.addEventListener("beforeunload", e => { if (G && !G.over) { e.preventDefault(); e.returnValue = ""; } });
+fit();
+})();
+</script>
+</body>
+</html>

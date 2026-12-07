@@ -227,7 +227,9 @@ function start(cfg){
   GAME.init(api);
   show("play"); buildPad(); $("pKeys").textContent = $("sKeys").textContent;
   KATrack.set({ lesson: LESSON, status: `Đang chơi: Arcade: ${GAME.name} (${DIFF[cfg.diff]})` }); KATrack.send("ping");
-  E7Audio.music(GAME.id); last = performance.now(); stopLoop(); raf = requestAnimationFrame(loop);
+  stopLoop(); if (GAME.id !== "me") E7Audio.jingle("intro");
+  clearTimeout(window._mt); window._mt = setTimeout(() => { if (S && !S.quiz && !S.paused && !$("play").classList.contains("hidden")) E7Audio.music(GAME.id); }, GAME.id === "me" ? 1500 : 1300);
+  last = performance.now(); raf = requestAnimationFrame(loop);
 }
 function stopLoop(){ cancelAnimationFrame(raf); raf = 0; window.E7Audio && E7Audio.stopMusic(); }
 function loop(t){
@@ -323,7 +325,7 @@ function finish(){
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" id="again">🔄 Chơi lại</button><button class="btn mango" id="other">🎮 Game khác</button><a class="btn ghost" href="../garden.html">🌻 Xem khu vườn</a></div>
     ${KATrack.enabled ? `<p style="color:var(--ok);font-size:13px;margin-top:10px">✅ Kết quả đã gửi cho cô.</p>` : ""}</div>`;
   $("again").onclick = () => start(S.cfg); $("other").onclick = menu;
-  E7Audio.stopMusic(); if (nr || S.qOk >= 8) sfx("fanfare"); else sfx("soft");
+  E7Audio.stopMusic(); clearTimeout(window._mt); if (nr || S.qOk >= 8) E7Audio.jingle("clear"); else E7Audio.jingle("over");
 }
 menu();
 const q = new URLSearchParams(location.search).get("g"); if (q) { const g = GAMES.find(x => x.id === q); if (g && E7Student.full(E7Student.get())) setup(g); }

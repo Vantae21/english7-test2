@@ -88,6 +88,7 @@ function upsertOnline_(d, name, now) {
 function doGet(e) {
   const p = e && e.parameter || {};
   if (p.action === 'e7board') return e7board_();
+  if (String(p.action || '').indexOf('room_') === 0) return room_(p);
   if (p.key !== TEACHER_KEY) return out_(JSON.stringify({ error: 'wrong_key' }), true);
   // scope=e7 → chỉ dữ liệu English 7; mặc định → chỉ dữ liệu IELTS
   const E7 = p.scope === 'e7', keep = l => (String(l || '').indexOf('English 7') === 0) === E7;
@@ -129,6 +130,62 @@ function e7board_() {
   const subs = rows('sub').filter(r => isE7(r[2]) && r[1]).map(r => [r[0], r[1], r[3], r[6]]);
   const games = rows('game').filter(r => isE7(r[2]) && r[1]).map(r => [r[0], r[1], r[3], r[5], r[6]]);
   return out_(JSON.stringify({ now: new Date(), subs: subs.slice(-4000), games: games.slice(-4000) }), true);
+}
+
+/* ================= PHÒNG CHƠI CẢ LỚP (English 7) – lưu tạm trong bộ nhớ đệm 6 giờ ================= */
+function room_(p) {
+  const C = CacheService.getScriptCache(), TTL = 21600;
+  const get = k => { const v = C.get(k); return v ? JSON.parse(v) : null; }, put = (k, o) => C.put(k, JSON.stringify(o), TTL);
+  const J = o => out_(JSON.stringify(o), true), num = (v, d) => { const n = +v; return isFinite(n) ? n : (d || 0); };
+  const code = String(p.code || '').replace(/\D/g, '').slice(0, 6), a = p.action;
+  const feedAdd = (c, txt) => { const L = LockService.getScriptLock(); if (!L.tryLock(3000)) return; try { const f = get('f_' + c) || []; f.push([Date.now(), clip_(txt, 90)]); put('f_' + c, f.slice(-30)); } finally { L.releaseLock(); } };
+  const state = (R, teacher) => {
+    const keys = R.pids.map(id => 'p_' + R.code + '_' + id), all = keys.length ? C.getAll(keys) : {};
+    const players = keys.map(k => all[k] ? JSON.parse(all[k]) : null).filter(Boolean);
+    return { code: R.code, title: R.title, set: R.set, dur: R.dur, goal: R.goal, state: R.state, t0: R.t0, now: Date.now(), players, feed: (get('f_' + R.code) || []).slice(-12) };
+  };
+  if (a === 'room_create') {
+    if (p.key !== TEACHER_KEY) return J({ error: 'wrong_key' });
+    let c, i = 0; do { c = String(Math.floor(1000 + Math.random() * 9000)); i++; } while (get('r_' + c) && i < 50);
+    const R = { code: c, title: clip_(p.title, 60) || 'Phòng của cô', set: clip_(p.set, 20) || 'mix', dur: Math.min(3600, num(p.dur, 600)), goal: Math.min(3000, num(p.goal, 600)), state: 'wait', t0: 0, pids: [], kicked: [] };
+    put('r_' + c, R); put('f_' + c, []); return J(state(R, true));
+  }
+  let R = get('r_' + code); if (!R) return J({ error: 'no_room' });
+  if (a === 'room_join') {
+    const L = LockService.getScriptLock(); if (!L.tryLock(8000)) return J({ error: 'busy' });
+    let pid;
+    try { R = get('r_' + code);
+      if (R.pids.length >= 80) return J({ error: 'full' });
+      pid = Math.random().toString(36).slice(2, 8); R.pids.push(pid); put('r_' + code, R);
+    } finally { L.releaseLock(); }
+    const P = { pid, name: clip_(p.name, 40) || 'Học sinh', color: clip_(p.color, 9) || '#E5484D', m: 0, ok: 0, n: 0, st: 0, lv: 5, sc: 0, coin: 0, done: 0, t: Date.now() };
+    put('p_' + code + '_' + pid, P); feedAdd(code, '👋 ' + P.name + ' đã vào phòng');
+    return J(Object.assign({ pid }, state(R)));
+  }
+  if (a === 'room_upd') {
+    const k = 'p_' + code + '_' + String(p.pid || '').slice(0, 8), P = get(k);
+    if (!P || R.kicked.indexOf(P.pid) >= 0) return J({ error: 'no_player' });
+    ['m', 'ok', 'n', 'st', 'lv', 'sc', 'coin'].forEach(f => { if (p[f] != null) P[f] = num(p[f]); });
+    if (p.done && !P.done) { P.done = Date.now(); feedAdd(code, '👸 ' + P.name + ' đã giải cứu công chúa!'); }
+    P.t = Date.now(); put(k, P);
+    if (p.ev) feedAdd(code, P.name + ' ' + clip_(p.ev, 60));
+    return J(state(R));
+  }
+  if (a === 'room_state') return J(state(R, p.key === TEACHER_KEY));
+  if (a === 'room_ctl') {
+    if (p.key !== TEACHER_KEY) return J({ error: 'wrong_key' });
+    const L = LockService.getScriptLock(); if (!L.tryLock(8000)) return J({ error: 'busy' });
+    try { R = get('r_' + code);
+      if (p.cmd === 'start') { R.state = 'play'; R.t0 = Date.now(); }
+      if (p.cmd === 'end') R.state = 'end';
+      if (p.cmd === 'reset') { R.state = 'wait'; R.t0 = 0; }
+      if (p.cmd === 'kick' && p.pid) { R.kicked.push(String(p.pid)); R.pids = R.pids.filter(x => x !== String(p.pid)); }
+      put('r_' + code, R);
+    } finally { L.releaseLock(); }
+    if (p.cmd === 'start') feedAdd(code, '🚀 Cô đã bấm bắt đầu!');
+    return J(state(R, true));
+  }
+  return J({ error: 'bad_action' });
 }
 
 function out_(s, json) {

@@ -22,3 +22,12 @@ Kết quả bài làm và trò chơi hiện ở trang quản lý của cô (`IEL
 - `unit5/sfx/lose.mp3`: hiệu ứng "mất mạng" từ TiengDong.com (cô cung cấp).
 - `unit5/sfx/jump.mp3` (tiếng nhảy) và `unit5/sfx/race-bgm.mp3` (nhạc đua xe): từ Pixabay, giấy phép Pixabay (dùng miễn phí). Các âm thanh khác được tạo bằng Web Audio trong `unit5/arcade-audio.js`.
 - Không dùng nhạc/âm thanh gốc của các game thương mại (Mario, Bomberman, Pac-Man, Plants vs. Zombies, Sonic) vì có bản quyền.
+
+## 🏰 Phòng chơi cả lớp – Cứu công chúa (`phong/`)
+- `phong/co.html` – trang của cô: nhập mã giáo viên → tạo phòng (tên, loại câu hỏi, 300/600/1000 m, 5–20 phút) → chiếu **mã 4 số** → 🚀 Bắt đầu / 🏁 Kết thúc / 🔄 Ván mới, xem đường đua trực tiếp, mời học sinh ra khỏi phòng.
+- `phong/index.html?code=XXXX` – trang học sinh: nhập mã, họ tên – lớp, chọn màu nhân vật → chờ cô bắt đầu → chạy về lâu đài cứu công chúa.
+  - ⚡ năng lượng: đi 0,5⚡/m, nhảy 2⚡; trả lời đúng +15⚡ (+2 mỗi câu đúng liên tiếp, tối đa +10).
+  - 🍄 giẫm nấm +10⚡, đụng ngang −8⚡; 🦔 nhím / rơi hố −1❤️; hết ❤️ trả lời đúng 2 câu để hồi sinh.
+  - 🎒 cửa hàng dùng 🪙 xu: pin, giày gió, lò xo, nam châm, khiên, thêm mạng.
+  - Bạn cùng phòng hiện thành bóng mờ có tên. Kết quả gửi về trang quản lý như một lượt chơi game.
+- Phòng lưu tạm 6 giờ trên Apps Script (CacheService), các hàm `room_*` trong `google-apps-script.js`.
