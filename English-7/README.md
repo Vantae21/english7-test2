@@ -32,3 +32,8 @@ Kết quả bài làm và trò chơi hiện ở trang quản lý của cô (`IEL
   - 🎒 cửa hàng dùng 🪙 xu: pin, giày gió, lò xo, nam châm, khiên, thêm mạng.
   - Bạn cùng phòng hiện thành bóng mờ có tên. Kết quả gửi về trang quản lý như một lượt chơi game.
 - Phòng lưu tạm 6 giờ trên Apps Script (CacheService), các hàm `room_*` trong `google-apps-script.js`.
+
+## 📚 Góc học tập & giao bài
+- `hoc-tap.html` (học sinh): lịch hoạt động kiểu ô vuông 14 tuần, 🔥 streak (7 ngày liên tiếp được 1 🧊 đóng băng, giữ tối đa 2), mục **Được giao** (Tất cả / Hôm nay / Quá hạn / Cần làm / Đã xong) với cột Bài · Giáo viên · Trạng thái · Điểm, lời nhắn của cô, biểu đồ điểm và kỹ năng cần cải thiện. Thử với `?demo`.
+- `quan-ly-e7.html` (cô): 📌 Giao bài (chọn bài, hạn nộp, lớp, lời dặn; xem bao nhiêu em đã làm, ai chưa nộp; xoá), 📈 Tiến bộ của lớp (biểu đồ đường điểm TB theo ngày, kỹ năng của lớp, danh sách cần chú ý), bảng học sinh thêm cột Bài được giao / Xu hướng / Streak, chi tiết từng em có biểu đồ, kỹ năng cần cải thiện, lịch học và ô **nhận xét** (gợi ý sẵn câu).
+- `assets/progress.js`: hàm dùng chung. Máy chủ: trang tính `Giao bài`, `Nhận xét`; `?action=e7assign`, `assign_add`, `assign_del`, `note_set` (Apps Script phiên bản 9).

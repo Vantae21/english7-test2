@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>📚 Góc học tập của em · English 7 · Ms. Kim Anh</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/e7.css">
+<style>
+.wrap{max-width:1100px}
+h1{margin:6px 0 2px}
+.top{display:grid;grid-template-columns:1.25fr 1fr;gap:0;padding:0;overflow:hidden}
+.top>div{padding:20px 22px}.top>div+div{border-left:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.big{font:800 92px/0.95 'Baloo 2';color:#9AA0AE}.big.on{color:#7C5CFF}
+.sline{font-size:21px;font-weight:700;color:#4B5563}
+.smini{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}.smini span{background:#F4F1FF;border-radius:999px;padding:4px 10px;font-weight:800;font-size:13px;color:#5B3FC4}
+.inv{margin-top:10px;border:0;background:none;color:#6A2CE0;font:800 18px Quicksand;cursor:pointer}.inv:hover{text-decoration:underline}
+h2.sec{display:flex;align-items:baseline;gap:10px;margin:28px 0 4px;font-size:30px}h2.sec small{font:700 15px Quicksand;color:var(--muted)}
+.ftabs{display:inline-flex;gap:4px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:5px;margin:10px 0;flex-wrap:wrap}
+.ftabs button{border:0;background:none;border-radius:13px;padding:9px 16px;font-weight:800;font-size:15.5px;color:#374151}
+.ftabs button.on{background:#2E3A9E;color:#fff}.ftabs button .c{font-size:12px;opacity:.75;margin-left:3px}
+.tbl{background:#fff;border:2px solid var(--line);border-radius:22px;overflow:hidden}
+.tr{display:grid;grid-template-columns:2.2fr 1fr 1.2fr .7fr;gap:10px;align-items:center;padding:13px 20px;border-bottom:1.5px solid #F3EADF}
+.tr.h{color:#6B7280;font-weight:800;font-size:15px;background:#FCFAF7}
+.tr .b a{font-weight:800;color:var(--ink);text-decoration:none;font-size:16.5px}.tr .b a:hover{color:var(--tomato-d)}
+.tr .b small{display:block;color:var(--muted);font-size:13px}
+.st{display:inline-block;border-radius:999px;padding:4px 11px;font-weight:800;font-size:13px}
+.st.todo{background:#FFF3D6;color:#9B6A00}.st.overdue{background:#FFE3EA;color:#B3123F}.st.done{background:#DFF7EA;color:#0E6D45}.st.late-done{background:#E6F0FF;color:#2F64B5}
+.due{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}.due.red{color:#D7263D;font-weight:800}
+.mk{font:800 22px 'Baloo 2'}.mk.hi{color:#1DAA6E}.mk.mid{color:#C27A00}.mk.lo{color:#E5486F}
+.empty{text-align:center;padding:50px 16px}.empty .ib{width:64px;height:64px;border-radius:16px;background:#EEF0FB;display:inline-flex;align-items:center;justify-content:center;font-size:30px}
+.empty b{display:block;font-size:19px;margin-top:12px}.empty small{color:var(--muted)}
+.notes{display:flex;flex-direction:column;gap:10px}.note{background:#FFF8EC;border-left:5px solid var(--mango);border-radius:14px;padding:10px 14px}.note small{color:var(--muted)}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.weak li{margin:6px 0}
+@media (max-width:820px){.top,.two{grid-template-columns:1fr}.top>div+div{border-left:0;border-top:2px solid var(--line)}.tr{grid-template-columns:1fr auto;}.tr .gv{display:none}.tr.h{display:none}.tr .s{grid-column:1}.tr .m{grid-row:1/3;grid-column:2}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <a class="back" href="./">⬅ <span>English 7</span></a>
+  <div class="ttl">📚 Góc học tập của em</div>
+  <button class="iconbtn" id="reload" title="Tải lại">🔄</button>
+</div></div>
+<div class="wrap">
+  <div class="card" id="who-card" style="max-width:620px;margin:16px auto"><b>👋 Họ tên và lớp của em</b><div id="who" style="margin-top:8px"></div><button class="btn" id="ok" style="margin-top:10px">Xem góc học tập</button></div>
+
+  <div id="app" class="hidden">
+    <div class="kicker" id="kk">English 7</div><h1 id="hi">Chào em!</h1>
+
+    <div class="card top">
+      <div><div id="hm"></div><div id="lg"></div></div>
+      <div><div id="masc"></div><div class="big" id="sNum">0</div><div class="sline">ngày streak</div>
+        <div class="smini" id="sMini"></div>
+        <button class="inv" id="inv">👥 Rủ bạn giữ streak nhóm ›</button></div>
+    </div>
+
+    <h2 class="sec">Được giao <small id="nAs">0 bài</small></h2>
+    <div class="ftabs" id="tabs"></div>
+    <div class="tbl" id="tbl"></div>
+
+    <div id="noteBox" class="hidden"><h2 class="sec">💬 Lời nhắn của cô</h2><div class="notes" id="notes"></div></div>
+
+    <h2 class="sec">📈 Điểm của em <small>mỗi chấm là một lần nộp bài</small></h2>
+    <div class="two">
+      <div class="card" id="chart"></div>
+      <div class="card"><h3 style="margin-top:0">🎯 Kỹ năng</h3><div id="skills"></div><div id="weak" style="margin-top:12px"></div></div>
+    </div>
+  </div>
+</div>
+<div class="modal hidden" id="modal" style="position:fixed;inset:0;background:rgba(40,28,20,.5);z-index:60;display:flex;justify-content:center;align-items:center;padding:16px"><div class="card" style="max-width:520px;width:100%" id="mb"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/config.js"></script>
+<script src="assets/tracker.js"></script>
+<script src="assets/student.js"></script>
+<script src="assets/board.js"></script>
+<script src="unit5/data/vocab.js"></script>
+<script src="unit5/data/sets-practice.js"></script>
+<script src="unit5/data/sets-tests.js"></script>
+<script src="assets/progress.js"></script>
+<script>
+(function(){
+const $ = id => document.getElementById(id), P = E7Prog, esc = P.esc, norm = P.norm;
+const URL = (window.KA_CONFIG && KA_CONFIG.SCRIPT_URL || "").trim(), DEMO = /[?&]demo/.test(location.search);
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("on"),2400); }
+const WHO = E7Student.mount("who");
+KATrack.set({ lesson: "English 7", status: "Xem góc học tập" });
+let ME = null, TAB = "all", DATA = null;
+$("ok").onclick = () => { if (WHO.check(toast)) go(); };
+$("reload").onclick = () => { try { sessionStorage.removeItem("e7_board"); } catch(e){} if (ME) go(); };
+if (E7Student.full(E7Student.get())) go();
+
+async function getAssign(name){
+  if (DEMO) { const n = Date.now(), d = 864e5, cls = E7Student.get().cls;
+    return { assigns: [ { id:"a1", at:new Date(n-5*d), cls, set:"g1", title:"a / an / some / any", due:new Date(n-2*d), note:"Làm cẩn thận phần some/any nhé" },
+      { id:"a2", at:new Date(n-2*d), cls, set:"r1", title:"Reading 1 · Điền từ", due:new Date(n+3600e3*5), note:"" },
+      { id:"a3", at:new Date(n-1*d), cls, set:"l1", title:"Listening · Unit 5", due:new Date(n+3*d), note:"Nghe 2 lần trước khi chọn" },
+      { id:"a4", at:new Date(n-6*d), cls, set:"g2", title:"much / many / a lot of / lots of", due:new Date(n-4*d), note:"" } ],
+      notes: [ { time:new Date(n-d), text:"Em tiến bộ nhiều ở phần ngữ pháp 👏 Cô mong em luyện thêm bài Nghe nhé!" } ] }; }
+  if (!URL) return { assigns: [], notes: [] };
+  try { const r = await fetch(URL + "?action=e7assign&name=" + encodeURIComponent(name) + "&t=" + Date.now()); return await r.json(); } catch(e) { return { assigns: [], notes: [], err: 1 }; }
+}
+async function go(){
+  ME = E7Student.get(); const full = E7Student.full(ME), k = norm(full);
+  $("who-card").classList.add("hidden"); $("app").classList.remove("hidden");
+  $("kk").textContent = "English 7 · Lớp " + ME.cls; $("hi").textContent = "Chào " + (ME.name.split(" ").slice(-1)[0] || "em") + "! 👋";
+  const [b, a] = await Promise.all([E7Board.load(), getAssign(full)]);
+  let subs = b.subs.filter(s => norm(s.name) === k), games = b.games.filter(g => norm(g.name) === k);
+  if (DEMO && !subs.length) { const r = (i => () => ((i = (i * 9301 + 49297) % 233280) / 233280))(3), n = Date.now(), T = ["a / an / some / any","much / many / a lot of / lots of","Reading 1 · Điền từ","Listening · Unit 5","Vocabulary check","Writing"];
+    for (let i = 0; i < 26; i++) { const dd = Math.floor(r()*70); subs.push({ time:new Date(n - dd*864e5 - r()*3e7), name:full, set:T[Math.floor(r()*T.length)], mark:Math.round((4.5 + (70-dd)/70*3.5 + r()*2)*10)/10 }); }
+    for (let i = 0; i < 4; i++) games.push({ time:new Date(n - i*864e5), name:full, game:"Arcade" }); }
+  DATA = { subs, games, assigns: (a.assigns || []).filter(x => x.cls === ME.cls), notes: a.notes || [] };
+  paint();
+}
+function paint(){
+  const { subs, games, assigns, notes } = DATA, now = new Date();
+  /* lịch + streak */
+  const dm = P.days(subs, games), st = P.streak(dm);
+  $("hm").innerHTML = P.heatmap(dm, st, 14); $("lg").innerHTML = P.legend(st);
+  $("masc").innerHTML = P.mascot(st.cur); $("sNum").textContent = st.cur; $("sNum").classList.toggle("on", st.cur > 0);
+  $("sMini").innerHTML = `<span>🏅 Dài nhất ${st.best} ngày</span><span>📅 ${st.total} ngày học</span>` + (st.cur && !st.today ? `<span style="background:#FFE3EA;color:#B3123F">⚠️ Học hôm nay để giữ streak!</span>` : st.today ? `<span style="background:#DFF7EA;color:#0E6D45">✅ Hôm nay đã học</span>` : "");
+  /* bài được giao */
+  const rows = assigns.map(x => Object.assign({ a: x }, P.status(x, subs))).sort((p, q) => (p.state === "done") - (q.state === "done") || (p.due || 9e15) - (q.due || 9e15));
+  const F = { all: () => true, today: r => P.isToday(r.due) || P.isToday(r.a.at), overdue: r => r.state === "overdue", todo: r => r.state === "todo" || r.state === "overdue", done: r => r.state === "done" || r.state === "late-done" };
+  const NM = { all:"Tất cả", today:"Hôm nay", overdue:"Quá hạn", todo:"Cần làm", done:"Đã xong" };
+  $("nAs").textContent = assigns.length + " bài";
+  $("tabs").innerHTML = Object.keys(F).map(t => `<button data-t="${t}" class="${t===TAB?"on":""}">${NM[t]}${rows.filter(F[t]).length && t !== "all" ? `<span class="c">${rows.filter(F[t]).length}</span>` : ""}</button>`).join("");
+  $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { TAB = b.dataset.t; paint(); });
+  const list = rows.filter(F[TAB]), SN = { todo:"Cần làm", overdue:"Quá hạn", done:"Đã xong", "late-done":"Nộp muộn" };
+  $("tbl").innerHTML = `<div class="tr h"><span>Bài</span><span class="gv">Giáo viên</span><span>Trạng thái</span><span>Điểm</span></div>` + (list.length ? list.map(r => { const S = (window.E7_SETS||{})[r.a.set] || {}, href = "unit5/quiz.html?id=" + encodeURIComponent(r.a.set), left = r.due ? r.due - now : 0;
+    return `<div class="tr"><div class="b"><a href="${href}">${S.icon || "📝"} ${esc(r.a.title)}</a><small>${r.a.note ? "📌 " + esc(r.a.note) : esc(S.sub || "")}</small></div><div class="gv">👩‍🏫 ${esc(r.a.teacher || "Ms. Kim Anh")}</div>
+      <div class="s"><span class="st ${r.state}">${SN[r.state]}</span><span class="due ${r.state === "overdue" || (r.state === "todo" && left < 864e5 && left > 0) ? "red" : ""}">⏰ ${P.fmtDue(r.due)}${r.state === "todo" && left > 0 && left < 864e5 ? " · còn " + Math.max(1, Math.round(left / 3600e3)) + " giờ" : ""}</span></div>
+      <div class="m">${r.mark == null ? `<a class="btn sm" href="${href}">Làm bài</a>` : `<span class="mk ${r.mark >= 8 ? "hi" : r.mark >= 5 ? "mid" : "lo"}">${r.mark}</span>${r.tries > 1 ? `<small class="muted"> · ${r.tries} lần</small>` : ""}`}</div></div>`; }).join("")
+    : `<div class="empty"><span class="ib">📥</span><b>${TAB === "all" ? "Chưa có đề thi, bài tập nào" : "Không có bài nào ở mục này"}</b><small>Bài mới cô giao sẽ hiện ở đây.</small></div>`);
+  /* lời nhắn */
+  $("noteBox").classList.toggle("hidden", !notes.length);
+  $("notes").innerHTML = notes.slice().reverse().map(n => `<div class="note">${esc(n.text)}<br><small>👩‍🏫 Cô Kim Anh · ${new Date(n.time).toLocaleDateString("vi-VN")}</small></div>`).join("");
+  /* biểu đồ + kỹ năng */
+  const pts = subs.map(s => ({ t: s.time, v: +s.mark || 0, label: P.baseTitle(s.set) }));
+  $("chart").innerHTML = P.line([{ data: pts, color: "#7C5CFF", name: "Điểm từng bài" }, { data: P.daily(subs), color: "#F2B33D", name: "Trung bình theo ngày", noDots: true, dash: "5 5", w: 2 }]);
+  const tr = P.trend(subs); if (tr != null) $("chart").innerHTML += `<p style="text-align:center;font-weight:800;margin:8px 0 0">${tr >= .3 ? "📈 Em đang tiến bộ: +" + tr + " điểm so với các bài trước. Giỏi lắm!" : tr <= -.3 ? "📉 Mấy bài gần đây giảm " + Math.abs(tr) + " điểm. Cố lên nhé!" : "➖ Điểm đang ổn định. Thử thách bản thân với bài khó hơn nhé!"}</p>`;
+  const cs = P.cats(subs), wk = P.weak(cs); $("skills").innerHTML = P.bars(cs);
+  $("weak").innerHTML = cs.length ? (wk.length ? `<b>💡 Cần cải thiện</b><ul class="weak">${wk.slice(0,3).map(w => `<li><b>${w.icon} ${w.name}</b> (${w.avg}): ${w.tip}.</li>`).join("")}</ul>` : `<b>🌟 Các kỹ năng đều tốt (từ 7 điểm trở lên)!</b>`) : "";
+}
+$("inv").onclick = () => {
+  const link = location.href.replace(/hoc-tap\.html.*$/, "hoc-tap.html"), st = P.streak(P.days(DATA.subs, DATA.games)).cur;
+  const msg = `🐉 Mình đang có ${st} ngày streak học English 7! Cùng giữ streak với mình nhé: mỗi ngày làm 1 bài hoặc chơi 1 game. ${link}`;
+  $("mb").innerHTML = `<h2 style="margin-top:0">👥 Rủ bạn giữ streak</h2><p>Gửi lời rủ này cho bạn cùng lớp qua Zalo/Messenger:</p><textarea style="width:100%;height:110px;font:600 15px Quicksand;border-radius:14px;border:2px solid var(--line);padding:10px">${esc(msg)}</textarea>
+    <p class="muted" style="font-size:14px">🧊 Mẹo: cứ học đủ 7 ngày liên tiếp em được 1 lần <b>đóng băng</b> (giữ tối đa 2). Lỡ quên 1 ngày, đóng băng sẽ tự giữ streak giúp em.</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="cp">📋 Chép lời rủ</button><button class="btn ghost" id="cl">Đóng</button></div>`;
+  $("modal").classList.remove("hidden");
+  $("cp").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(msg).then(() => toast("📋 Đã chép, em dán gửi bạn nhé!")); };
+  $("cl").onclick = () => $("modal").classList.add("hidden");
+};
+$("modal").onclick = e => { if (e.target.id === "modal") $("modal").classList.add("hidden"); };
+})();
+</script>
+</body>
+</html>
