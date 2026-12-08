@@ -191,12 +191,12 @@ audio{width:100%;margin:10px 0 2px}
 <script src="../assets/sound.js"></script>
 <script src="../assets/student.js"></script>
 <script>window.E7_SETS = {}; window.E7_THEORY = {}; (function(){ const id = new URLSearchParams(location.search).get("id") || "", u = +(new URLSearchParams(location.search).get("u") || (id.match(/^nc(\d+)/) || [])[1] || 1);
-  window.E7_NCU = u; document.write('<script src="data/u' + u + '.js"><\/script><script src="data/extra' + (u <= 6 ? 1 : 2) + '.js"><\/script>'); })();</script>
+  window.E7_NCU = u; document.write('<script src="data/u' + u + '.js"><\/script><script src="data/extra' + (u <= 6 ? 1 : 2) + '.js"><\/script><script src="data/extra' + (u <= 6 ? 3 : 4) + '.js"><\/script>'); })();</script>
 <script>(function(){ const u = window.E7_NCU, M = (window.E7_NC || {})[u] || { title: "" };
   window.E7_LESSON = { name: "English 7 · Unit " + u + ": " + M.title };
   /* trộn thứ tự đáp án (cố định theo bài) — trừ câu tìm lỗi sai A/B/C/D */
   Object.keys(E7_SETS).forEach(id => { let s = 0; for (const ch of id) s = (s * 31 + ch.charCodeAt(0)) >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
-    E7_SETS[id].sections.forEach(sec => sec.items.forEach(q => { if (q.t !== "mc" || /<sup>/.test(q.q)) return;
+    E7_SETS[id].sections.forEach(sec => sec.items.forEach(q => { if (q.t !== "mc" || /<sup>/.test(q.q) || /^(True|Right|Yes)$/.test(q.o[0])) return;
       const idx = q.o.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
       q.o = idx.map(i => q.o[i]); q.a = idx.indexOf(q.a); })); });
   document.addEventListener("DOMContentLoaded", () => { document.querySelectorAll('a[href="./"]').forEach(a => { a.href = "./#u" + u; a.innerHTML = a.innerHTML.replace("Về Unit 5", "Về bài nâng cao"); });
@@ -299,6 +299,7 @@ function optHTML(o){ return o.startsWith("img:") ? `<img src="${o.slice(4)}" alt
 function qBox(q, s){
   const d = document.createElement("div"); d.className = "q"; d.id = "q-"+q.key;
   let body = q.q ? q.q : "";
+  if (q.say) body = `<button class="btn sm mint qsay" type="button" title="Nghe">🔊 Nghe</button> ` + body;
   let h = `<div class="qh"><div class="qn">${q.num}</div><div class="qt">${body || `<span style='color:var(--muted)'>${q.t==="order"?"Sắp xếp thành câu đúng:":"Chọn đáp án đúng:"}</span>`}</div></div>`;
   if (q.t === "mc") {
     const isImg = q.o[0].startsWith("img:");
@@ -309,12 +310,13 @@ function qBox(q, s){
   } else if (q.t === "sel") {
     h += `<div class="fillrow"><select><option value="">– Chọn –</option>${s.choices.map((c,i)=>`<option value="${i}">${c}</option>`).join("")}</select></div>`;
   } else if (q.t === "order") {
-    if (!q.words) { const w = q.a.split(" "); let sh; do { sh = w.map((x,i)=>[x,i]).sort(()=>Math.random()-.5); } while (w.length > 2 && sh.map(x=>x[0]).join(" ") === q.a); q.words = sh; }
+    if (!q.words) { const w = q.parts || q.a.split(" "); let sh; do { sh = w.map((x,i)=>[x,i]).sort(()=>Math.random()-.5); } while (w.length > 2 && sh.map(x=>x[0]).join(" ") === q.a); q.words = sh; }
     h += `<div class="slot"></div><div class="tiles">${q.words.map((x,j)=>`<button class="tile" data-j="${j}">${esc(x[0])}</button>`).join("")}</div>
       <div class="fillrow" style="margin-top:8px"><button class="btn sm ghost clr">↺ Xếp lại</button>${S.instant?`<button class="btn sm chk" disabled>Kiểm tra</button>`:""}</div>`;
   }
   d.innerHTML = h;
   /* wire */
+  const sb = d.querySelector(".qsay"); if (sb) sb.onclick = () => { if (!window.speechSynthesis) { toast("Máy em chưa hỗ trợ giọng đọc."); return; } speechSynthesis.cancel(); const V = voices(); [].concat(q.say).forEach(t => { const u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; if (V.f) u.voice = V.f; u.rate = .85; speechSynthesis.speak(u); }); };
   if (q.t === "mc") d.querySelectorAll(".opt").forEach(b => b.onclick = () => {
     if (S.locked[q.key] || S.done) return;
     S.ans[q.key] = +b.dataset.i; d.querySelectorAll(".opt").forEach(x => x.classList.toggle("pick", x === b)); sfx("click");
@@ -348,7 +350,7 @@ function correct(q){
   const a = S.ans[q.key]; if (!answered(q)) return false;
   if (q.t === "mc" || q.t === "sel") return a === q.a;
   if (q.t === "fill") return [].concat(q.a).some(x => norm(x) === norm(a));
-  if (q.t === "order") return norm(a.map(j => q.words[j][0]).join(" ")) === norm(q.a);
+  if (q.t === "order") return norm(a.map(j => q.words[j][0]).join(" ")) === norm(q.parts ? q.parts.join(" ") : q.a);
 }
 function rightText(q, s){ s = s || SET.sections[q.si];
   if (q.t === "mc") { const o = q.o[q.a]; return KEYS[q.a] + ". " + (o.startsWith("img:") ? "(hình " + KEYS[q.a] + ")" : o); }
@@ -399,6 +401,18 @@ function startTimer(){ clearInterval(tmr); const end = Date.now() + S.left*1000;
     if (l <= 0) { clearInterval(tmr); sfx("timeup"); toast("⏰ Hết giờ! Bài được nộp tự động."); submit(true); } };
   tick(); tmr = setInterval(tick, 1000); }
 
+
+/* ---- lưu toàn bộ bài làm để cô xem lại trên trang quản lý ---- */
+function keepTags(h){ return String(h == null ? "" : h).replace(/<(?!\/?(u|b|i|sup)>)[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim(); }
+function paperJSON(mark, ok, n, used){
+  try { const P = { v: 1, id: ID, title: SET.title, retry: !!S.retry, mark, ok, n, used,
+      secs: SET.sections.map(s => ({ p: s.part || "", i: keepTags(s.inst).slice(0, 300), ps: s.passage ? keepTags(s.passage).slice(0, 1200) : "", au: s.audio || (s.tts ? "tts" : ""), ch: s.choices || null })),
+      qs: S.list.map(q => ({ n: q.num, s: q.si, t: q.t, q: keepTags(q.t === "order" ? "Sắp xếp thành câu đúng" : q.q).slice(0, 400),
+        o: q.t === "mc" ? q.o.map(x => keepTags(String(x).startsWith("img:") ? "(hình)" : x).slice(0, 160)) : undefined,
+        a: S.ans[q.key] == null ? null : q.t === "order" ? S.ans[q.key].map(j => q.words[j][0]).join(" ") : S.ans[q.key],
+        y: keepTags(yourText(q)).slice(0, 300), r: keepTags(rightText(q)).slice(0, 300), ok: correct(q) ? 1 : 0, e: keepTags(q.e).slice(0, 260) })) };
+    let j = JSON.stringify(P); if (j.length > 38000) { P.secs.forEach(s => s.ps = ""); P.qs.forEach(q => q.e = ""); j = JSON.stringify(P); } return j; } catch(e) { return ""; } }
+
 /* ---- submit & result ---- */
 $("submit").onclick = () => { const blank = S.list.filter(q => !answered(q)).length;
   if (blank && !confirmBox(blank)) return; submit(false); };
@@ -445,7 +459,8 @@ function submit(timeUp){
   /* tracking */
   const wrong = S.list.filter(q => !correct(q)).map(q => "Câu " + q.num).slice(0, 40);
   KATrack.set({ status: `Xem kết quả: ${SET.title} · ${mark}/10` });
-  KATrack.send("submit", { set: SET.title + (S.retry ? " (làm lại câu sai)" : ""), ok, n, mark, used, blank: S.list.filter(q => !answered(q)).length, timeUp: !!timeUp, wrong, pairs: [], qids: S.list.map(q => ID + ":" + q.key) });
+  const rid = (KATrack.sid || "x") + "-" + Date.now().toString(36);
+  KATrack.send("submit", { set: SET.title + (S.retry ? " (làm lại câu sai)" : ""), ok, n, mark, used, blank: S.list.filter(q => !answered(q)).length, timeUp: !!timeUp, wrong, pairs: [], qids: S.list.map(q => ID + ":" + q.key), rid, detail: paperJSON(mark, ok, n, used) });
   if (KATrack.enabled) { $("sentOk").textContent = "✅ Kết quả đã được gửi cho cô lúc " + new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"}); $("sentOk").classList.remove("hidden"); }
 }
 function confetti(){ const E = ["🎉","⭐","🍜","🍉","🧁","🥟","✨","🍋"]; for (let i=0;i<46;i++){ const c=document.createElement("div"); c.className="confetti"; c.textContent=E[i%E.length]; c.style.left=Math.random()*100+"vw"; c.style.animationDuration=(2+Math.random()*2.5)+"s"; c.style.animationDelay=Math.random()*.8+"s"; document.body.appendChild(c); setTimeout(()=>c.remove(),5200); } }

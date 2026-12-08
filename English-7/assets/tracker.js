@@ -13,7 +13,7 @@
   }
   function send(type, data) {
     if (type === "submit" || type === "game") { /* lưu lịch sử trên máy để vẽ khu vườn khi chưa kết nối được máy chủ */
-      try { const h = JSON.parse(localStorage.getItem("e7_hist") || "[]"); h.push(Object.assign({ type, time: new Date().toISOString(), name: name(), lesson: state.lesson }, data || {}));
+      try { const h = JSON.parse(localStorage.getItem("e7_hist") || "[]"); const rec = Object.assign({ type, time: new Date().toISOString(), name: name(), lesson: state.lesson }, data || {}); delete rec.detail; h.push(rec);
         localStorage.setItem("e7_hist", JSON.stringify(h.slice(-600))); } catch (e) {}
     }
     if (!URL) return;

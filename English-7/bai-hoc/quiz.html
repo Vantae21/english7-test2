@@ -374,6 +374,18 @@ function startTimer(){ clearInterval(tmr); const end = Date.now() + S.left*1000;
     if (l <= 0) { clearInterval(tmr); sfx("timeup"); toast("⏰ Hết giờ! Bài được nộp tự động."); submit(true); } };
   tick(); tmr = setInterval(tick, 1000); }
 
+
+/* ---- lưu toàn bộ bài làm để cô xem lại trên trang quản lý ---- */
+function keepTags(h){ return String(h == null ? "" : h).replace(/<(?!\/?(u|b|i|sup)>)[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim(); }
+function paperJSON(mark, ok, n, used){
+  try { const P = { v: 1, id: ID, title: SET.title, retry: !!S.retry, mark, ok, n, used,
+      secs: SET.sections.map(s => ({ p: s.part || "", i: keepTags(s.inst).slice(0, 300), ps: s.passage ? keepTags(s.passage).slice(0, 1200) : "", au: s.audio || (s.tts ? "tts" : ""), ch: s.choices || null })),
+      qs: S.list.map(q => ({ n: q.num, s: q.si, t: q.t, q: keepTags(q.t === "order" ? "Sắp xếp thành câu đúng" : q.q).slice(0, 400),
+        o: q.t === "mc" ? q.o.map(x => keepTags(String(x).startsWith("img:") ? "(hình)" : x).slice(0, 160)) : undefined,
+        a: S.ans[q.key] == null ? null : q.t === "order" ? S.ans[q.key].map(j => q.words[j][0]).join(" ") : S.ans[q.key],
+        y: keepTags(yourText(q)).slice(0, 300), r: keepTags(rightText(q)).slice(0, 300), ok: correct(q) ? 1 : 0, e: keepTags(q.e).slice(0, 260) })) };
+    let j = JSON.stringify(P); if (j.length > 38000) { P.secs.forEach(s => s.ps = ""); P.qs.forEach(q => q.e = ""); j = JSON.stringify(P); } return j; } catch(e) { return ""; } }
+
 /* ---- submit & result ---- */
 $("submit").onclick = () => { const blank = S.list.filter(q => !answered(q)).length;
   if (blank && !confirmBox(blank)) return; submit(false); };
@@ -419,7 +431,8 @@ function submit(timeUp){
   /* tracking */
   const wrong = S.list.filter(q => !correct(q)).map(q => "Câu " + q.num).slice(0, 40);
   KATrack.set({ status: `Xem kết quả: ${SET.title} · ${mark}/10` });
-  KATrack.send("submit", { set: SET.title + (S.retry ? " (làm lại câu sai)" : ""), ok, n, mark, used, blank: S.list.filter(q => !answered(q)).length, timeUp: !!timeUp, wrong, pairs: [], qids: S.list.map(q => ID + ":" + q.key) });
+  const rid = (KATrack.sid || "x") + "-" + Date.now().toString(36);
+  KATrack.send("submit", { set: SET.title + (S.retry ? " (làm lại câu sai)" : ""), ok, n, mark, used, blank: S.list.filter(q => !answered(q)).length, timeUp: !!timeUp, wrong, pairs: [], qids: S.list.map(q => ID + ":" + q.key), rid, detail: paperJSON(mark, ok, n, used) });
   if (KATrack.enabled) { $("sentOk").textContent = "✅ Kết quả đã được gửi cho cô lúc " + new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"}); $("sentOk").classList.remove("hidden"); }
 }
 function confetti(){ const E = ["🎉","⭐","🍜","🍉","🧁","🥟","✨","🍋"]; for (let i=0;i<46;i++){ const c=document.createElement("div"); c.className="confetti"; c.textContent=E[i%E.length]; c.style.left=Math.random()*100+"vw"; c.style.animationDuration=(2+Math.random()*2.5)+"s"; c.style.animationDelay=Math.random()*.8+"s"; document.body.appendChild(c); setTimeout(()=>c.remove(),5200); } }

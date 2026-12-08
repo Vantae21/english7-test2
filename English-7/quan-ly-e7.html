@@ -54,6 +54,13 @@ tr.click{cursor:pointer}
 .gwrap{border:3px solid #3E2C23;border-radius:20px;overflow:hidden;margin:10px 0}
 .mini{width:70px;border-radius:8px;overflow:hidden;border:1.5px solid #3E2C23;display:inline-block;vertical-align:middle}
 .demo{background:#FFF3CF;border:2px dashed #E8B84A;border-radius:14px;padding:8px 12px;font-size:14px;margin-top:8px}
+.pp-sum{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#F6F0E2;border-radius:16px;padding:10px 14px;margin:8px 0 12px;font-weight:700}
+.pp-sec{background:#F1ECD9;border-radius:12px;padding:8px 12px;margin:14px 0 6px;font-size:14px}.pp-sec details{margin-top:6px}.pp-ps{background:#fff;border-radius:10px;padding:8px 10px;margin-top:6px;max-height:240px;overflow:auto;font-size:13.5px}
+.pp-q{border:2px solid #EADFC8;border-left-width:6px;border-radius:14px;padding:8px 12px;margin:6px 0;background:#fff}.pp-q.ok{border-left-color:#2FBF94}.pp-q.no{border-left-color:#E5486F}
+.pp-h{display:flex;gap:8px;align-items:flex-start}.pp-n{font:800 14px 'Baloo 2';background:#F1ECD9;border-radius:8px;padding:0 7px}.pp-t{flex:1;font-size:14.5px}
+.pp-o{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0 30px}.pp-o span{border:1.5px solid #EADFC8;border-radius:10px;padding:3px 9px;font-size:13.5px}
+.pp-o .r{border-color:#2FBF94;background:#E5F8EF}.pp-o .w{border-color:#E5486F;background:#FDE8EE}.pp-o .pk{font-weight:800}
+.pp-a{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 0 30px;font-size:14px}.pp-a .r{color:#0E6D45}.pp-a .w{color:#B3123F}.pp-e{margin:4px 0 0 30px;font-size:13px;color:var(--muted)}
 .asf{display:grid;grid-template-columns:2fr 1.4fr 1.3fr;gap:10px;align-items:end}
 .asf label{display:block;font-weight:800;font-size:13.5px;color:var(--muted);margin-bottom:4px}
 .asf select,.asf input,.asf textarea,.nt textarea{width:100%;font:600 14.5px Quicksand;padding:9px 11px;border-radius:12px;border:2px solid var(--line);background:#fff}
@@ -134,7 +141,7 @@ tr.click{cursor:pointer}
     </tr></thead><tbody></tbody></table></div>
 
     <h2>📮 Lịch sử nộp bài</h2>
-    <div class="tblwrap"><table id="subs"><thead><tr><th>Thời gian nộp</th><th>Học sinh</th><th>Lớp</th><th>Bài</th><th>Lần làm</th><th>Đúng</th><th>Điểm</th><th>Thời gian làm</th></tr></thead><tbody></tbody></table></div>
+    <div class="tblwrap"><table id="subs"><thead><tr><th>Thời gian nộp</th><th>Học sinh</th><th>Lớp</th><th>Bài</th><th>Lần làm</th><th>Đúng</th><th>Điểm</th><th>Thời gian làm</th><th>Bài làm</th></tr></thead><tbody></tbody></table></div>
 
     <h2>🎮 Lịch sử trò chơi</h2>
     <div class="tblwrap" style="max-height:420px"><table id="gms"><thead><tr><th>Thời gian</th><th>Học sinh</th><th>Lớp</th><th>Trò chơi</th><th>Kết quả</th></tr></thead><tbody></tbody></table></div>
@@ -165,6 +172,8 @@ tr.click{cursor:pointer}
 <script src="nang-cao/data/u12.js"></script>
 <script src="nang-cao/data/extra1.js"></script>
 <script src="nang-cao/data/extra2.js"></script>
+<script src="nang-cao/data/extra3.js"></script>
+<script src="nang-cao/data/extra4.js"></script>
 <script src="unit6/data/sets6.js"></script>
 <script src="on-tap/data/hk1.js"></script>
 <script src="bai-hoc/data/u1.js"></script><script src="bai-hoc/data/u2.js"></script><script src="bai-hoc/data/u3.js"></script><script src="bai-hoc/data/u4.js"></script><script src="bai-hoc/data/u7.js"></script><script src="bai-hoc/data/u8.js"></script><script src="bai-hoc/data/u9.js"></script><script src="bai-hoc/data/u10.js"></script><script src="bai-hoc/data/u11.js"></script><script src="bai-hoc/data/u12.js"></script>
@@ -245,7 +254,8 @@ function paint(){
   board("bPts", x => x.points, x => x.level.icon + " " + x.points);
   paintAssign(stu); paintProgress(stu, subs);
   paintStu();
-  $("subs").querySelector("tbody").innerHTML = subs.slice().reverse().slice(0, 400).map(s => `<tr><td>${fmtDT(s.time)}</td><td><b>${esc(shortName(s.name))}</b></td><td>${clsTag(s.cls)}</td><td>${esc(s.set)}</td><td>${s.try}</td><td>${s.ok!=null&&s.n?s.ok+"/"+s.n:"–"}</td><td class="sc ${scC(+s.mark)}">${s.mark}</td><td>${s.used!=null?dur(s.used):"–"}${s.timeUp==="Có"?" ⏰":""}</td></tr>`).join("") || `<tr><td colspan="8" class="muted">Chưa có bài nộp.</td></tr>`;
+  $("subs").querySelector("tbody").innerHTML = subs.slice().reverse().slice(0, 400).map(s => `<tr><td>${fmtDT(s.time)}</td><td><b>${esc(shortName(s.name))}</b></td><td>${clsTag(s.cls)}</td><td>${esc(s.set)}</td><td>${s.try}</td><td>${s.ok!=null&&s.n?s.ok+"/"+s.n:"–"}</td><td class="sc ${scC(+s.mark)}">${s.mark}</td><td>${s.used!=null?dur(s.used):"–"}${s.timeUp==="Có"?" ⏰":""}</td><td>${paperBtn(s)}</td></tr>`).join("") || `<tr><td colspan="9" class="muted">Chưa có bài nộp.</td></tr>`;
+  bindPaper($("subs"));
   $("gms").querySelector("tbody").innerHTML = games.slice().sort((a,b)=>D(b.time)-D(a.time)).slice(0, 300).map(g => `<tr><td>${fmtDT(g.time)}</td><td><b>${esc(shortName(g.name))}</b></td><td>${clsTag(g.cls)}</td><td>${esc(g.game)}</td><td>${esc(g.result||g.score)}</td></tr>`).join("") || `<tr><td colspan="5" class="muted">Chưa có lượt chơi.</td></tr>`;
 }
 
@@ -255,7 +265,7 @@ $("aSet").innerHTML = `<optgroup label="Unit 5 · Luyện tập & kiểm tra">` 
   + `<optgroup label="Unit 6 · A visit to a school">` + ["v6","p6","g6","wf6","r6","w6","l6","t6"].filter(id => SETS[id]).map(id => `<option value="${id}">${SETS[id].icon} ${esc(SETS[id].title)}</option>`).join("") + `</optgroup>`
   + Object.keys(window.E7_BH || {}).map(n => `<optgroup label="📚 Luyện tập Unit ${n}: ${esc(E7_BH[n].title)}">` + ["p","g","r"].map(k => "bh" + n + k).filter(id => SETS[id]).map(id => `<option value="${id}">${SETS[id].icon} ${esc(SETS[id].title)}</option>`).join("") + `</optgroup>`).join("")
   + `<optgroup label="📒 Ôn tập cuối học kì I">` + ["hk1a","hk1b"].filter(id => SETS[id]).map(id => `<option value="${id}">${SETS[id].icon} ${esc(SETS[id].title)}</option>`).join("") + `</optgroup>`
-  + Object.keys(window.E7_NC || {}).map(n => `<optgroup label="🚀 Nâng cao · Unit ${n}: ${esc(E7_NC[n].title)}">` + ["a","b","c","d"].map(k => "nc" + n + k).filter(id => SETS[id]).map(id => `<option value="${id}">${SETS[id].icon} ${esc(SETS[id].title)}</option>`).join("") + `</optgroup>`).join("");
+  + Object.keys(window.E7_NC || {}).map(n => `<optgroup label="🚀 Nâng cao · Unit ${n}: ${esc(E7_NC[n].title)}">` + ["a","b","c","d","e"].map(k => "nc" + n + k).filter(id => SETS[id]).map(id => `<option value="${id}">${SETS[id].icon} ${esc(SETS[id].title)}</option>`).join("") + `</optgroup>`).join("");
 $("aCls").innerHTML = E7Student.CLASSES.map(c => `<label><input type="checkbox" value="${c}"> ${c}</label>`).join("");
 { const d = new Date(Date.now() + 3*864e5); d.setHours(21, 0, 0, 0); $("aDue").value = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T21:00`; }
 async function teach(action, params){
@@ -309,6 +319,50 @@ function paintProgress(stu, subs){
   $("pgAtt").innerHTML = att.slice(0, 14).map((a, i) => `<li data-i="${i}" style="cursor:pointer">${a[1]}</li>`).join("") || `<li class="muted">Không có em nào cần chú ý 👏</li>`;
   $("pgAtt").querySelectorAll("li[data-i]").forEach(li => li.onclick = () => detail(att[+li.dataset.i][2]));
 }
+
+/* ---------- xem toàn bộ bài làm của học sinh ---------- */
+const PAPERS = {}; let PI = 0;
+function paperBtn(s){ const i = PI++; PAPERS[i] = s; return `<button class="btn sm ghost pbtn" data-p="${i}" title="Xem toàn bộ bài làm">📄 Xem bài</button>`; }
+function bindPaper(root){ root.querySelectorAll(".pbtn").forEach(b => b.onclick = e => { e.stopPropagation(); viewPaper(PAPERS[+b.dataset.p]); }); }
+const safeTags = h => esc(h).replace(/&lt;(\/?(u|b|i|sup))&gt;/g, "<$1>");
+function demoPaper(s){
+  const S = Object.values(window.E7_SETS || {}).find(x => norm(x.title) === norm(E7Prog.baseTitle(s.set))) || E7_SETS.g1; if (!S) return null;
+  const r = (i => () => ((i = (i * 9301 + 49297) % 233280) / 233280))(String(s.time).length * 77 + (+s.mark || 3)); let n = 0;
+  const qs = []; S.sections.forEach((sec, si) => sec.items.forEach(q => { n++; const ok = r() < (+s.mark || 5) / 10;
+    if (q.t === "mc") { const a = ok ? q.a : (q.a + 1 + Math.floor(r() * (q.o.length - 1))) % q.o.length; qs.push({ n, s: si, t: "mc", q: q.q, o: q.o, a, y: "ABCD"[a] + ". " + q.o[a], r: "ABCD"[q.a] + ". " + q.o[q.a], ok: a === q.a ? 1 : 0, e: q.e }); }
+    else if (q.t === "sel") { const a = ok ? q.a : (q.a + 1) % sec.choices.length; qs.push({ n, s: si, t: "sel", q: q.q, a, y: sec.choices[a], r: sec.choices[q.a], ok: ok ? 1 : 0, e: q.e }); }
+    else { const right = [].concat(q.a)[0], y = ok ? right : r() < .3 ? "(bỏ trống)" : String(right).split(" ").reverse().join(" "); qs.push({ n, s: si, t: q.t, q: q.t === "order" ? "Sắp xếp thành câu đúng" : q.q, y, r: right, ok: ok ? 1 : 0, e: q.e }); } }));
+  return { v: 1, title: S.title, mark: s.mark, ok: qs.filter(q => q.ok).length, n: qs.length, used: s.used, secs: S.sections.map(x => ({ p: x.part || "", i: x.inst, ps: x.passage || "", au: x.audio || (x.tts ? "tts" : ""), ch: x.choices || null })), qs };
+}
+async function viewPaper(s){
+  let m = $("paperM"); if (!m) { m = document.createElement("div"); m.id = "paperM"; m.className = "modal"; m.innerHTML = `<div class="card" style="max-width:900px;width:100%;position:relative;margin:auto"><button class="iconbtn" style="position:absolute;right:12px;top:12px" id="pmX">✕</button><div id="pmB"></div></div>`; document.body.appendChild(m);
+    m.querySelector("#pmX").onclick = () => m.classList.add("hidden"); m.onclick = e => { if (e.target === m) m.classList.add("hidden"); }; }
+  m.classList.remove("hidden"); m.style.zIndex = 90; const B = m.querySelector("#pmB"); B.innerHTML = `<p>⏳ Đang tải bài làm…</p>`;
+  let P = null;
+  if (DEMO) P = demoPaper(s);
+  else if (s.rid) { try { const j = await (await fetch(URL + "?" + new URLSearchParams({ action: "paper", key: KEY, rid: s.rid, t: Date.now() }))).json(); if (j.data) P = JSON.parse(j.data); else if (j.error) { B.innerHTML = `<p>⚠️ ${esc(j.error === "wrong_key" ? "Sai mật khẩu." : j.error)}</p>`; return; } } catch(e) { B.innerHTML = `<p>⚠️ Không tải được bài làm. Cô thử lại sau nhé.</p>`; return; } }
+  if (!P) { B.innerHTML = `<h3>📄 ${esc(s.set)}</h3><p class="muted">Bài này nộp trước khi hệ thống lưu chi tiết (từ ngày 8/12/2026) nên chỉ có tổng điểm: <b>${s.mark}</b> (${s.ok ?? "?"}/${s.n ?? "?"} câu).${s.wrong ? "<br>Câu sai: " + esc(s.wrong) : ""}</p>`; return; }
+  let F = "all";
+  const paint = () => {
+    const rows = P.qs.filter(q => F === "all" || (F === "wrong" && !q.ok) || (F === "blank" && /bỏ trống/.test(q.y)));
+    let lastS = -1, h = "";
+    rows.forEach(q => { const sec = P.secs[q.s] || {};
+      if (q.s !== lastS) { lastS = q.s; h += `<div class="pp-sec"><b>${esc(sec.p ? sec.p + " · " : "")}</b>${safeTags(sec.i)}${sec.au ? ` <span class="pill">🎧 ${sec.au === "tts" ? "nghe giọng máy" : "audio"}</span>` : ""}${sec.ps ? `<details><summary>📄 Đoạn văn / bảng</summary><div class="pp-ps">${safeTags(sec.ps)}</div></details>` : ""}</div>`; }
+      h += `<div class="pp-q ${q.ok ? "ok" : "no"}"><div class="pp-h"><span class="pp-n">${q.n}</span><span>${q.ok ? "✅" : /bỏ trống/.test(q.y) ? "⬜" : "❌"}</span><div class="pp-t">${safeTags(q.q) || "<i>Chọn đáp án</i>"}</div></div>`;
+      if (q.t === "mc" && q.o) h += `<div class="pp-o">${q.o.map((o, i) => { const right = "ABCD"[i] + ". " + o === q.r || q.r.startsWith("ABCD"[i] + ". "), pick = q.a === i; return `<span class="${right ? "r" : ""} ${pick && !right ? "w" : ""} ${pick ? "pk" : ""}"><b>${"ABCD"[i]}.</b> ${safeTags(o)}${pick ? " 👈" : ""}</span>`; }).join("")}</div>`;
+      else h += `<div class="pp-a"><span class="${q.ok ? "r" : "w"}">Em trả lời: <b>${safeTags(q.y)}</b></span>${q.ok ? "" : `<span class="r">Đáp án: <b>${safeTags(q.r)}</b></span>`}</div>`;
+      if (q.e && !q.ok) h += `<div class="pp-e">💡 ${safeTags(q.e)}</div>`;
+      h += `</div>`; });
+    const wrongN = P.qs.filter(q => !q.ok).length, blankN = P.qs.filter(q => /bỏ trống/.test(q.y)).length;
+    B.innerHTML = `<div class="kicker">${esc(shortName(s.name))} · ${clsTag(s.cls || "")} · nộp ${fmtDT(s.time)}${s.try ? " · lần " + s.try : ""}</div><h2 style="margin:4px 0">📄 ${esc(P.title || s.set)}${P.retry ? " (làm lại câu sai)" : ""}</h2>
+      <div class="pp-sum"><span class="sc ${scC(+P.mark)}" style="font:800 30px 'Baloo 2'">${P.mark}</span><span>✅ ${P.ok}/${P.n} câu đúng</span><span>❌ ${wrongN - blankN} sai</span><span>⬜ ${blankN} bỏ trống</span>${P.used != null ? `<span>⏱ ${dur(P.used)}</span>` : ""}
+      <span style="margin-left:auto;display:flex;gap:6px"><button class="btn sm ${F === "all" ? "" : "ghost"}" data-f="all">Tất cả</button><button class="btn sm ${F === "wrong" ? "" : "ghost"}" data-f="wrong">Chỉ câu sai</button><button class="btn sm ${F === "blank" ? "" : "ghost"}" data-f="blank">Bỏ trống</button><button class="btn sm ghost" id="ppPrint">🖨️ In</button></span></div>
+      <div class="pp">${h || `<p class="muted">Không có câu nào ở mục này 👏</p>`}</div>`;
+    B.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { F = b.dataset.f; paint(); });
+    B.querySelector("#ppPrint").onclick = () => { const w = window.open("", "_blank"); w.document.write(`<html><head><meta charset="utf-8"><title>${esc(shortName(s.name))} – ${esc(P.title)}</title><style>body{font-family:Arial,sans-serif;font-size:13px;margin:24px}.pp-q{border-bottom:1px solid #ddd;padding:6px 0}.r{color:#0a7a45}.w{color:#c0392b}.pp-o span{display:inline-block;margin-right:14px}.pp-e{color:#666;font-size:12px}.pp-sec{background:#f4f4f4;padding:6px;margin-top:10px}details{display:none}button{display:none}</style></head><body>${B.innerHTML}</body></html>`); w.document.close(); w.print(); };
+  };
+  paint();
+}
 function paintStu(){
   const q = norm($("q").value);
   const list = STU.filter(x => inCls(x.cls) && (!q || norm(x.name).includes(q))).sort((a,b) => { const k = SORT.k, va = a[k], vb = b[k];
@@ -341,10 +395,10 @@ function detail(x){
       <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:6px"><div id="ntS" class="ck"></div><button class="btn sm" id="ntGo">💾 Lưu nhận xét</button></div>
       <div id="ntH">${NOTES.filter(n => norm(n.name) === norm(x.name)).slice().reverse().map(n => `<div class="nh">${esc(n.text)}<br><small class="muted">${fmtDT(n.time)}</small></div>`).join("")}</div></div>
     <h3>📝 Điểm tốt nhất từng bài</h3><div class="tblwrap" style="max-height:none"><table><tr><th>Bài</th><th>Điểm cao nhất</th></tr>${Object.entries(x.sets).map(([s,m]) => `<tr><td>${esc(s)}</td><td class="sc ${scC(m)}">${m}</td></tr>`).join("") || `<tr><td colspan="2" class="muted">Chưa làm bài nào</td></tr>`}</table></div>
-    <h3>📮 Các lần nộp bài</h3><div class="tblwrap" style="max-height:300px"><table><tr><th>Thời gian</th><th>Bài</th><th>Lần</th><th>Đúng</th><th>Điểm</th><th>Làm trong</th></tr>${subs.map(s => `<tr><td>${fmtDT(s.time)}</td><td>${esc(s.set)}</td><td>${s.try}</td><td>${s.ok!=null&&s.n?s.ok+"/"+s.n:"–"}</td><td class="sc ${scC(+s.mark)}">${s.mark}</td><td>${s.used!=null?dur(s.used):"–"}</td></tr>`).join("") || `<tr><td colspan="6" class="muted">–</td></tr>`}</table></div>
+    <h3>📮 Các lần nộp bài</h3><div class="tblwrap" style="max-height:300px"><table><tr><th>Thời gian</th><th>Bài</th><th>Lần</th><th>Đúng</th><th>Điểm</th><th>Làm trong</th><th>Bài làm</th></tr>${subs.map(s => `<tr><td>${fmtDT(s.time)}</td><td>${esc(s.set)}</td><td>${s.try}</td><td>${s.ok!=null&&s.n?s.ok+"/"+s.n:"–"}</td><td class="sc ${scC(+s.mark)}">${s.mark}</td><td>${s.used!=null?dur(s.used):"–"}</td><td>${paperBtn(s)}</td></tr>`).join("") || `<tr><td colspan="7" class="muted">–</td></tr>`}</table></div>
     <h3>🎮 Trò chơi</h3><div class="tblwrap" style="max-height:240px"><table><tr><th>Thời gian</th><th>Trò chơi</th><th>Kết quả</th></tr>${games.map(g => `<tr><td>${fmtDT(g.time)}</td><td>${esc(g.game)}</td><td>${esc(g.result||g.score)}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">–</td></tr>`}</table></div>
     <p class="muted" style="font-size:13px">📚 Từ đã ôn: ${[...x.words].map(esc).join(", ") || "–"}</p>`;
-  $("modal").classList.remove("hidden");
+  $("modal").classList.remove("hidden"); bindPaper($("modal"));
   const cw = E7Prog.weak(E7Prog.cats(x.subs)), sug = [x.trend >= .5 ? "Em tiến bộ rõ rệt, cô khen em! 👏" : x.trend <= -.5 ? "Mấy bài gần đây điểm giảm, em xem lại các câu sai nhé." : "", cw[0] ? `Em cần luyện thêm phần ${cw[0].name}: ${cw[0].tip}.` : "Các kỹ năng của em đều tốt, tiếp tục phát huy nhé!", x.asLate ? `Em còn ${x.asLate} bài quá hạn, nhớ làm bù nhé.` : "", x.st.cur >= 3 ? `Giữ vững chuỗi ${x.st.cur} ngày học nhé! 🔥` : ""].filter(Boolean);
   $("ntS").innerHTML = sug.map((t, i) => `<label data-s="${i}">➕ ${esc(t.length > 38 ? t.slice(0, 38) + "…" : t)}</label>`).join("");
   $("ntS").querySelectorAll("label").forEach(l => l.onclick = () => { const v = $("ntT").value.trim(); $("ntT").value = (v ? v + " " : "") + sug[+l.dataset.s]; });

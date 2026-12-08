@@ -9,16 +9,17 @@ const TEACHER_KEY = 'doi-mat-khau-nay';
 
 const ONLINE_MINUTES = 3;   // coi là "đang online" nếu hoạt động trong 3 phút gần nhất
 const SHEETS = {
-  sub:    ['Thời gian nộp', 'Học sinh', 'Bài học', 'Phần', 'Số câu đúng', 'Tổng số câu', 'Điểm (/10)', 'Thời gian làm (giây)', 'Lần làm thứ', 'Hết giờ tự nộp', 'Bỏ trống', 'Nhóm từ sai', 'Nhóm từ đã làm', 'Mã câu đã làm', 'Ngôn ngữ', 'Thiết bị', 'Phiên'],
+  sub:    ['Thời gian nộp', 'Học sinh', 'Bài học', 'Phần', 'Số câu đúng', 'Tổng số câu', 'Điểm (/10)', 'Thời gian làm (giây)', 'Lần làm thứ', 'Hết giờ tự nộp', 'Bỏ trống', 'Nhóm từ sai', 'Nhóm từ đã làm', 'Mã câu đã làm', 'Ngôn ngữ', 'Thiết bị', 'Phiên', 'Mã bài làm'],
   review: ['Thời gian', 'Học sinh', 'Bài học', 'Nhóm từ (thẻ ghi nhớ)', 'Phiên'],
   visit:  ['Thời gian', 'Học sinh', 'Trang', 'Thiết bị', 'Ngôn ngữ', 'Phiên'],
   online: ['Phiên', 'Học sinh', 'Trạng thái', 'Bài học', 'Lần cuối', 'Vào lúc', 'Thiết bị'],
   game:   ['Thời gian', 'Học sinh', 'Bài học', 'Trò chơi', 'Kết quả', 'Điểm / thành tích', 'Nhóm từ đã ôn', 'Thiết bị', 'Phiên'],
   assign: ['Mã', 'Ngày giao', 'Lớp', 'Mã bài', 'Tên bài', 'Hạn nộp', 'Ghi chú', 'Giáo viên', 'Trạng thái'],
   note:   ['Thời gian', 'Học sinh', 'Lớp', 'Nhận xét'],
-  garden: ['Học sinh', 'Lớp', 'Dữ liệu khu vườn', 'Cập nhật']
+  garden: ['Học sinh', 'Lớp', 'Dữ liệu khu vườn', 'Cập nhật'],
+  paper:  ['Mã bài làm', 'Thời gian nộp', 'Học sinh', 'Phần', 'Chi tiết bài làm (JSON)']
 };
-const NAMES = { sub: 'Bài nộp', review: 'Ôn tập', visit: 'Truy cập', online: 'Online', game: 'Trò chơi', assign: 'Giao bài', note: 'Nhận xét', garden: 'Vườn' };
+const NAMES = { sub: 'Bài nộp', review: 'Ôn tập', visit: 'Truy cập', online: 'Online', game: 'Trò chơi', assign: 'Giao bài', note: 'Nhận xét', garden: 'Vườn', paper: 'Chi tiết bài làm' };
 
 function sheet_(key) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -56,7 +57,9 @@ function doPost(e) {
       if (n > 0) sh.getRange(2, 2, n, 2).getValues().forEach(r => { if (norm_(r[0]) === key && r[1] === lesson) attempt++; });
       const w = d.when ? new Date(d.when) : null, when = w && !isNaN(w) && now - w < 30 * 864e5 && w <= now ? w : now;
       sh.appendRow([when, name, lesson, clip_(d.set, 80), +d.ok || 0, +d.n || 0, +d.mark || 0, +d.used || 0, attempt, d.timeUp ? 'Có' : '', +d.blank || 0,
-        arr_(d.wrong).join('; '), arr_(d.pairs).join('; '), clip_(arr_(d.qids).join(','), 4000), clip_(d.lang, 4), clip_(d.device, 60), clip_(d.sid, 20)]);
+        arr_(d.wrong).join('; '), arr_(d.pairs).join('; '), clip_(arr_(d.qids).join(','), 4000), clip_(d.lang, 4), clip_(d.device, 60), clip_(d.sid, 20), clip_(d.rid, 40)]);
+      if (sh.getRange(1, 18).getValue() === '') sh.getRange(1, 18).setValue('Mã bài làm').setFontWeight('bold').setBackground('#FFDCDC');
+      if (d.rid && d.detail) sheet_('paper').appendRow([clip_(d.rid, 40), when, name, clip_(d.set, 80), clip_(typeof d.detail === 'string' ? d.detail : JSON.stringify(d.detail), 48000)]);
       upsertOnline_(d, name, now);
     } else if (d.type === 'game') {
       sheet_('game').appendRow([now, name, clip_(d.lesson, 80), clip_(d.game, 40), clip_(d.result, 160), d.score == null ? '' : +d.score || 0, arr_(d.pairs).join('; '), clip_(d.device, 60), clip_(d.sid, 20)]);
@@ -103,6 +106,9 @@ function doGet(e) {
     return out_(JSON.stringify({ data }), true); }
   if (p.key !== TEACHER_KEY) return out_(JSON.stringify({ error: 'wrong_key' }), true);
   if (p.action === 'assign_add' || p.action === 'assign_del' || p.action === 'note_set') return e7teach_(p);
+  if (p.action === 'paper') { const sh = sheet_('paper'), n = sh.getLastRow() - 1; let data = '';
+    if (n > 0 && p.rid) { const f = sh.getRange(2, 1, n, 1).createTextFinder(String(p.rid)).matchEntireCell(true).findNext(); if (f) data = String(sh.getRange(f.getRow(), 5).getValue()); }
+    return out_(JSON.stringify({ data }), true); }
   // scope=e7 → chỉ dữ liệu English 7; mặc định → chỉ dữ liệu IELTS
   const E7 = p.scope === 'e7', keep = l => (String(l || '').indexOf('English 7') === 0) === E7;
   const now = new Date();
@@ -111,7 +117,7 @@ function doGet(e) {
   const stu = nm => { const k = norm_(nm); return students[k] = students[k] || { name: nm, attempts: 0, best: null, last: null, lastSubmit: null, lastSeen: null, firstSeen: null, visits: 0, pairs: {}, qids: {}, reviewed: 0, totalTime: 0, games: 0 }; };
   const seen = (s, t) => { t = new Date(t); if (!s.lastSeen || t > s.lastSeen) s.lastSeen = t; if (!s.firstSeen || t < s.firstSeen) s.firstSeen = t; };
 
-  const subs = rows('sub').filter(r => keep(r[2])).map(r => ({ time: r[0], name: r[1], lesson: r[2], set: r[3], ok: r[4], n: r[5], mark: r[6], used: r[7], attempt: r[8], timeUp: r[9], blank: r[10], wrong: r[11], pairs: r[12], qids: r[13], lang: r[14], device: r[15] }));
+  const subs = rows('sub').filter(r => keep(r[2])).map(r => ({ time: r[0], name: r[1], lesson: r[2], set: r[3], ok: r[4], n: r[5], mark: r[6], used: r[7], attempt: r[8], timeUp: r[9], blank: r[10], wrong: r[11], pairs: r[12], qids: r[13], lang: r[14], device: r[15], rid: r[17] || '' }));
   subs.forEach(s => {
     if (!s.name || s.name === '(chưa nhập tên)') return;
     const x = stu(s.name); x.attempts++; x.totalTime += +s.used || 0;
