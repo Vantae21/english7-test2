@@ -52,6 +52,9 @@ tr.click{cursor:pointer}
 .modal .card{max-width:860px;width:100%;position:relative}
 .modal .x{position:absolute;right:12px;top:12px}
 .gwrap{border:3px solid #3E2C23;border-radius:20px;overflow:hidden;margin:10px 0}
+.gcvT{width:100%;height:min(56vh,440px);display:block;touch-action:none;cursor:grab;background:#BFE3A5}
+.gbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:8px 12px;background:#FFF8E7;border-top:2px dashed #E7D3B0;font-size:13.5px}
+.gbar .gz{display:flex;gap:4px}.gbar .gz button{border:2px solid #3E2C23;background:#fff;border-radius:10px;padding:2px 9px;font-weight:800;cursor:pointer}
 .mini{width:70px;border-radius:8px;overflow:hidden;border:1.5px solid #3E2C23;display:inline-block;vertical-align:middle}
 .demo{background:#FFF3CF;border:2px dashed #E8B84A;border-radius:14px;padding:8px 12px;font-size:14px;margin-top:8px}
 .pp-sum{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#F6F0E2;border-radius:16px;padding:10px 14px;margin:8px 0 12px;font-weight:700}
@@ -154,6 +157,7 @@ tr.click{cursor:pointer}
 <script src="assets/config.js"></script>
 <script src="assets/student.js"></script>
 <script src="assets/garden.js"></script>
+<script src="assets/garden2.js"></script>
 <script src="assets/board.js"></script>
 <script src="unit5/data/vocab.js"></script>
 <script src="unit5/data/sets-practice.js"></script>
@@ -374,7 +378,7 @@ function paintStu(){
     <td class="sc ${scC(x.lastMark)}">${x.lastMark ?? "–"} <small class="muted">${esc(x.lastSet||"")}</small></td><td>${fmtDT(x.lastSubmit)}</td><td>${x.games}</td><td>${x.nDays}</td>
     <td>${x.asTotal ? `<b class="sc ${x.asDone === x.asTotal ? "hi" : x.asLate ? "lo" : "mid"}">${x.asDone}/${x.asTotal}</b>${x.asLate ? ` <small class="sc lo">${x.asLate} quá hạn</small>` : ""}` : "–"}</td>
     <td>${x.trend == null ? "–" : `<span class="tg ${x.trend >= .3 ? "up" : x.trend <= -.3 ? "dn" : ""}">${x.trend >= .3 ? "↗ +" + x.trend : x.trend <= -.3 ? "↘ " + x.trend : "→ " + x.trend}</span>`}</td><td>${x.streak ? "🔥 " + x.streak : "–"}</td>
-    <td><span class="mini">${E7Garden.svg(x.points, x.name, "t"+i)}</span> ${x.level.icon} ${x.points}</td><td>${x.lastSeen ? ago(x.lastSeen) : "–"}</td></tr>`).join("") || `<tr><td colspan="14" class="muted">Chưa có học sinh.</td></tr>`;
+    <td>${x.level.icon} ${x.points} <small class="muted">· cấp ${x.level.i}</small></td><td>${x.lastSeen ? ago(x.lastSeen) : "–"}</td></tr>`).join("") || `<tr><td colspan="14" class="muted">Chưa có học sinh.</td></tr>`;
   $("stu").querySelectorAll("tr.click").forEach(tr => tr.onclick = () => detail(STU[+tr.dataset.i]));
 }
 $("stu").querySelectorAll("th").forEach(th => th.onclick = () => { const k = th.dataset.k; SORT = { k, dir: SORT.k === k ? -SORT.dir : (k === "name" || k === "cls" ? 1 : -1) }; paintStu(); });
@@ -384,7 +388,7 @@ function detail(x){
   const L = x.level;
   $("mbody").innerHTML = `<h2 style="margin:0 0 4px">${esc(shortName(x.name))} ${clsTag(x.cls)}</h2>
     <p class="muted" style="margin:0">${L.icon} Cấp ${L.i}: ${L.name} · ${x.points} điểm vườn${L.next?` · còn ${L.next-x.points} điểm để lên cấp`:""}</p>
-    <div class="gwrap">${E7Garden.svg(x.points, x.name, "det")}</div>
+    <div class="gwrap"><canvas class="gcvT" id="gcvT"></canvas><div class="gbar"><span id="gNote">⏳ Đang tải khu vườn em tự trang trí…</span><span class="gz"><button id="gzI" title="Phóng to">＋</button><button id="gzO" title="Thu nhỏ">－</button><button id="gzH" title="Về giữa vườn">🏠</button></span></div></div>
     <div class="kpis"><div class="kpi"><b>${x.wordCount}/50</b><small>📚 từ đã ôn</small></div><div class="kpi"><b>${x.att}</b><small>📝 lần làm bài</small></div><div class="kpi"><b>${x.best ?? "–"}</b><small>🏆 điểm cao nhất</small></div><div class="kpi"><b>${x.games}</b><small>🎮 lượt chơi</small></div><div class="kpi"><b>${x.nDays}</b><small>📅 ngày học</small></div></div>
     <div class="dt2"><div><h3>📈 Điểm qua các lần nộp ${x.trend == null ? "" : `<span class="tg ${x.trend >= .3 ? "up" : x.trend <= -.3 ? "dn" : ""}" style="font-size:15px">(${x.trend >= .3 ? "↗ tiến bộ +" + x.trend : x.trend <= -.3 ? "↘ giảm " + x.trend : "→ ổn định"})</span>`}</h3>${E7Prog.line([{ data: x.subs.map(s => ({ t: s.time, v: +s.mark || 0, label: E7Prog.baseTitle(s.set) })), color: "#7C5CFF", name: "Điểm từng bài" }, { data: E7Prog.daily(x.subs), color: "#F2B33D", name: "TB theo ngày", noDots: true, dash: "5 5", w: 2 }])}</div>
       <div><h3>🎯 Kỹ năng</h3>${E7Prog.bars(E7Prog.cats(x.subs))}${(w => w.length ? `<p style="font-size:14px"><b>💡 Cần cải thiện:</b><br>${w.slice(0,3).map(v => `${v.icon} <b>${v.name}</b> (${v.avg}): ${v.tip}.`).join("<br>")}</p>` : "")(E7Prog.weak(E7Prog.cats(x.subs)))}</div></div>
@@ -398,13 +402,38 @@ function detail(x){
     <h3>📮 Các lần nộp bài</h3><div class="tblwrap" style="max-height:300px"><table><tr><th>Thời gian</th><th>Bài</th><th>Lần</th><th>Đúng</th><th>Điểm</th><th>Làm trong</th><th>Bài làm</th></tr>${subs.map(s => `<tr><td>${fmtDT(s.time)}</td><td>${esc(s.set)}</td><td>${s.try}</td><td>${s.ok!=null&&s.n?s.ok+"/"+s.n:"–"}</td><td class="sc ${scC(+s.mark)}">${s.mark}</td><td>${s.used!=null?dur(s.used):"–"}</td><td>${paperBtn(s)}</td></tr>`).join("") || `<tr><td colspan="7" class="muted">–</td></tr>`}</table></div>
     <h3>🎮 Trò chơi</h3><div class="tblwrap" style="max-height:240px"><table><tr><th>Thời gian</th><th>Trò chơi</th><th>Kết quả</th></tr>${games.map(g => `<tr><td>${fmtDT(g.time)}</td><td>${esc(g.game)}</td><td>${esc(g.result||g.score)}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">–</td></tr>`}</table></div>
     <p class="muted" style="font-size:13px">📚 Từ đã ôn: ${[...x.words].map(esc).join(", ") || "–"}</p>`;
-  $("modal").classList.remove("hidden"); bindPaper($("modal"));
+  $("modal").classList.remove("hidden"); bindPaper($("modal")); showGarden(x);
   const cw = E7Prog.weak(E7Prog.cats(x.subs)), sug = [x.trend >= .5 ? "Em tiến bộ rõ rệt, cô khen em! 👏" : x.trend <= -.5 ? "Mấy bài gần đây điểm giảm, em xem lại các câu sai nhé." : "", cw[0] ? `Em cần luyện thêm phần ${cw[0].name}: ${cw[0].tip}.` : "Các kỹ năng của em đều tốt, tiếp tục phát huy nhé!", x.asLate ? `Em còn ${x.asLate} bài quá hạn, nhớ làm bù nhé.` : "", x.st.cur >= 3 ? `Giữ vững chuỗi ${x.st.cur} ngày học nhé! 🔥` : ""].filter(Boolean);
   $("ntS").innerHTML = sug.map((t, i) => `<label data-s="${i}">➕ ${esc(t.length > 38 ? t.slice(0, 38) + "…" : t)}</label>`).join("");
   $("ntS").querySelectorAll("label").forEach(l => l.onclick = () => { const v = $("ntT").value.trim(); $("ntT").value = (v ? v + " " : "") + sug[+l.dataset.s]; });
   $("ntGo").onclick = async () => { const text = $("ntT").value.trim(); if (!text) return; $("ntGo").disabled = true;
     try { const r = await teach("note_set", { name: x.name, cls: x.cls, text }); if (r.error) toast("Không lưu được: " + r.error); else { const n = { time: new Date(), name: x.name, cls: x.cls, text }; NOTES.push(n); if (!DEMO) (RAW.notes = RAW.notes || []); $("ntH").innerHTML = `<div class="nh">${esc(text)}<br><small class="muted">vừa xong</small></div>` + $("ntH").innerHTML; $("ntT").value = ""; toast("💾 Đã lưu nhận xét"); } } catch(e) { toast("Không kết nối được"); }
     $("ntGo").disabled = false; };
+}
+/* khu vườn THẬT của học sinh (bố cục em tự trang trí, lưu ở trang tính "Vườn") */
+async function gardenLayout(name){
+  let loc = null; try { loc = JSON.parse(localStorage.getItem("e7g2_" + norm(name)) || "null"); } catch(e){}
+  if (DEMO || !URL) return loc || demoLayout(name);
+  try { const r = await fetch(URL + "?action=garden_get&name=" + encodeURIComponent(name) + "&t=" + Date.now()); const j = await r.json(); const srv = j && j.data ? JSON.parse(j.data) : null;
+    if (srv && (!loc || (srv.t || 0) >= (loc.t || 0))) return srv; } catch(e){}
+  return loc;
+}
+function demoLayout(name){ // chỉ dùng cho ?demo
+  let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const R = () => ((h = (h * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const L = E7Garden2.emptyLayout(), ids = ["oak","cherry","rose","tulips","sunflower","lantern","birdbath","hydrangea","cat","duck","maple","bonsai"], used = {};
+  L.it.forEach(it => used[it[1] + "," + it[2]] = 1);
+  for (let i = 0; i < 12; i++) { const c = 10 + Math.floor(R() * 10), r = 9 + Math.floor(R() * 6), k = c + "," + r; if (used[k] || used[(c+1) + "," + r]) continue; used[k] = 1; L.it.push([ids[i % ids.length], c, r, R() < .5 ? 1 : 0]); }
+  if (R() < .6) L.z.push(1); L.cl = E7Garden2.DEBRIS.filter(d => d.z === 0 && R() < .7).map(d => d.i); return L;
+}
+async function showGarden(x){
+  const cv = $("gcvT"); if (!cv || !window.E7Garden2) return;
+  const v = E7Garden2.create(cv, { readonly: true, on: (t, d) => { if (t === "toast" && d) toast(d); } }); v.setPoints(x.points);
+  $("gzI").onclick = () => v.zoom(1.2); $("gzO").onclick = () => v.zoom(1 / 1.2); $("gzH").onclick = () => v.focus(0);
+  const l = await gardenLayout(x.name); if (!cv.isConnected) return;
+  if (l) { v.setLayout(l); v.setPoints(x.points);
+    const n = (l.it || []).length, zs = (l.z || [0]).length, left = (l.z || [0]).reduce((a, z) => a + v.debrisLeft(z), 0);
+    $("gNote").innerHTML = `🌳 <b>${n}</b> món trang trí · 🗺️ <b>${zs}</b>/${E7Garden2.ZONES.length} vùng đất · 🪙 <b>${v.coins()}</b> xu còn lại${left ? ` · 🧹 còn ${left} đống rác chưa dọn` : " · ✨ đã dọn sạch rác"}${l.t ? ` · <span class="muted">cập nhật ${ago(new Date(l.t))}</span>` : ""}`;
+  } else $("gNote").innerHTML = `🌱 Em chưa trang trí hoặc chưa lưu khu vườn lên máy chủ – đây là vườn mặc định ở cấp hiện tại.`;
 }
 $("mx").onclick = () => $("modal").classList.add("hidden");
 $("modal").onclick = e => { if (e.target.id === "modal") $("modal").classList.add("hidden"); };
