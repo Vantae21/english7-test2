@@ -79,6 +79,7 @@ h2{font-size:28px;margin:34px 0 10px}
 .row .visit{border:2px solid #3E2C23;background:#fff;border-radius:999px;padding:4px 10px;font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap}
 @media (max-width:760px){.g2row{grid-template-columns:1fr}.editbtn{font-size:14px;padding:9px 12px}.selbar,.placebar{max-width:calc(100% - 20px);bottom:70px}}
 @media (max-width:600px){.chips{grid-template-columns:1fr 1fr}.row .mini{width:64px}.podium{gap:6px}.pd b{font-size:13px}}
+.mini.lvi{display:flex;align-items:center;justify-content:center;font-size:26px;background:#E9F5DA}
 </style>
 </head>
 <body>
@@ -97,6 +98,7 @@ h2{font-size:28px;margin:34px 0 10px}
     <button class="btn mint" id="see" style="margin-top:12px">🌱 Xem khu vườn của em</button>
   </div>
 
+  <div id="rmd" style="max-width:760px;margin:0 0 16px"></div>
   <div id="mine" class="hidden">
     <div class="gtop"><div class="lvbadge" id="lvIcon">🌱</div><div class="lvl" id="lvName"></div>
       <div class="xp"><div class="xpbar"><i id="xpBar"></i></div><small id="xpTxt"></small></div></div>
@@ -141,6 +143,7 @@ h2{font-size:28px;margin:34px 0 10px}
 <script src="assets/garden.js"></script>
 <script src="assets/garden2.js"></script>
 <script src="assets/board.js"></script>
+<script src="assets/garden-remind.js"></script>
 <script src="unit5/data/vocab.js"></script>
 <script>
 (async function(){
@@ -222,7 +225,7 @@ async function showMine(){
     if (type === "ask" && d.type === "debris") ask(`<div style="font-size:50px">🧹</div><h3>Dọn chỗ này?</h3><p>Tốn <b>🪙 ${d.cost}</b> xu. Sau khi dọn em có thể trồng cây, đặt đồ ở đây.</p>`, "🧹 Dọn ngay", () => { GV.clearDebris(d.d); });
     if (type === "ask" && d.type === "zone") ask(`<div style="font-size:50px">🗺️</div><h3>Mở rộng: ${d.z.name}</h3><p>Tốn <b>🪙 ${d.cost}</b> xu để mở vùng đất mới.</p>`, "🎉 Mở rộng", () => { GV.openZone(d.z); paintShop(); });
   } });
-  GV.setPoints(ME_PTS); GV.setLayout(await loadLayout(ME)); if (DEMO) window.__g2 = GV; paintCoins(); paintShop(); paintQuests();
+  GV.setPoints(ME_PTS); const _lay = await loadLayout(ME); GV.setLayout(_lay); E7Remind.card($("rmd"), { me: ME, all: ALL, layout: _lay, points: ME_PTS, noBtn: true }); if (DEMO) window.__g2 = GV; paintCoins(); paintShop(); paintQuests();
   $("zoneInfo").textContent = `🗺️ ${GV.getLayout().z.length}/${G2.ZONES.length} vùng đất`;
   let prev = -1; try { prev = +(localStorage.getItem("e7_lv") ?? -1); localStorage.setItem("e7_lv", L.i); } catch(e){}
   if (prev >= 0 && L.i > prev) { $("lvup").classList.remove("hidden"); $("lvup").innerHTML = `🎉 Lên cấp ${L.i + 1}!<br><small style="font-size:18px">Có đồ trang trí mới và có thể đã mở được vùng đất mới</small>`; window.SFX && SFX.play("fanfare"); setTimeout(() => $("lvup").classList.add("hidden"), 3300); }
@@ -266,8 +269,8 @@ function paint(){
   if (!list.length) { $("podium").innerHTML = ""; $("rows").innerHTML = `<div class="empty">${DATA.source==="server"||DATA.source==="demo" ? "Chưa có bạn nào trong lớp này làm bài. Em hãy là người đầu tiên! 🌱" : "Bảng xếp hạng chung sẽ hiện khi máy chủ của cô được cập nhật. Khu vườn của em vẫn lớn lên bình thường nhé!"}</div>`; return; }
   const short = n => E7Student.parse(n).name.split(" ").slice(-2).join(" ");
   const top = list.slice(0,3), ord = [top[1], top[0], top[2]], med = ["🥈","🥇","🥉"], pc = ["p2","p1","p3"];
-  $("podium").innerHTML = ord.map((x,i) => x ? `<div class="pd ${pc[i]}"><div class="m">${med[i]}</div><div class="mini">${E7Garden.svg(x.points, x.name, "pd"+i)}</div><b>${esc(short(x.name))}</b><small>${esc(x.cls)}</small><div class="v">${MET==="words"?x.wordCount:M.val(x)}</div></div>` : `<div></div>`).join("");
-  $("rows").innerHTML = list.slice(0, 60).map((x,i) => `<div class="row ${norm(x.name)===norm(ME)?"me":""}"><div class="rk">${i<3?["🥇","🥈","🥉"][i]:i+1}</div><div class="mini">${E7Garden.svg(x.points, x.name, "r"+i)}</div>
+  $("podium").innerHTML = ord.map((x,i) => x ? `<div class="pd ${pc[i]}"><div class="m">${med[i]}</div><div class="mini lvi">${x.level.icon}</div><b>${esc(short(x.name))}</b><small>${esc(x.cls)}</small><div class="v">${MET==="words"?x.wordCount:M.val(x)}</div></div>` : `<div></div>`).join("");
+  $("rows").innerHTML = list.slice(0, 60).map((x,i) => `<div class="row ${norm(x.name)===norm(ME)?"me":""}"><div class="rk">${i<3?["🥇","🥈","🥉"][i]:i+1}</div><div class="mini lvi">${x.level.icon}</div>
     <div class="nm"><b>${esc(E7Student.parse(x.name).name)}${norm(x.name)===norm(ME)?" (em)":""}</b><small>${esc(x.cls)} · ${x.level.icon} ${x.level.name}</small></div><button class="visit" data-v="${i}">👀 Thăm vườn</button><div class="v">${M.fmt(x)}</div></div>`).join("");
   $("rows").querySelectorAll("[data-v]").forEach(b => b.onclick = () => { const x = list[+b.dataset.v]; visit(x.name, x.points); });
 }

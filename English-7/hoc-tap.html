@@ -48,6 +48,7 @@ h2.sec{display:flex;align-items:baseline;gap:10px;margin:28px 0 4px;font-size:30
   <div id="app" class="hidden">
     <div class="kicker" id="kk">English 7</div><h1 id="hi">Chào em!</h1>
 
+    <div id="rmd" style="margin:0 0 16px"></div>
     <div class="card top">
       <div><div id="hm"></div><div id="lg"></div></div>
       <div><div id="masc"></div><div class="big" id="sNum">0</div><div class="sline">ngày streak</div>
@@ -75,6 +76,9 @@ h2.sec{display:flex;align-items:baseline;gap:10px;margin:28px 0 4px;font-size:30
 <script src="assets/tracker.js"></script>
 <script src="assets/student.js"></script>
 <script src="assets/board.js"></script>
+<script src="assets/garden.js"></script>
+<script src="assets/garden2.js"></script>
+<script src="assets/garden-remind.js"></script>
 <script src="unit5/data/vocab.js"></script>
 <script src="unit5/data/sets-practice.js"></script>
 <script src="unit5/data/sets-tests.js"></script>
@@ -129,8 +133,15 @@ async function go(){
   if (DEMO && !subs.length) { const r = (i => () => ((i = (i * 9301 + 49297) % 233280) / 233280))(3), n = Date.now(), T = ["a / an / some / any","much / many / a lot of / lots of","Reading 1 · Điền từ","Listening · Unit 5","Vocabulary check","Writing"];
     for (let i = 0; i < 26; i++) { const dd = Math.floor(r()*70); subs.push({ time:new Date(n - dd*864e5 - r()*3e7), name:full, set:T[Math.floor(r()*T.length)], mark:Math.round((4.5 + (70-dd)/70*3.5 + r()*2)*10)/10 }); }
     for (let i = 0; i < 4; i++) games.push({ time:new Date(n - i*864e5), name:full, game:"Arcade" }); }
+  remind(full, b);
   DATA = { subs, games, assigns: (a.assigns || []).filter(x => x.cls === ME.cls), notes: a.notes || [] };
   paint();
+}
+async function remind(full, b){
+  const all = E7Garden.stats(b.subs, b.games), k = norm(full), me = all.find(x => norm(x.name) === k);
+  let lay = null; try { lay = JSON.parse(localStorage.getItem("e7g2_" + k) || "null"); } catch(e){}
+  if (URL && !DEMO) { try { const j = await (await fetch(URL + "?action=garden_get&name=" + encodeURIComponent(full) + "&t=" + Date.now())).json(); const s = j && j.data ? JSON.parse(j.data) : null; if (s && (!lay || (s.t||0) >= (lay.t||0))) lay = s; } catch(e){} }
+  E7Remind.card($("rmd"), { me: full, all, layout: lay, points: me ? me.points : 0, compact: true });
 }
 function paint(){
   const { subs, games, assigns, notes } = DATA, now = new Date();

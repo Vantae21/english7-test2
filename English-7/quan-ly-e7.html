@@ -39,6 +39,8 @@ tr.click{cursor:pointer}
 .bar{display:inline-block;width:70px;height:8px;border-radius:99px;background:#F1E6D8;vertical-align:middle;margin-right:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mint)}
 .boards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .board{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.rw{margin-top:12px}.rwg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.rwc{border:1.5px dashed #E7D3B0;border-radius:14px;padding:8px 10px}.rwc b.c{display:block;margin-bottom:4px}.rwc div{font-size:14px;padding:3px 0;display:flex;gap:6px}.rwc div span.v{margin-left:auto;font-weight:800;color:var(--tomato-d)}
+@media (max-width:820px){.rwg{grid-template-columns:repeat(2,1fr)}}
 .board h3{margin:0 0 8px;font-size:19px}
 .board ol{margin:0;padding-left:0;list-style:none}
 .board li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1.5px dashed #F1E6D8;font-size:14px}
@@ -136,6 +138,7 @@ tr.click{cursor:pointer}
       <div class="board"><h3>💪 Chăm chỉ</h3><ol id="bDil"></ol><small class="muted">Bài × 3 + lượt chơi × 2 + ngày học × 5</small></div>
       <div class="board"><h3>🌻 Khu vườn đẹp</h3><ol id="bPts"></ol><small class="muted">Điểm khu vườn</small></div>
     </div>
+    <div class="board rw"><h3>🎁 Top 3 khu vườn nhận thưởng <small class="muted" style="font-size:13px">· xếp theo điểm vườn, mỗi lớp 3 bạn · học sinh thấy lời nhắc này ở trang chủ, Góc học tập và Khu vườn</small></h3><div id="rwTop" class="rwg"></div></div>
 
     <h2>👩‍🎓 Học sinh <small>· bấm vào một em để xem chi tiết và khu vườn</small></h2>
     <div class="toolbar"><input id="q" placeholder="🔍 Tìm tên học sinh…"><button class="btn sm ghost" id="csv">⬇️ Xuất Excel (CSV)</button></div>
@@ -256,6 +259,9 @@ function paint(){
   board("bBest", x => x.sumBest, x => x.sumBest + ` <small class="muted">(${x.nSets} bài)</small>`);
   board("bDil", x => x.diligence, x => x.diligence);
   board("bPts", x => x.points, x => x.level.icon + " " + x.points);
+  const rwC = CLS && CLS !== "?" ? [CLS] : E7Student.CLASSES;
+  $("rwTop").innerHTML = rwC.map(c => { const t = STU.filter(x => x.cls === c).sort((a,b) => b.points - a.points).slice(0,3);
+    return `<div class="rwc"><b class="c">${clsTag(c)}</b>${t.map((x,i) => `<div><span>${["🥇","🥈","🥉"][i]}</span><span>${esc(shortName(x.name))}</span><span class="v">${x.level.icon} ${x.points}</span></div>`).join("") || `<div class="muted">Chưa có học sinh</div>`}</div>`; }).join("");
   paintAssign(stu); paintProgress(stu, subs);
   paintStu();
   $("subs").querySelector("tbody").innerHTML = subs.slice().reverse().slice(0, 400).map(s => `<tr><td>${fmtDT(s.time)}</td><td><b>${esc(shortName(s.name))}</b></td><td>${clsTag(s.cls)}</td><td>${esc(s.set)}</td><td>${s.try}</td><td>${s.ok!=null&&s.n?s.ok+"/"+s.n:"–"}</td><td class="sc ${scC(+s.mark)}">${s.mark}</td><td>${s.used!=null?dur(s.used):"–"}${s.timeUp==="Có"?" ⏰":""}</td><td>${paperBtn(s)}</td></tr>`).join("") || `<tr><td colspan="9" class="muted">Chưa có bài nộp.</td></tr>`;
@@ -378,7 +384,7 @@ function paintStu(){
     <td class="sc ${scC(x.lastMark)}">${x.lastMark ?? "–"} <small class="muted">${esc(x.lastSet||"")}</small></td><td>${fmtDT(x.lastSubmit)}</td><td>${x.games}</td><td>${x.nDays}</td>
     <td>${x.asTotal ? `<b class="sc ${x.asDone === x.asTotal ? "hi" : x.asLate ? "lo" : "mid"}">${x.asDone}/${x.asTotal}</b>${x.asLate ? ` <small class="sc lo">${x.asLate} quá hạn</small>` : ""}` : "–"}</td>
     <td>${x.trend == null ? "–" : `<span class="tg ${x.trend >= .3 ? "up" : x.trend <= -.3 ? "dn" : ""}">${x.trend >= .3 ? "↗ +" + x.trend : x.trend <= -.3 ? "↘ " + x.trend : "→ " + x.trend}</span>`}</td><td>${x.streak ? "🔥 " + x.streak : "–"}</td>
-    <td>${x.level.icon} ${x.points} <small class="muted">· cấp ${x.level.i}</small></td><td>${x.lastSeen ? ago(x.lastSeen) : "–"}</td></tr>`).join("") || `<tr><td colspan="14" class="muted">Chưa có học sinh.</td></tr>`;
+    <td>${x.level.icon} ${x.points} <small class="muted">· cấp ${x.level.i + 1}</small></td><td>${x.lastSeen ? ago(x.lastSeen) : "–"}</td></tr>`).join("") || `<tr><td colspan="14" class="muted">Chưa có học sinh.</td></tr>`;
   $("stu").querySelectorAll("tr.click").forEach(tr => tr.onclick = () => detail(STU[+tr.dataset.i]));
 }
 $("stu").querySelectorAll("th").forEach(th => th.onclick = () => { const k = th.dataset.k; SORT = { k, dir: SORT.k === k ? -SORT.dir : (k === "name" || k === "cls" ? 1 : -1) }; paintStu(); });
@@ -387,7 +393,7 @@ function detail(x){
   const k = norm(x.name), subs = SUBS.filter(s => norm(s.name) === k).reverse(), games = GAMES.filter(g => norm(g.name) === k).sort((a,b)=>D(b.time)-D(a.time));
   const L = x.level;
   $("mbody").innerHTML = `<h2 style="margin:0 0 4px">${esc(shortName(x.name))} ${clsTag(x.cls)}</h2>
-    <p class="muted" style="margin:0">${L.icon} Cấp ${L.i}: ${L.name} · ${x.points} điểm vườn${L.next?` · còn ${L.next-x.points} điểm để lên cấp`:""}</p>
+    <p class="muted" style="margin:0">${L.icon} Cấp ${L.i + 1}: ${L.name} · ${x.points} điểm vườn${L.next?` · còn ${L.next-x.points} điểm để lên cấp`:""}</p>
     <div class="gwrap"><canvas class="gcvT" id="gcvT"></canvas><div class="gbar"><span id="gNote">⏳ Đang tải khu vườn em tự trang trí…</span><span class="gz"><button id="gzI" title="Phóng to">＋</button><button id="gzO" title="Thu nhỏ">－</button><button id="gzH" title="Về giữa vườn">🏠</button></span></div></div>
     <div class="kpis"><div class="kpi"><b>${x.wordCount}/50</b><small>📚 từ đã ôn</small></div><div class="kpi"><b>${x.att}</b><small>📝 lần làm bài</small></div><div class="kpi"><b>${x.best ?? "–"}</b><small>🏆 điểm cao nhất</small></div><div class="kpi"><b>${x.games}</b><small>🎮 lượt chơi</small></div><div class="kpi"><b>${x.nDays}</b><small>📅 ngày học</small></div></div>
     <div class="dt2"><div><h3>📈 Điểm qua các lần nộp ${x.trend == null ? "" : `<span class="tg ${x.trend >= .3 ? "up" : x.trend <= -.3 ? "dn" : ""}" style="font-size:15px">(${x.trend >= .3 ? "↗ tiến bộ +" + x.trend : x.trend <= -.3 ? "↘ giảm " + x.trend : "→ ổn định"})</span>`}</h3>${E7Prog.line([{ data: x.subs.map(s => ({ t: s.time, v: +s.mark || 0, label: E7Prog.baseTitle(s.set) })), color: "#7C5CFF", name: "Điểm từng bài" }, { data: E7Prog.daily(x.subs), color: "#F2B33D", name: "TB theo ngày", noDots: true, dash: "5 5", w: 2 }])}</div>

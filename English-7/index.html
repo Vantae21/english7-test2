@@ -155,6 +155,7 @@ footer.ft2{text-align:center;color:var(--muted);font-size:13.5px;padding-top:4px
       </div>
     </section>
 
+    <div id="rmd" style="margin:0 0 18px"></div>
     <div class="grid">
       <section class="c"><h3><svg class="lf" viewBox="0 0 24 24"><path d="M4 18C4 9 11 4 20 4c0 9-5 16-14 16" fill="#8DB36A"/><path d="M5 19c4-5 8-8 12-11" stroke="#3F5B3A" stroke-width="1.6" fill="none"/></svg>Tổng quan<a href="hoc-tap.html">Xem tất cả ›</a></h3>
         <div class="ov">
@@ -213,6 +214,7 @@ footer.ft2{text-align:center;color:var(--muted);font-size:13.5px;padding-top:4px
 <script src="assets/garden.js"></script>
 <script src="assets/garden2.js"></script>
 <script src="assets/board.js"></script>
+<script src="assets/garden-remind.js"></script>
 <script src="unit5/data/vocab.js"></script>
 <script src="unit5/data/sets-practice.js"></script>
 <script src="unit5/data/sets-tests.js"></script>
@@ -320,6 +322,7 @@ const AVC = ["#E07B4F","#6FA35A","#7FB3D5","#C38BD9","#F2B84B","#E5487A","#4E9C8
   if (!lay && ME && URL_ && !DEMO) { try { const j = await (await fetch(URL_ + "?action=garden_get&name=" + encodeURIComponent(ME) + "&t=" + Date.now())).json(); if (j.data) lay = JSON.parse(j.data); } catch(e){} }
   gv.setLayout(lay); setTimeout(() => { gv.fit(); gv.focus(0); gv.zoom(.75); }, 60);
   $("gTxt").textContent = `${L.icon} Cấp ${L.i + 1}: ${L.name} · 🪙 ${gv.coins()} xu để trang trí`;
+  E7Remind.card($("rmd"), { me: ME, all: ALL, layout: lay, points: pts, compact: true });
 })();
 })();
 </script>
