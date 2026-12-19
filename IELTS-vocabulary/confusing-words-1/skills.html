@@ -361,6 +361,22 @@ textarea:focus{outline:none;border-color:var(--coral)}
 .bandtbl .btip{font-weight:500;color:#5b3c42}
 .skres{text-align:center;margin-top:10px;padding-top:14px;border-top:2px dashed var(--blush)}
 .skres .medal{font-size:50px}
+.fbbox{background:#fff;border:2px solid var(--blush);border-radius:18px;padding:14px 16px;margin:12px 0;text-align:left}
+.fbbox h4{margin:0 0 8px;font-family:"Baloo 2";font-size:19px;color:var(--coral-d)}
+.errlist{list-style:none;padding:0;margin:0}
+.errlist li{border-top:1.5px dashed var(--blush);padding:8px 2px;font-size:14.5px;line-height:1.5}
+.errlist li:first-child{border-top:0}
+.errlist .bad{background:#ffe1e1;color:#b3261e;text-decoration:line-through;border-radius:6px;padding:0 4px}
+.errlist .good{background:#dff5e3;color:#1e7a34;font-weight:700;border-radius:6px;padding:0 4px}
+.errlist .ecat{display:inline-block;font-size:11.5px;font-weight:700;background:var(--cream);color:var(--muted);border-radius:99px;padding:1px 8px;margin-left:4px}
+.errlist .ectx{color:var(--muted);font-size:13px}
+.uptext{line-height:1.8;font-size:15.5px}
+mark.mfix{background:#dff5e3;color:#1e7a34;font-weight:700;border-radius:5px;padding:0 3px}
+mark.mup{background:#fff1c9;color:#8a5a00;font-weight:700;border-radius:5px;padding:0 3px}
+mark.madd{background:#e5edff;color:#2647a8;border-radius:5px;padding:0 3px}
+.legend{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.legend mark{font-size:12px}
+.uptips{margin:8px 0 0;padding-left:20px;font-size:14px}
 </style>
 </head>
 <body>
@@ -820,29 +836,129 @@ function speakSkill(){
       timerId = setInterval(() => { left--; $("gstat").textContent = t("time",{v:fmt(left)}); if (left === 10) SFX.play("tick"); if (left <= 0){ stop(); toast(LANG==="en" ? "⏰ Time's up!" : "⏰ Hết giờ nói!"); } }, 1000);
     };
     $("spPlay").onclick = () => { if (audioURL) new Audio(audioURL).play(); };
-    $("spSend").onclick = () => {
+    $("spSend").onclick = async () => {
       const v = $("spText").value.trim(); if (wordCount(v) < 25){ toast(t("spNeed")); return; }
-      stop();
+      stop(); const sb = $("spSend"); sb.disabled = true; sb.textContent = LANG==="en" ? "🔎 Checking your answer…" : "🔎 Đang kiểm tra lỗi…";
+      const lt = await ltCheck(v), errs = mergeErrs(myCheck(v), lt || []);
       const S = scoreSpeaking(v, { secs: spoken, conf, part, targets: P.targets }), u = usedTargets(v, P.targets);
+      // lỗi ngữ pháp dày → hạ band Grammatical Range & Accuracy
+      const gErr = errs.filter(e => e.grammar).length, dens = gErr / Math.max(1, S.n) * 100;
+      if (dens > 6) S.B.gr = clampB(S.B.gr - 1); else if (dens > 3) S.B.gr = clampB(S.B.gr - 0.5); else if (gErr === 0 && S.n >= 60) S.B.gr = clampB(S.B.gr + 0.5);
+      { const ps = [S.B.fc, S.B.lr, S.B.gr].concat(S.B.pr == null ? [] : [S.B.pr]); S.overall = ieltsRound(ps.reduce((a, b) => a + b, 0) / ps.length); }
+      const UP = buildUpgrade(v, errs, P);
+      const errTxt = errs.length ? errs.map((e, i) => `${i + 1}) "${e.bad}" → "${e.fix}" (${e.cat}): ${e.msg}`).join("\n") : "Không phát hiện lỗi.";
       const crit = CRIT.map(c => ({ k:c[0], en:c[1], vi:c[2], b:S.B[c[0]] }));
       const detailTxt = crit.map(c => `${c.en}: ${c.b == null ? "– (bài gõ, không chấm phát âm)" : c.b}`).join(" · ");
       const stats = `${S.n} từ${S.secs ? " · " + S.secs + " giây nói" : ""}${S.wpm ? " · " + S.wpm + " từ/phút" : ""} · ${S.link} từ nối · ${S.cx} cấu trúc câu phức · dùng ${u.length}/${P.targets.length} từ mục tiêu`;
       sendResult({ setVi:"Nói (band IELTS)", ok:u.length, n:P.targets.length, mark:S.overall, secs:[{p:"Nói", i:P.part}],
-        qs:[{ n:1, s:0, t:"speaking", q:P.q + " — Band ước lượng: " + S.overall + " (" + detailTxt + ")", y:v, r:P.model, ok:1, e:stats + ". Bản ghi do máy chuyển từ giọng nói (có thể sai vài chữ). Band là ước lượng tự động; cô chấm lại theo thang IELTS." }],
+        qs:[{ n:1, s:0, t:"speaking", q:P.q + " — Band ước lượng: " + S.overall + " (" + detailTxt + ")", y:v, r:P.model, ok:1, e:stats + ". Bản ghi do máy chuyển từ giọng nói (có thể sai vài chữ). Band là ước lượng tự động; cô chấm lại theo thang IELTS.\n\nLỖI & CÁCH SỬA (" + errs.length + "):\n" + errTxt + "\n\nBÀI NÓI NÂNG CẤP:\n" + UP.plain }],
         pairs: u.map(w => (pairOfWord(w)||{words:[w]}).words.join(" / ")), wrong: [] });
       setLast(CUR.k, "band " + S.overall);
       $("spText").disabled = true; $("spSend").remove(); const g = $("spGo"); if (g) g.remove();
       $("spRes").innerHTML = `<div class="bandbox"><div class="bandall"><small>${LANG==="en" ? "Estimated overall band" : "Band tổng (ước lượng)"}</small><b>${S.overall}</b><span>${BAND_DESC[Math.floor(S.overall)] || ""}</span></div>
         <table class="bandtbl"><tbody>${crit.map(c => `<tr><td><b>${c.en}</b><br><small>${c.vi}</small></td><td class="bnum">${c.b == null ? "–" : c.b}</td><td class="btip">${c.b == null ? (LANG==="en" ? "Not scored: your answer was typed, not spoken." : "Không chấm: câu trả lời được gõ, không phải nói.") : tipsFor(c.k, c.b)}</td></tr>`).join("")}</tbody></table>
         <p class="hint">${esc(stats)}</p><p class="hint">${LANG==="en" ? "⚠️ Automatic estimate — your teacher will give the real band." : "⚠️ Điểm ước lượng tự động — cô sẽ nghe/đọc và chấm lại theo thang IELTS."}</p></div>
+        ${fbHTML(v, errs, UP, lt)}
         <div class="model"><b>📘 ${t("model")}</b><p>${esc(P.model)}</p><button class="btn soft small" id="mSay">${t("listenModel")}</button></div>
         ${KATrack.enabled ? `<p class="sentok">${t("sent")}</p>` : ""}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="rAgain">${t("again")}</button><button class="btn soft" id="rBack">${t("back")}</button></div>`;
-      $("mSay").onclick = () => say(P.model); bindResult();
+      $("mSay").onclick = () => say(P.model); const us = $("upSay"); if (us) us.onclick = () => say(UP.plain); bindResult();
       SFX.play(S.overall >= 7 ? "fanfare" : "soft"); if (S.overall >= 7) confetti();
     };
   }
 }
 
+/* =================== SỬA LỖI & NÂNG CẤP BÀI NÓI =================== */
+// 1) LanguageTool (miễn phí) tìm lỗi ngữ pháp / chính tả / dùng từ; 2) quy tắc riêng cho từ dễ nhầm của các bài;
+// 3) nâng cấp từ vựng đơn giản + gợi ý thêm câu dùng từ mục tiêu em chưa dùng.
+const LT_SKIP_CAT = new Set(["CASING", "PUNCTUATION", "TYPOGRAPHY", "WHITESPACE", "COMPOUNDING"]);
+const LT_SKIP_RULE = new Set(["UPPERCASE_SENTENCE_START", "PUNCTUATION_PARAGRAPH_END", "EN_QUOTES", "DASH_RULE", "COMMA_PARENTHESIS_WHITESPACE", "WHITESPACE_RULE", "SENTENCE_WHITESPACE", "EN_UNPAIRED_BRACKETS", "I_LOWERCASE", "MISSING_COMMA_AFTER_INTRODUCTORY_PHRASE", "ENGLISH_WORD_REPEAT_BEGINNING_RULE"]);
+const CAT_VI = { GRAMMAR:"Ngữ pháp", TYPOS:"Chính tả / máy nghe nhầm", CONFUSED_WORDS:"Từ dễ nhầm", COLLOCATIONS:"Kết hợp từ", STYLE:"Văn phong", REDUNDANCY:"Lặp / thừa từ", SEMANTICS:"Nghĩa", MISC:"Khác", NONSTANDARD_PHRASES:"Cụm từ chưa chuẩn", AMERICAN_ENGLISH_STYLE:"Anh – Mỹ" };
+// Quy tắc riêng: [regex, cách sửa (chuỗi hoặc hàm), giải thích]
+const MY_RULES = [
+  [/\b(an? )?advices\b/gi, "advice", "advice là danh từ không đếm được: some advice / a piece of advice (không có “advices”)."],
+  [/\ban advice\b/gi, "a piece of advice", "Không nói “an advice” → a piece of advice / some advice."],
+  [/\badvice (me|you|him|her|them|us|people|students)\b/gi, m => "advise " + m.split(" ")[1], "Động từ là advise (khuyên): advise sb to do sth."],
+  [/\b(an?|the|big|great|serious|huge|positive|negative|bad|good|strong) affect\b/gi, m => m.replace(/affect/i, "effect"), "Danh từ là effect (sự ảnh hưởng); affect là động từ."],
+  [/\b(affect|affects|affected) on\b/gi, m => m.replace(/ on$/i, ""), "Động từ affect không đi với on: affect sth. (Nếu dùng danh từ: have an effect on sth.)"],
+  [/\bduring (\d+|two|three|four|five|six|seven|eight|nine|ten|many|several|a few) (years?|months?|weeks?|days?|hours?|minutes?)\b/gi, m => m.replace(/^during/i, "for"), "for + khoảng thời gian (for five years); during + danh từ (during the summer)."],
+  [/\b(peak|peaks|peaked) (on|of|in) (\d)/gi, m => m.replace(/ (on|of|in) /i, " at "), "peak AT + con số (peaked at 120)."],
+  [/\breach(es|ed)? a peak at\b/gi, m => m.replace(/at$/i, "of"), "reach a peak OF + con số."],
+  [/\b(increase|increased|decrease|decreased|rise|rose|fall|fell|drop|dropped|grow|grew|decline|declined|change|changed|improve|improved)( very)? (sharp|dramatic|gradual|steady|slight|quick|rapid|significant)\b/gi,
+    m => m.replace(/(sharp|dramatic|gradual|steady|slight|quick|rapid|significant)$/i, w => (w.toLowerCase() === "dramatic" ? "dramatically" : w.replace(/y$/i, "i").replace(/le$/i, "l") + "ly").replace("graduallly", "gradually")), "Sau động từ dùng TRẠNG TỪ (-ly): increased sharply, fell slightly."],
+  [/\b(prices?|numbers?|figures?|sales|it|they|levels?|rates?) (raise|raised|raises)\b(?! (the|their|its|prices|money|a|an))/gi, m => m.replace(/rais(e|ed|es)/i, x => ({ raise:"rise", raised:"rose", raises:"rises" })[x.toLowerCase()]), "Không có tân ngữ → dùng rise (prices rose); raise cần tân ngữ (raise prices)."],
+  [/\bvery considerable of\b/gi, "very considerate of", "considerate (chu đáo) of sb; considerable = đáng kể."],
+  [/\bout of job\b/gi, "out of work", "be out of work = thất nghiệp (work không đếm được)."],
+  [/\b(remind|reminds|reminded) (me|you|him|her|us|them) about\b/gi, m => m.replace(/about$/i, "of"), "remind sb OF sth / remind sb TO do sth."],
+  [/\b(discuss|discussed|discusses) about\b/gi, m => m.replace(/ about$/i, ""), "discuss sth (không có about)."],
+  [/\bmore (better|worse|easier|bigger|smaller|faster|cheaper)\b/gi, m => m.split(" ")[1], "Không dùng more với so sánh hơn đã có -er."],
+  [/\bi am agree\b/gi, "I agree", "agree là động từ: I agree (không có am)."],
+  [/\bpeople is\b/gi, "people are", "people là số nhiều → are."],
+  [/\b(an?) (lot|lots) of informations\b/gi, "a lot of information", "information không đếm được (không thêm -s)."],
+  [/\bmany (informations?|advices?|homeworks?|furnitures?|equipments?)\b/gi, m => "a lot of " + m.split(" ")[1].replace(/s$/i, ""), "Danh từ không đếm được → a lot of / much, không thêm -s."]
+];
+const UPGRADES = [
+  [/\bvery good\b/gi, "excellent"], [/\bvery bad\b/gi, "terrible"], [/\bvery big\b/gi, "enormous"], [/\bvery small\b/gi, "tiny"],
+  [/\bvery happy\b/gi, "delighted"], [/\bvery sad\b/gi, "heartbroken"], [/\bvery tired\b/gi, "exhausted"], [/\bvery important\b/gi, "essential"],
+  [/\bvery interesting\b/gi, "fascinating"], [/\bvery difficult\b/gi, "extremely challenging"], [/\bvery hard\b/gi, "really demanding"], [/\bvery easy\b/gi, "effortless"],
+  [/\bvery beautiful\b/gi, "stunning"], [/\bvery hot\b/gi, "boiling"], [/\bvery cold\b/gi, "freezing"], [/\bvery busy\b/gi, "snowed under"],
+  [/\bvery scared\b/gi, "terrified"], [/\bvery surprised\b/gi, "astonished"], [/\bvery angry\b/gi, "furious"], [/\bvery clean\b/gi, "spotless"],
+  [/\ba lot of\b/gi, "plenty of"], [/\blots of\b/gi, "a great many"], [/\bget better\b/gi, "improve"], [/\bgot better\b/gi, "improved"],
+  [/\bkids\b/gi, "children"], [/\bbig problem\b/gi, "serious problem"], [/\bnice\b/gi, "pleasant"], [/\bI think\b/g, "I believe"], [/\bvery much\b/gi, "a great deal"]
+];
+async function ltCheck(text){
+  try {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 9000);
+    const r = await fetch("https://api.languagetool.org/v2/check", { method:"POST", signal: ctl.signal,
+      headers: { "Content-Type":"application/x-www-form-urlencoded" }, body: new URLSearchParams({ text, language:"en-GB", motherTongue:"vi" }) });
+    clearTimeout(tm); if (!r.ok) return null;
+    const j = await r.json();
+    return j.matches.filter(m => !LT_SKIP_CAT.has(m.rule.category.id) && !LT_SKIP_RULE.has(m.rule.id) && m.replacements && m.replacements.length)
+      .map(m => ({ from:m.offset, to:m.offset + m.length, bad:text.substr(m.offset, m.length), fix:m.replacements[0].value, msg:m.message, cat:CAT_VI[m.rule.category.id] || m.rule.category.name, grammar:/GRAMMAR|CONFUSED|COLLOCATIONS/.test(m.rule.category.id) }));
+  } catch(e){ return null; }
+}
+function myCheck(text){
+  const out = [];
+  MY_RULES.forEach(([re, fix, why]) => { re.lastIndex = 0; let m; while ((m = re.exec(text))){ const f = typeof fix === "function" ? fix(m[0]) : fix;
+    if (f.toLowerCase() !== m[0].toLowerCase()) out.push({ from:m.index, to:m.index + m[0].length, bad:m[0], fix: m[0][0] === m[0][0].toUpperCase() && m[0][0] !== m[0][0].toLowerCase() ? f[0].toUpperCase() + f.slice(1) : f, msg:why, cat:"Dùng từ (bài học)", grammar:true }); } });
+  return mergeErrs([], out);
+}
+function mergeErrs(a, b){ const all = [...a]; b.forEach(e => { if (!all.some(x => e.from < x.to && x.from < e.to)) all.push(e); }); return all.sort((x, y) => x.from - y.from); }
+function applyEdits(text, errs, open, close){ let s = text; [...errs].sort((x, y) => y.from - x.from).forEach(e => { s = s.slice(0, e.from) + open + e.fix + close + s.slice(e.to); }); return s; }
+function tidy(s){ s = s.trim().replace(/\s+/g, " ").replace(/\bi\b/g, "I"); if (s) s = s[0].toUpperCase() + s.slice(1); if (!/[.!?]$/.test(s)) s += "."; return s; }
+function buildUpgrade(text, errs, P){
+  // bước 1: sửa lỗi (đánh dấu ⟦ ⟧), bước 2: nâng cấp từ (⟪ ⟫), bước 3: thêm câu từ bài mẫu có từ mục tiêu em chưa dùng (⟨ ⟩)
+  let s = tidy(applyEdits(text, errs, "⟦", "⟧")); const ups = [];
+  UPGRADES.forEach(([re, rep]) => { s = s.replace(re, (m, off, str) => { const before = str.slice(0, off); if ((before.match(/[⟦⟪]/g) || []).length > (before.match(/[⟧⟫]/g) || []).length) return m; ups.push([m, rep]); return "⟪" + (m[0] === m[0].toUpperCase() && m[0] !== m[0].toLowerCase() ? rep[0].toUpperCase() + rep.slice(1) : rep) + "⟫"; }); });
+  const unused = P.targets.filter(w => !usedTargets(text, [w]).length);
+  const sents = (P.model.match(/[^.!?]+[.!?]/g) || []).map(x => x.trim());
+  const adds = []; unused.forEach(w => { const sn = sents.find(x => usedTargets(x, [w]).length && !adds.includes(x)); if (sn && adds.length < 2) adds.push(sn); });
+  const lacksReason = !/\b(because|since|as|so)\b/i.test(text), lacksExample = !/\b(for example|for instance|such as|like when)\b/i.test(text);
+  if (adds.length) s += " ⟨" + adds.join(" ") + "⟩";
+  const html = esc(s).replace(/⟦/g, '<mark class="mfix">').replace(/⟧/g, "</mark>").replace(/⟪/g, '<mark class="mup">').replace(/⟫/g, "</mark>").replace(/⟨/g, '<mark class="madd">').replace(/⟩/g, "</mark>");
+  const plain = s.replace(/[⟦⟧⟪⟫⟨⟩]/g, "");
+  const tips = [];
+  if (lacksReason) tips.push(LANG==="en" ? "Give a reason with <b>because / since / so</b>." : "Thêm lý do với <b>because / since / so</b>.");
+  if (lacksExample) tips.push(LANG==="en" ? "Add an example: <b>For example, …</b> / <b>For instance, …</b>" : "Thêm ví dụ: <b>For example, …</b> / <b>For instance, …</b>");
+  if (unused.length) tips.push((LANG==="en" ? "Target words you didn't use: " : "Từ mục tiêu em chưa dùng: ") + unused.map(w => `<b>${esc(w)}</b>`).join(", "));
+  return { html, plain, ups, adds, tips };
+}
+
+function fbHTML(text, errs, UP, lt){
+  const en = LANG==="en";
+  const ctx = e => { const a = Math.max(0, e.from - 28), b = Math.min(text.length, e.to + 28);
+    return (a > 0 ? "…" : "") + esc(text.slice(a, e.from)) + '<span class="bad">' + esc(e.bad) + '</span>' + esc(text.slice(e.to, b)) + (b < text.length ? "…" : ""); };
+  const list = errs.length ? `<ul class="errlist">${errs.map((e, i) => `<li><b>${i + 1}.</b> <span class="bad">${esc(e.bad)}</span> → <span class="good">${esc(e.fix)}</span><span class="ecat">${esc(e.cat)}</span><br>${esc(e.msg)}<br><span class="ectx">${ctx(e)}</span></li>`).join("")}</ul>`
+    : `<p>${en ? "🎉 No mistakes found. Great job!" : "🎉 Không phát hiện lỗi nào. Rất tốt!"}</p>`;
+  const note = lt ? "" : `<p class="legend">${en ? "(Online grammar check unavailable — only lesson rules were checked.)" : "(Không kết nối được bộ kiểm tra ngữ pháp trực tuyến — mới kiểm tra theo quy tắc của bài.)"}</p>`;
+  const tips = UP.tips.length ? `<ul class="uptips">${UP.tips.map(x => `<li>${x}</li>`).join("")}</ul>` : "";
+  return `<div class="fbbox"><h4>🔎 ${en ? "Mistakes & corrections" : "Lỗi sai & cách sửa"} (${errs.length})</h4>${list}${note}
+    <p class="legend">${en ? "Note: the transcript is made by speech recognition, so a few “mistakes” may be the machine mishearing you." : "Lưu ý: bản ghi do máy nghe giọng nói, nên vài “lỗi” có thể do máy nghe nhầm."}</p></div>
+    <div class="fbbox"><h4>✨ ${en ? "Your answer, upgraded" : "Bài nói của em – bản nâng cấp"}</h4><div class="uptext">${UP.html}</div>
+    <p class="legend"><mark class="mfix">${en ? "corrected" : "đã sửa lỗi"}</mark> <mark class="mup">${en ? "better word" : "từ hay hơn"}</mark> <mark class="madd">${en ? "added idea with target words" : "ý thêm có từ mục tiêu"}</mark></p>
+    ${UP.ups.length ? `<p class="legend">${UP.ups.map(([a, b]) => `${esc(a)} → <b>${esc(b)}</b>`).join(" · ")}</p>` : ""}
+    <p style="margin:10px 0 4px"><b>${en ? "To reach a higher band:" : "Để lên band cao hơn:"}</b></p>${tips}
+    <button class="btn soft small" id="upSay" style="margin-top:8px">🔊 ${en ? "Listen to the upgraded answer" : "Nghe bản nâng cấp"}</button></div>`;
+}
 /* ---------- helpers ---------- */
 let toastT; function toast(m){ let x=document.querySelector(".toast"); if(!x){x=document.createElement("div");x.className="toast";document.body.appendChild(x);} x.textContent=m; x.style.display="block"; clearTimeout(toastT); toastT=setTimeout(()=>x.style.display="none",3200); }
 function confetti(count=150, frames=220){
