@@ -49,9 +49,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
     </div>
     <div class="card">
       <div class="ico">🌷</div><span class="tag">Unit 2</span>
-      <h3>Confusing words &amp; false friends 2 <span style="font-weight:600">(part 1)</span></h3>
-      <small data-t="c2">10 nhóm từ dễ nhầm · 3 bài luyện · đồng hồ &amp; chấm điểm</small>
-      <div class="acts"><a href="confusing-words-2/" data-t="quiz">📝 Làm bài</a><a href="confusing-words-2/games.html" data-t="games">🎮 Trò chơi</a></div>
+      <h3>Confusing words &amp; false friends 2</h3>
+      <small data-t="c2">20 nhóm từ dễ nhầm · 3 bài luyện · trò chơi · luyện 4 kỹ năng</small>
+      <div class="acts"><a href="confusing-words-2/" data-t="quiz">📝 Làm bài</a><a href="confusing-words-2/games.html" data-t="games">🎮 Trò chơi</a><a href="confusing-words-2/skills.html" data-t="skills">🎧 4 kỹ năng</a></div>
     </div>
   </div>
   <footer>Made with 💗 by Ms. Kim Anh</footer>
@@ -60,8 +60,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 <script src="tracker.js"></script>
 <script>
 (function(){
-  const T={vi:{lead:"Mỗi ngày một chút, từ vựng sẽ thành của em. Chọn một bài để luyện nhé!",c1:"18 nhóm từ dễ nhầm · 3 bài luyện · đồng hồ &amp; chấm điểm",c2:"10 nhóm từ dễ nhầm · 3 bài luyện · đồng hồ &amp; chấm điểm",quiz:"📝 Làm bài",games:"🎮 Trò chơi"},
-           en:{lead:"A little every day and the words become yours. Choose a lesson to practise!",c1:"18 confusing word groups · 3 practice sets · timer &amp; scoring",c2:"10 confusing word groups · 3 practice sets · timer &amp; scoring",quiz:"📝 Practice test",games:"🎮 Games"}};
+  const T={vi:{lead:"Mỗi ngày một chút, từ vựng sẽ thành của em. Chọn một bài để luyện nhé!",c1:"18 nhóm từ dễ nhầm · 3 bài luyện · đồng hồ &amp; chấm điểm",c2:"20 nhóm từ dễ nhầm · 3 bài luyện · trò chơi · luyện 4 kỹ năng",quiz:"📝 Làm bài",games:"🎮 Trò chơi",skills:"🎧 4 kỹ năng"},
+           en:{lead:"A little every day and the words become yours. Choose a lesson to practise!",c1:"18 confusing word groups · 3 practice sets · timer &amp; scoring",c2:"20 confusing word groups · 3 practice sets · games · 4-skills practice",quiz:"📝 Practice test",games:"🎮 Games",skills:"🎧 4 skills"}};
   let L="vi"; try{L=localStorage.getItem("ka_lang")||"vi";}catch(e){}
   function apply(){ document.documentElement.lang=L; document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=T[L][e.dataset.t]); document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L)); }
   document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("ka_lang",L);}catch(e){}apply();});

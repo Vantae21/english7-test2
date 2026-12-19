@@ -214,6 +214,7 @@ footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20p
 .gamelink:hover{transform:translateY(-3px)}
 .gamelink>span:first-child{font-size:32px}
 .gamelink div{flex:1}.gamelink b{display:block;font-family:"Baloo 2";font-size:18px}.gamelink small{color:var(--muted)}
+.gamelink+.gamelink{margin-top:12px;background:linear-gradient(120deg,var(--cream),#FFE6D5)}
 .gamelink .arr{font-size:22px;color:var(--rose)}
 .sentok{text-align:center;color:var(--ok);font-weight:700;margin:12px 0 0;font-size:14px}
 @media(max-width:520px){header.top{flex-wrap:wrap}.brand small{display:none}}
@@ -273,6 +274,7 @@ footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20p
       <span class="hint" id="startHint"></span>
     </div>
     <a class="gamelink" href="games.html"><span>🎮</span><div><b data-i="gamesT"></b><small data-i="gamesD"></small></div><span class="arr">→</span></a>
+    <a class="gamelink hidden" id="skillLink" href="skills.html"><span>🎧</span><div><b data-i="skillsT"></b><small data-i="skillsD"></small></div><span class="arr">→</span></a>
   </section>
 
   <!-- QUIZ -->
@@ -381,7 +383,7 @@ const $ = id => document.getElementById(id);
 const L = window.LESSON, PAIRS = L.pairs, NOTES_EN = L.notesEn;
 const SEC_PER_Q = 25, LESSON = L.id, LESSON_NAME = L.name;
 document.title = L.name + " · Ms. Kim Anh's IELTS Vocabulary";
-$("kicker").textContent = "🎀 " + L.kicker; L.stack.forEach((w,i)=>$("st"+(i+1)).textContent=w);
+$("kicker").textContent = "🎀 " + L.kicker; if (L.skills) $("skillLink").classList.remove("hidden"); L.stack.forEach((w,i)=>$("st"+(i+1)).textContent=w);
 
 /* ---------- i18n ---------- */
 const T = {
@@ -418,7 +420,7 @@ vi:{ theoryBtn:"📒 Thẻ ghi nhớ", h1:"Đừng để từ vựng <em>“lừ
   retrySuffix:" – làm lại câu sai", copied:"Đã sao chép! Em dán (Ctrl+V) vào Zalo / Messenger gửi cô nhé 💌",
   copyTxt:"🎀 IELTS Vocabulary – Ms. Kim Anh\nBài: {lesson} – {set}\nHọc sinh: {name}\nKết quả: {ok}/{n} câu đúng – Điểm: {mark}/10\nThời gian làm: {used}\nNộp lúc: {time}",
   theoryHint:"Chạm vào thẻ để lật xem nghĩa &amp; cách dùng. Tự đoán trước khi lật nhé!", flip:"Chạm để lật 🔄",
-  back:"← Quay lại", gamesT:"Trò chơi ôn tập từ vựng", gamesD:"Ghép thẻ · Thẻ ghi nhớ · Chọn nghĩa · Gõ từ · Đúng/Sai tốc độ", noTheory:"Đang làm bài — nộp bài xong rồi xem thẻ ghi nhớ nhé!" },
+  back:"← Quay lại", gamesT:"Trò chơi ôn tập từ vựng", skillsT:"Luyện 4 kỹ năng Nghe – Nói – Đọc – Viết", skillsD:"Dùng từ trong ngữ cảnh theo dạng bài IELTS", gamesD:"Ghép thẻ · Thẻ ghi nhớ · Chọn nghĩa · Gõ từ · Đúng/Sai tốc độ", noTheory:"Đang làm bài — nộp bài xong rồi xem thẻ ghi nhớ nhé!" },
 en:{ theoryBtn:"📒 Flashcards", h1:"Don't let tricky words <em>fool</em> you!",
   lead:L.leadEn,
   note:"Read the <b>whole sentence</b> before you choose — the part of speech (n / v / adj) and the words around the gap are the key. Remember to send me your result when you finish!",
@@ -452,7 +454,7 @@ en:{ theoryBtn:"📒 Flashcards", h1:"Don't let tricky words <em>fool</em> you!"
   retrySuffix:" – retry", copied:"Copied! Paste it (Ctrl+V) into Zalo / Messenger to send to your teacher 💌",
   copyTxt:"🎀 IELTS Vocabulary – Ms. Kim Anh\nLesson: {lesson} – {set}\nStudent: {name}\nResult: {ok}/{n} correct – Score: {mark}/10\nTime taken: {used}\nSubmitted: {time}",
   theoryHint:"Tap a card to flip it and see the meaning &amp; usage. Guess first, then flip!", flip:"Tap to flip 🔄",
-  back:"← Back", gamesT:"Vocabulary games", gamesD:"Match · Flashcards · Meanings · Spell · True/False speed run", noTheory:"You're in a test — check the flashcards after you submit!" }
+  back:"← Back", gamesT:"Vocabulary games", skillsT:"4-skills practice: Listening – Speaking – Reading – Writing", skillsD:"Use the words in context, IELTS style", gamesD:"Match · Flashcards · Meanings · Spell · True/False speed run", noTheory:"You're in a test — check the flashcards after you submit!" }
 };
 let LANG = "vi";
 try { LANG = localStorage.getItem("ka_lang") || ((navigator.language||"").startsWith("vi") ? "vi" : "vi"); } catch(e){}
@@ -645,7 +647,11 @@ function finish(){
   // send to teacher
   const wrongPairs = [...new Set(S.qs.filter(q=>q.pick!==null&&q.pick!==q.ans).map(q=>q.pair.words.join(" / ")))];
   const donePairs  = [...new Set(S.qs.filter(q=>q.pick!==null).map(q=>q.pair.words.join(" / ")))];
-  KATrack.send("submit", { set: setTitle(S.key,"vi") + (S.retry?" (làm lại câu sai)":""), ok, n, mark, used, blank: S.qs.filter(q=>q.pick===null).length,
+  const ridv = Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+  const detail = { v:1, title: L.name + " · " + setTitle(S.key,"vi") + (S.retry?" (làm lại câu sai)":""), mark, ok, n, used, retry: !!S.retry,
+    secs: [{ p: setTitle(S.key,"vi"), i: "Chọn từ đúng điền vào chỗ trống" }],
+    qs: S.qs.map((q,k) => ({ n:k+1, s:0, t:"mc", q: q.text, o: q.shown, a: q.pick===null ? -1 : q.shown.indexOf(q.pick), y: q.pick===null ? "(bỏ trống)" : q.pick, r: q.ans, ok: q.pick===q.ans ? 1 : 0, e: q.pair.words.join(" / ") })) };
+  KATrack.send("submit", { set: setTitle(S.key,"vi") + (S.retry?" (làm lại câu sai)":""), ok, n, mark, used, rid: ridv, detail, blank: S.qs.filter(q=>q.pick===null).length,
     wrong: wrongPairs, pairs: donePairs, qids: S.qs.filter(q=>q.pick!==null).map(q=>LESSON+":"+q.id), timeUp: S.left<=0 });
   track();
   if (KATrack.enabled){ $("sentOk").textContent = t("sent",{t:lastResult.at.toLocaleTimeString(locale(),{hour:"2-digit",minute:"2-digit"})}); $("sentOk").classList.remove("hidden"); }
