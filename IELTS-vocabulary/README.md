@@ -5,6 +5,7 @@ Bài tập từ vựng IELTS làm trực tuyến: đồng hồ đếm ngược, 
 | Đường dẫn | Nội dung |
 |---|---|
 | `confusing-words-1/` | Confusing words & false friends 1 — bài làm (`index.html`) + trò chơi (`games.html`) |
+| `changes/` | Changes 1 & 2 — từ vựng mô tả xu hướng (Writing Task 1), có biểu đồ SVG vẽ trong `data.js` |
 | `confusing-words-2/` | Confusing words & false friends 2 (20 nhóm từ) — bài làm + trò chơi + luyện 4 kỹ năng (`skills.html`) |
 | `quan-ly-761e31.html` | Trang quản lý cho giáo viên (cần bật theo dõi – xem `HUONG-DAN-THEO-DOI.md`) |
 | `sounds/` | Hiệu ứng âm thanh |

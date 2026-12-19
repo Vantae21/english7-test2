@@ -415,7 +415,7 @@ const W = L.words.map(([w,pos,vi,en]) => {
 });
 const mean = x => LANG==="en" ? x.en : x.vi;
 const BANK = [];
-L.pairs.forEach(p => [...(p.b||[]), ...(p.e||[])].forEach(q => BANK.push({ text:q[0], ans:q[1], pair:p })));
+L.pairs.forEach(p => [...(p.b||[]), ...(p.e||[])].filter(q => !q[3]).forEach(q => BANK.push({ text:q[0], ans:q[1], pair:p })));
 const exampleOf = x => { const q = BANK.find(b => b.ans.toLowerCase()===x.w.toLowerCase()); return q ? q.text.replace("___", `<b>${esc(needsCap(q.text)?cap(q.ans):q.ans)}</b>`) : ""; };
 const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
 const needsCap = text => { const pre = text.split("___")[0]; return pre.trim()==="" || /[.!?]\s*$/.test(pre); };
@@ -487,7 +487,7 @@ function finish({ title, score, sub, best, betterIsLower, raw, medal, wrong, det
 
 /* ===== GAME 1: MATCH ===== */
 function gMatch(){
-  const n = Math.min(6, W.length), words = pick(W, n);
+  const words = []; shuffle(W.slice()).forEach(x => { if (words.length < 6 && !(L.synGroups && words.some(y => y.pid === x.pid))) words.push(x); }); const n = words.length;
   let tiles = shuffle(words.flatMap((x,i) => [{id:i, side:"w", txt:x.w}, {id:i, side:"m", txt:null}]));
   let sel = null, left = n, wrongN = 0, penalty = 0, t0 = Date.now(), busy = false;
   const st = $("stage");
@@ -576,7 +576,7 @@ function gLearn(){
   function next(){
     if (!queue.length) return end();
     cur = queue.shift(); locked = false;
-    const pool = shuffle(W.filter(o => o.w !== cur.x.w));
+    const pool = shuffle(W.filter(o => o.w !== cur.x.w && (o.pid !== cur.x.pid || !L.synGroups)));
     cur.opts = shuffle([cur.x, ...pool.slice(0,3)]);
     draw();
   }
@@ -671,7 +671,7 @@ function gTF(){
   const st = $("stage");
   function newQ(){
     const x = W[Math.floor(Math.random()*W.length)], truth = Math.random() < .5;
-    const m = truth ? x : shuffle(W.filter(o => o.w !== x.w))[0];
+    const m = truth ? x : shuffle(W.filter(o => o.w !== x.w && (o.pid !== x.pid || !L.synGroups)))[0];
     cur = { x, m, truth }; seen.push(x); locked = false; draw();
   }
   function draw(){

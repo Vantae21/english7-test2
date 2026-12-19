@@ -338,6 +338,13 @@ textarea:focus{outline:none;border-color:var(--coral)}
 .spq:hover{background:var(--cream);transform:translateY(-2px)}
 .spq small{display:block;font-size:12px;color:var(--rose);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
 .rec{color:var(--bad);font-weight:800;margin-top:8px;animation:pulse 1s infinite}
+
+.qfig{margin:0 0 14px;background:#fff;border:2px solid var(--blush);border-radius:18px;padding:10px 12px;overflow-x:auto}
+.qfig:empty{display:none}
+.figtable{border-collapse:collapse;margin:0 auto;font-size:14.5px;min-width:320px}
+.figtable caption{font-family:"Baloo 2";font-weight:700;font-size:16px;padding-bottom:6px}
+.figtable th,.figtable td{border:1.5px solid #E9C9C9;padding:5px 14px;text-align:left}
+.figtable th{background:var(--cream);font-weight:700}
 .skres{text-align:center;margin-top:10px;padding-top:14px;border-top:2px dashed var(--blush)}
 .skres .medal{font-size:50px}
 </style>
@@ -424,8 +431,8 @@ vi:{ toQuiz:"📝 Làm bài", toGames:"🎮 Trò chơi", menuH:"Luyện 4 kỹ n
   sent:"✅ Bài làm đã được gửi cho cô.", readQ:"Chọn từ đúng cho mỗi chỗ trống", tfngQ:"TRUE / FALSE / NOT GIVEN — Câu sau có đúng với bài đọc không?",
   tfngHelp:"TRUE: bài nói đúng như vậy · FALSE: bài nói ngược lại · NOT GIVEN: bài không nhắc đến",
   evidence:"Dẫn chứng", errA:"Phần A – Mỗi câu có 1 từ dùng sai. Gõ từ sai và từ đúng.", wrongW:"Từ sai", rightW:"Sửa thành",
-  partWB:"Phần B – Viết đoạn văn", choose:"Chọn đề bài", words:"{n} từ", minWords:"Viết ít nhất 50 từ và dùng ít nhất {m} từ mục tiêu.",
-  used:"Từ mục tiêu đã dùng: {u}/{t}", model:"Bài mẫu", listenModel:"🔊 Nghe bài mẫu", tooShort:"Bài viết cần ít nhất 50 từ nhé!",
+  partWB:"Phần B – Viết đoạn văn", choose:"Chọn đề bài", words:"{n} từ", minWords:"Viết ít nhất {w} từ và dùng ít nhất {m} từ mục tiêu.",
+  used:"Từ mục tiêu đã dùng: {u}/{t}", model:"Bài mẫu", listenModel:"🔊 Nghe bài mẫu", tooShort:"Bài viết cần ít nhất {w} từ nhé!",
   sendW:"Nộp bài viết cho cô", writeHere:"Viết đoạn văn của em ở đây…",
   spChoose:"Chọn một câu hỏi để trả lời", spStart:"🎙 Bắt đầu nói", spStop:"⏹ Dừng", spPrep:"⏳ Chuẩn bị 30 giây (đọc câu hỏi, nghĩ ý)…", spSkipPrep:"Bỏ qua chuẩn bị",
   spTranscript:"Máy nghe được", spPlayback:"🔁 Nghe lại giọng em", spNoSR:"Trình duyệt này chưa chuyển giọng nói thành chữ được (nên dùng Chrome hoặc Edge). Em vẫn ghi âm và nghe lại được; hãy gõ tóm tắt câu trả lời vào ô bên dưới.",
@@ -447,8 +454,8 @@ en:{ toQuiz:"📝 Practice test", toGames:"🎮 Games", menuH:"4-skills practice
   sent:"✅ Your work was sent to your teacher.", readQ:"Choose the right word for each gap", tfngQ:"TRUE / FALSE / NOT GIVEN — Does the statement agree with the text?",
   tfngHelp:"TRUE: the text says this · FALSE: the text says the opposite · NOT GIVEN: the text doesn't say",
   evidence:"Evidence", errA:"Part A – Each sentence has one wrong word. Type the wrong word and the correction.", wrongW:"Wrong word", rightW:"Correction",
-  partWB:"Part B – Write a paragraph", choose:"Choose a task", words:"{n} words", minWords:"Write at least 50 words and use at least {m} target words.",
-  used:"Target words used: {u}/{t}", model:"Model answer", listenModel:"🔊 Listen to the model", tooShort:"Your paragraph needs at least 50 words!",
+  partWB:"Part B – Write a paragraph", choose:"Choose a task", words:"{n} words", minWords:"Write at least {w} words and use at least {m} target words.",
+  used:"Target words used: {u}/{t}", model:"Model answer", listenModel:"🔊 Listen to the model", tooShort:"Your writing needs at least {w} words!",
   sendW:"Send my writing to my teacher", writeHere:"Write your paragraph here…",
   spChoose:"Choose a question to answer", spStart:"🎙 Start speaking", spStop:"⏹ Stop", spPrep:"⏳ 30 seconds to prepare (read the question, plan your ideas)…", spSkipPrep:"Skip preparation",
   spTranscript:"What the computer heard", spPlayback:"🔁 Listen to yourself", spNoSR:"This browser can't turn speech into text (Chrome or Edge works best). You can still record and listen back; type a short version of your answer below.",
@@ -468,11 +475,13 @@ const fmt = s => { s=Math.max(0,s); return String(Math.floor(s/60)).padStart(2,"
 const noteOf = p => LANG==="en" ? (L.notesEn[p.id] || p.note) : p.note;
 const pairById = id => L.pairs.find(p => p.id === id);
 const pairOfWord = w => L.pairs.find(p => p.words.some(x => x.toLowerCase() === w.toLowerCase()));
-const BANK = []; L.pairs.forEach(p => [...(p.b||[]), ...(p.e||[])].forEach(q => BANK.push({ text:q[0], ans:q[1], pair:p })));
+const BANK = []; L.pairs.forEach(p => [...(p.b||[]), ...(p.e||[])].filter(q => !q[3]).forEach(q => BANK.push({ text:q[0], ans:q[1], pair:p })));
+const figHTML = k => k && L.figs && L.figs[k] ? `<div class="qfig">${L.figs[k]}</div>` : "";
+const paras = s => esc(s).replace(/\n\n/g,"<br><br>").replace(/\n/g,"<br>");
 
 /* ---------- word forms (for checking target words in free text) ---------- */
 const IRREG = { rise:["rose","risen","rising"], raise:["raising"], lose:["lost","losing"], lie:["lay","lain","lying"], lay:["laid","laying"], make:["made","making"],
-  cause:["causing"], practise:["practising"], cure:["curing"], remember:[], remind:[], chance:[], tolerant:["tolerance"], principle:[], principal:[], treat:["treatment"] };
+  cause:["causing"], practise:["practising"], fall:["fell","fallen","falling"], "go up":["went up","goes up","going up","gone up"], "go down":["went down","goes down","going down","gone down"], cut:["cutting"], swell:["swelled","swollen","swelling"], peak:["peaked","peaking"], fluctuate:["fluctuated","fluctuating","fluctuation","fluctuations"], decline:["declined","declining"], increase:["increased","increasing"], improve:["improved","improving","improvement"], transform:["transformed","transformation"], cure:["curing"], remember:[], remind:[], chance:[], tolerant:["tolerance"], principle:[], principal:[], treat:["treatment"] };
 function forms(w){
   const b = w.toLowerCase(), f = new Set([b, b+"s", b+"es", b+"ed", b+"d", b+"ing", b.replace(/e$/,"")+"ing", b.replace(/y$/,"ies")]);
   (IRREG[b]||[]).forEach(x => f.add(x)); return [...f];
@@ -560,7 +569,8 @@ function listenSkill(){
   const st = $("stage");
   if (!TTS){ st.innerHTML = `<p class="lead">${t("noTTS")}</p>`; return; }
   const homo = new Set(SK.homophones || []);
-  const A = pick(L.pairs.filter(p => !homo.has(p.id)), 8).map(p => { const w = p.words[Math.floor(Math.random()*p.words.length)]; return { kind:"A", pair:p, ans:w, opts:shuffle(p.words.slice()), pick:null }; });
+  const A = Array.from({length:8}, (_, k) => { const pool = L.pairs.filter(p => !homo.has(p.id)), p = pool[k % pool.length], w = p.words[Math.floor(Math.random()*p.words.length)]; return { kind:"A", pair:p, ans:w, opts:shuffle([w, ...pick(p.words.filter(x => x !== w), 3)]), pick:null }; });
+  shuffle(A);
   const B = pick(BANK.filter(q => !homo.has(q.pair.id) && !/\s/.test(q.ans)), 8).map(q => ({ kind:"B", pair:q.pair, text:q.text, ans:q.ans, val:"" }));
   const all = [...A, ...B];
   const full = q => q.text.replace("___", needsCap(q.text) ? cap(q.ans) : q.ans);
@@ -602,7 +612,7 @@ function readSkill(){
     return `<span class="rgap" id="rg${i}"><b class="rn">${i+1}</b><select data-g="${i}"><option value="">……</option>${opts.map(o => `<option>${o}</option>`).join("")}</select></span>`;
   }) + "</p>").join("");
   const TF = R.tfng.map(x => ({ q:x[0], ans:x[1], ev:x[2], val:"" }));
-  st.innerHTML = `<p class="hint">${t("readQ")}</p><h2 class="rtitle">${esc(R.title)}</h2><div class="rpass">${html}</div>
+  st.innerHTML = `<p class="hint">${R.intro ? esc(R.intro) : t("readQ")}</p><h2 class="rtitle">${esc(R.title)}</h2>${figHTML(R.fig)}<div class="rpass">${html}</div>
     <h3 class="skh">${t("tfngQ")}</h3><p class="hint">${t("tfngHelp")}</p>
     ${TF.map((q,i) => `<div class="tfq" id="tf${i}"><span class="ln">${gaps.length+i+1}</span><div style="flex:1"><div>${esc(q.q)}</div>
       <div class="tfopts">${["TRUE","FALSE","NOT GIVEN"].map(o => `<button class="lopt" data-t="${i}" data-v="${o}">${o}</button>`).join("")}</div><div class="tfev"></div></div></div>`).join("")}
@@ -658,7 +668,7 @@ function writeSkill(){
     let P = W.prompts[0];
     const draw = () => {
       $("wbox").innerHTML = `<p class="hint">${t("choose")}:</p><div class="pchips">${W.prompts.map((p,i) => `<button class="lopt ${p===P?"on":""}" data-p="${i}">${i+1}</button>`).join("")}</div>
-        <div class="wprompt">${esc(P.q)}</div><p class="hint">${t("minWords",{m:P.min})}</p>
+        <div class="wprompt">${esc(P.q)}</div>${figHTML(P.fig)}<p class="hint">${t("minWords",{m:P.min, w:P.minWords||50})}</p>
         <div class="tchips" id="tch">${P.targets.map(w => `<span class="tchip" data-t="${w}">${w}</span>`).join("")}</div>
         <textarea id="wtext" rows="8" placeholder="${t("writeHere")}"></textarea>
         <div class="row" style="justify-content:space-between"><span class="hint" id="wcnt"></span><button class="btn" id="wsend">${t("sendW")}</button></div><div id="wres"></div>`;
@@ -668,7 +678,7 @@ function writeSkill(){
         $("wcnt").textContent = t("words",{n:wordCount(v)}) + " · " + t("used",{u:u.length,t:P.targets.length}); };
       $("wtext").oninput = upd; upd();
       $("wsend").onclick = () => {
-        const v = $("wtext").value.trim(); if (wordCount(v) < 50){ toast(t("tooShort")); return; }
+        const v = $("wtext").value.trim(); if (wordCount(v) < (P.minWords||50)){ toast(t("tooShort",{w:P.minWords||50})); return; }
         const u = usedTargets(v, P.targets), mark = Math.min(10, Math.round(u.length / P.min * 100) / 10);
         stopAll();
         sendResult({ setVi:"Viết đoạn văn", ok:u.length, n:P.targets.length, mark, secs:[{p:"Viết", i:P.q}],
@@ -676,7 +686,7 @@ function writeSkill(){
           pairs: u.map(w => (pairOfWord(w)||{words:[w]}).words.join(" / ")), wrong: [] });
         $("wtext").disabled = true; $("wsend").remove();
         $("wres").innerHTML = `<div class="fb ok" style="padding-left:16px"><strong>${t("used",{u:u.length,t:P.targets.length})} · ${mark}/10</strong>${t("autoNote")}</div>
-          <div class="model"><b>📘 ${t("model")}</b><p>${esc(P.model)}</p><button class="btn soft small" id="mSay">${t("listenModel")}</button></div>
+          <div class="model"><b>📘 ${t("model")}</b><p>${paras(P.model)}</p><button class="btn soft small" id="mSay">${t("listenModel")}</button></div>
           ${KATrack.enabled ? `<p class="sentok">${t("sent")}</p>` : ""}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn soft" id="rBack">${t("back")}</button></div>`;
         $("mSay").onclick = () => say(P.model); $("rBack").onclick = () => $("quit").click();
         SFX.play(mark >= 8 ? "fanfare" : "soft"); if (mark >= 8) confetti();
@@ -694,7 +704,7 @@ function speakSkill(){
   st.innerHTML = `<p class="hint">${t("spChoose")}:</p>${Q.map((q,i) => `<button class="spq" data-q="${i}"><small>${esc(q.part)}</small>${esc(q.q)}</button>`).join("")}`;
   st.querySelectorAll(".spq").forEach(b => b.onclick = () => { P = Q[+b.dataset.q]; SFX.play("pop"); prep(); });
   function prep(){
-    st.innerHTML = `<div class="wprompt"><small>${esc(P.part)}</small><br>${esc(P.q)}</div>
+    st.innerHTML = `<div class="wprompt"><small>${esc(P.part)}</small><br>${esc(P.q)}</div>${figHTML(P.fig)}
       <div class="row"><button class="btn soft small" id="qSay">${t("qListen")}</button></div>
       <p class="hint" style="margin-top:12px">${t("spHint")}</p><div class="tchips" id="tch">${P.targets.map(w => `<span class="tchip" data-t="${w}">${w}</span>`).join("")}</div>
       <div id="spArea"><p class="lead">${t("spPrep")}</p><button class="btn soft small" id="skipPrep">${t("spSkipPrep")}</button></div>`;

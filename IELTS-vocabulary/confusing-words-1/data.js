@@ -238,10 +238,74 @@ const WORDS_CW1 = [
   ["wounded","adj","bị thương (do vũ khí)","hurt by a weapon"]
 ];
 
+// ===== LUYỆN 4 KỸ NĂNG =====
+// affect / effect phát âm gần giống nhau nên không dùng ở phần Nghe chọn từ
+const SKILLS_CW1 = {
+  homophones: [4],
+  reading: {
+    title: "Working abroad: is it worth it?",
+    passage: [
+      "Every year, a {{considerable|considerable|considerate}} number of young graduates decide to work {{abroad|abroad|aboard}}. For many of them, the experience has a lasting {{effect|affect|effect}} on their careers. {{However|However|Moreover}}, moving to a new country is not always easy.",
+      "In the first few weeks, newcomers often feel {{conscious|conscious|conscientious}} of being different, and small problems can {{affect|affect|effect}} their confidence. Experts {{advise|advise|advice}} them to join local {{activities|actions|activities}} such as sports clubs, which can {{prevent|prevent|avoid}} loneliness. {{Besides|Besides|Beside}}, these clubs are a good way to practise the language.",
+      "Employers say that people who have lived overseas tend to be {{conscientious|conscientious|conscious}} and {{considerate|considerate|considerable}} colleagues. {{Moreover|Moreover|However}}, they usually cope well with {{continual|continual|continuous}} changes at work.",
+      "Of course, there are difficulties. Some young people face {{criticism|criticism|objection}} from family members who would prefer them to stay at home, and {{during|during|while}} the first year many feel homesick. Still, the {{appreciative|appreciative|appreciable}} messages that former workers post online suggest that, for most, the benefits are worth it."
+    ],
+    tfng: [
+      ["Working abroad can influence a person's career for a long time.", "TRUE", "“the experience has a lasting effect on their careers”"],
+      ["Newcomers rarely notice that they are different from local people.", "FALSE", "“newcomers often feel conscious of being different”"],
+      ["Joining a sports club can help people feel less lonely.", "TRUE", "“join local activities such as sports clubs, which can prevent loneliness”"],
+      ["Employers prefer people who studied abroad to people who worked abroad.", "NOT GIVEN", "Bài không so sánh người đi học với người đi làm ở nước ngoài."],
+      ["All families support young people who decide to work overseas.", "FALSE", "“Some young people face criticism from family members”"],
+      ["Most people who have worked abroad think it was worthwhile.", "TRUE", "“for most, the benefits are worth it”"]
+    ]
+  },
+  speaking: [
+    { q: "Would you like to study or work abroad in the future? Why or why not?", part: "IELTS Speaking Part 1",
+      targets: ["abroad", "advise", "effect", "considerable"],
+      model: "Yes, I'd love to study abroad, maybe in Australia. My teachers often advise us to get international experience, because it can have a big effect on our future careers. It would cost a considerable amount of money, so I'm saving now." },
+    { q: "Describe a time when someone gave you good advice. What was it, and how did it help you?", part: "IELTS Speaking Part 2 (rút gọn)",
+      targets: ["advice", "advise", "affect", "appreciative"],
+      model: "When I was choosing my subjects in Grade 10, my aunt gave me some excellent advice. She advised me to choose what I really enjoy, not what my friends chose. Her advice really affected my decision, and I'm very appreciative of her help." },
+    { q: "What can people do to prevent damage to the environment?", part: "IELTS Speaking Part 3",
+      targets: ["prevent", "avoid", "damage", "harm", "action"],
+      model: "Governments need to take action to prevent further damage to forests and rivers. At a personal level, we can avoid using plastic bags, because plastic causes serious harm to sea animals." },
+    { q: "Do you prefer doing activities during the day or in the evening? Why?", part: "IELTS Speaking Part 1",
+      targets: ["activity", "during", "while", "however"],
+      model: "I prefer doing outdoor activities during the day, because it's safer and brighter. However, I like reading in the evening while everyone else is watching TV, because I can concentrate better." },
+    { q: "Is it important for students to be conscientious? Why?", part: "IELTS Speaking Part 3",
+      targets: ["conscientious", "conscious", "considerable", "moreover"],
+      model: "Yes, I think conscientious students, who do their homework carefully, usually make considerable progress. Moreover, when students are conscious of their weaknesses, they can work on them early." }
+  ],
+  writing: {
+    errors: [
+      ["I need some advices about my essay.", "advices", "advice", 3],
+      ["Can you advice me which course to choose?", "advice", "advise", 3],
+      ["Pollution has a serious affect on our health.", "affect", "effect", 4],
+      ["She sat besides me during the test.", "besides", "beside", 7],
+      ["We should avoid him from making the same mistake.", "avoid", "prevent", 6],
+      ["I have lived in this city during five years.", "during", "for", 16],
+      ["The storm caused a lot of injury to buildings.", "injury", "damage", 15],
+      ["He is a very conscious student who always checks his work.", "conscious", "conscientious", 10],
+      ["It was very considerable of you to help me.", "considerable", "considerate", 11],
+      ["More and more people travel aboard for their holidays.", "aboard", "abroad", 1],
+      ["The manager will see you briefly, so please take a seat.", "briefly", "shortly", 8],
+      ["Venice is famous for its old channels and bridges.", "channels", "canals", 9]
+    ],
+    prompts: [
+      { q: "Some people think studying abroad is the best way to learn a foreign language. Write a paragraph (80–120 words) giving your opinion.", minWords: 80, min: 5,
+        targets: ["abroad", "effect", "affect", "advice", "considerable", "however", "moreover", "activity"],
+        model: "In my opinion, studying abroad is one of the most effective ways to learn a language. Living in another country has a huge effect on your listening and speaking, because you have to use the language in every activity, from shopping to making friends. Moreover, students become more independent. However, it costs a considerable amount of money, and not every family can afford it. My advice is that students who cannot go abroad should look for other chances to practise, such as online exchanges, because these can also affect their progress in a positive way." },
+      { q: "Your friend is moving to another country soon. Write a short email (80–120 words) giving them some advice.", minWords: 80, min: 5,
+        targets: ["advise", "advice", "avoid", "prevent", "besides", "conscious", "considerate", "shortly"],
+        model: "Dear Linh,\n\nI heard you are moving to Canada shortly — congratulations! I'd like to give you some advice. First, I'd advise you to join a club or a volunteer activity, because it will prevent you from feeling lonely. Besides, it's a great way to practise your English. Try to avoid comparing everything with home, and be conscious that people may do things differently there. If you are considerate and open-minded, you'll make friends quickly.\n\nWrite to me soon!\nMai" }
+    ]
+  }
+};
+
 (window.LESSONS = window.LESSONS || {}).cw1 = window.LESSON = {
   id: "cw1", unit: 1, name: "Confusing words & false friends 1", kicker: "Unit 1 · Confusing words",
   leadVi: "Confusing words &amp; false friends 1 — 18 nhóm từ hay nhầm nhất: <b>affect / effect</b>, <b>advice / advise</b>, <b>damage / harm / injury</b>…",
   leadEn: "Confusing words &amp; false friends 1 — the 18 most commonly confused word groups: <b>affect / effect</b>, <b>advice / advise</b>, <b>damage / harm / injury</b>…",
   stack: ["affect", "effect?", "advice ✓"],
-  pairs: PAIRS_CW1, notesEn: NOTES_CW1, words: WORDS_CW1
+  pairs: PAIRS_CW1, notesEn: NOTES_CW1, words: WORDS_CW1, skills: SKILLS_CW1
 };

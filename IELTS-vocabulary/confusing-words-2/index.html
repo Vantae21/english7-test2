@@ -210,6 +210,13 @@ footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20p
 .lang button{border:0;background:transparent;border-radius:999px;padding:5px 10px;font-weight:700;font-size:13px;color:var(--muted)}
 .lang button.on{background:var(--coral-d);color:#fff}
 .privacy{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+
+.qfig{margin:0 0 14px;background:#fff;border:2px solid var(--blush);border-radius:18px;padding:10px 12px;overflow-x:auto}
+.qfig:empty{display:none}
+.figtable{border-collapse:collapse;margin:0 auto;font-size:14.5px;min-width:320px}
+.figtable caption{font-family:"Baloo 2";font-weight:700;font-size:16px;padding-bottom:6px}
+.figtable th,.figtable td{border:1.5px solid #E9C9C9;padding:5px 14px;text-align:left}
+.figtable th{background:var(--cream);font-weight:700}
 .gamelink{display:flex;align-items:center;gap:14px;margin-top:22px;padding:14px 18px;border-radius:20px;background:linear-gradient(120deg,var(--blush),var(--pink));text-decoration:none;color:var(--ink);box-shadow:0 4px 0 rgba(201,80,94,.18);transition:.15s}
 .gamelink:hover{transform:translateY(-3px)}
 .gamelink>span:first-child{font-size:32px}
@@ -293,6 +300,7 @@ footer .sig{font-family:"Dancing Script",cursive;color:var(--rose);font-size:20p
     </div>
     <div class="card qcard">
       <div id="chip" class="chip"></div>
+      <div class="qfig" id="qfig"></div>
       <div class="sentence" id="sentence"></div>
       <div class="choices" id="choices"></div>
       <div id="fb"></div>
@@ -399,7 +407,7 @@ vi:{ theoryBtn:"📒 Thẻ ghi nhớ", h1:"Đừng để từ vựng <em>“lừ
   counter:"Câu {i} <span>/ {n}</span>", streak:"🔥 Chuỗi {n} câu đúng liên tiếp!",
   chipBook:"📖 Trong sách · ", chipExtra:"✏️ Luyện thêm · ",
   prev:"← Câu trước", submit:"Nộp bài", next:"Câu tiếp →", nextLast:"Nộp bài 📮",
-  keys:"⌨️ Phím <b>A B C</b> (hoặc 1 2 3) để chọn · <b>Enter</b> hoặc <b>→</b> sang câu tiếp",
+  keys:"⌨️ Phím <b>A B C D</b> (hoặc 1 2 3 4) để chọn · <b>Enter</b> hoặc <b>→</b> sang câu tiếp",
   cheers:["Giỏi quá! 🌟","Chuẩn luôn! 💯","Xuất sắc! 🎉","Em đang rất ổn đó! 💪","Đúng rồi, tiếp nào! 🚀","Yay! 🌷"],
   wrongFb:"Chưa đúng rồi — đáp án là “{a}”", streakBubble:"🔥 {n} câu đúng liên tiếp! Cô tự hào về em!",
   oneMin:"⏰ Còn 1 phút thôi, cố lên em!", timeUp:"⏰ Hết giờ! Bài đã được nộp tự động.",
@@ -433,7 +441,7 @@ en:{ theoryBtn:"📒 Flashcards", h1:"Don't let tricky words <em>fool</em> you!"
   counter:"Question {i} <span>/ {n}</span>", streak:"🔥 {n} correct in a row!",
   chipBook:"📖 From the book · ", chipExtra:"✏️ Extra practice · ",
   prev:"← Back", submit:"Submit", next:"Next →", nextLast:"Submit 📮",
-  keys:"⌨️ Press <b>A B C</b> (or 1 2 3) to choose · <b>Enter</b> or <b>→</b> for the next question",
+  keys:"⌨️ Press <b>A B C D</b> (or 1 2 3 4) to choose · <b>Enter</b> or <b>→</b> for the next question",
   cheers:["Great job! 🌟","Spot on! 💯","Excellent! 🎉","You're doing great! 💪","Correct — keep going! 🚀","Yay! 🌷"],
   wrongFb:"Not quite — the answer is “{a}”", streakBubble:"🔥 {n} in a row! I'm so proud of you!",
   oneMin:"⏰ Only 1 minute left — you can do it!", timeUp:"⏰ Time's up! Your test has been submitted.",
@@ -479,7 +487,7 @@ document.querySelectorAll(".lang button").forEach(b => b.onclick = () => {
 const BANK = [];
 PAIRS.forEach(p => {
   [["b","book"],["e","extra"]].forEach(([k,src]) => (p[k]||[]).forEach((q,i) => {
-    BANK.push({ id:`${p.id}${k}${i}`, pair:p, src, text:q[0], ans:q[1], opts:q[2] || p.words.slice() });
+    BANK.push({ id:`${p.id}${k}${i}`, pair:p, src, text:q[0], ans:q[1], opts:q[2] || p.words.slice(), fig:q[3] || null });
   }));
 });
 const SETS = [
@@ -569,7 +577,8 @@ function render(){
   $("pbar").style.width = (S.qs.filter(x=>x.pick!==null).length / n * 100) + "%";
   $("streak").textContent = S.instant && S.streak>=2 ? t("streak",{n:S.streak}) : "";
   $("chip").className = "chip" + (q.src==="book" ? " book" : "");
-  $("chip").textContent = (q.src==="book" ? t("chipBook") : t("chipExtra")) + q.pair.words.join(" / ");
+  $("chip").textContent = (q.src==="book" ? t("chipBook") : t("chipExtra")) + (L.hideGroupInChip ? L.name : q.pair.words.join(" / "));
+  $("qfig").innerHTML = q.fig && L.figs ? L.figs[q.fig] : "";
   const locked = S.instant && q.pick !== null;
   let blankCls = "blank", blankTxt = "&nbsp;?&nbsp;";
   if (q.pick !== null){ blankTxt = esc(f(q.pick)); if (locked) blankCls += q.pick===q.ans ? " ok" : " bad"; }
@@ -578,7 +587,7 @@ function render(){
     let c = "choice";
     if (locked){ if (w===q.ans) c+=" correct"; else if (w===q.pick) c+=" wrong"; }
     else if (w===q.pick) c+=" picked";
-    return `<button class="${c}" data-w="${esc(w)}" ${locked?"disabled":""}><span class="k">${"ABC"[k]}</span>${esc(f(w))}</button>`;
+    return `<button class="${c}" data-w="${esc(w)}" ${locked?"disabled":""}><span class="k">${"ABCD"[k]}</span>${esc(f(w))}</button>`;
   }).join("");
   $("choices").querySelectorAll(".choice").forEach(b => b.onclick = () => choose(b.dataset.w));
   $("fb").innerHTML = locked ? feedback(q) : "";
@@ -626,7 +635,7 @@ document.addEventListener("keydown", e => {
   if ($("quiz").classList.contains("hidden") || !$("modal").classList.contains("hidden")) return;
   if (e.target.tagName === "INPUT") return;
   const q = S.qs[S.i];
-  const idx = "123".indexOf(e.key) > -1 ? "123".indexOf(e.key) : "abc".indexOf(e.key.toLowerCase());
+  const idx = "1234".indexOf(e.key) > -1 ? "1234".indexOf(e.key) : "abcd".indexOf(e.key.toLowerCase());
   if (e.key.length===1 && idx > -1 && q.shown[idx]) choose(q.shown[idx]);
   else if (e.key==="ArrowRight" || e.key==="Enter") $("nextBtn").click();
   else if (e.key==="ArrowLeft") $("prevBtn").click();
