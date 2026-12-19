@@ -23,8 +23,10 @@
 <div class="topbar"><div class="in"><a class="back" href="../">⬅ <span>English 7</span></a><div class="ttl">📒 Ôn tập cuối học kì I</div></div></div>
 <div class="wrap">
   <section class="hero"><div class="kicker" style="color:#B95A33">English 7 · Global Success · Units 1–6</div><h1>Ôn tập cuối học kì I</h1>
-    <p>Hệ thống kiến thức 6 Unit và 2 đề ôn tập theo đúng cấu trúc đề cương: phát âm · trọng âm · trắc nghiệm · đọc hiểu · điền từ · biển báo · sắp xếp câu · viết lại câu · dựng câu · tìm lỗi sai.</p></section>
+    <p>Hệ thống kiến thức 6 Unit, <b>5 đề ôn tập</b> (3 đề mới 40 câu có bài nghe, cấu trúc giống đề kiểm tra cuối kì) và 3 bộ luyện theo dạng bài: phát âm · trọng âm · trắc nghiệm · đọc hiểu · điền từ · biển báo · sắp xếp câu · viết lại câu · dựng câu · tìm lỗi sai.</p></section>
   <div class="tests" id="tests"></div>
+  <h2 style="margin-top:26px">🎯 Luyện theo dạng bài <small style="font-size:15px;color:var(--muted)">· từ đề cương THCS Thượng Thanh, đề Bắc Ninh & THCS Tân Triều 2025–2026</small></h2>
+  <div class="tests" id="prac"></div>
   <h2 style="margin-top:26px">📚 Ôn theo từng Unit</h2>
   <div class="links">
     <a href="../bai-hoc/?u=1">🎨 Unit 1 · My hobbies</a><a href="../bai-hoc/?u=2">🥗 Unit 2 · Healthy living</a><a href="../bai-hoc/?u=3">🤝 Unit 3 · Community service</a>
@@ -36,11 +38,14 @@
 <script src="../assets/config.js"></script>
 <script src="../assets/tracker.js"></script>
 <script src="data/hk1.js"></script>
+<script src="data/hk1x.js"></script>
 <script>
 const best = id => { try { const v = localStorage.getItem("e7_best_" + id); return v == null ? null : +v; } catch(e) { return null; } };
-document.getElementById("tests").innerHTML = ["hk1a","hk1b"].map(id => { const S = E7_SETS[id], b = best(id), n = S.sections.reduce((a, s) => a + s.items.length, 0);
-  return `<a class="t" href="quiz.html?id=${id}"><span class="ic">${S.icon}</span><div><b>${S.title}</b><small>${n} câu · ${S.time} phút · chấm điểm tự động, có giải thích</small></div>${b != null ? `<span class="sc">${b}</span>` : ""}</a>`; }).join("");
-document.getElementById("th").innerHTML = E7_THEORY.hk1;
+document.getElementById("tests").innerHTML = ["hk1c","hk1d","hk1e","hk1a","hk1b"].map(id => { const S = E7_SETS[id], b = best(id), n = S.sections.reduce((a, s) => a + s.items.length, 0);
+  return `<a class="t" href="quiz.html?id=${id}"><span class="ic">${S.icon}</span><div><b>${S.title}</b><small>${n} câu · ${S.time} phút${S.listening ? " · 🎧 có bài nghe" : ""} · chấm tự động, có giải thích</small></div>${b != null ? `<span class="sc">${b}</span>` : ""}</a>`; }).join("");
+document.getElementById("prac").innerHTML = ["hk1p1","hk1p2","hk1p3"].map(id => { const S = E7_SETS[id], b = best(id), n = S.sections.reduce((a, s) => a + s.items.length, 0);
+  return `<a class="t" href="quiz.html?id=${id}"><span class="ic">${S.icon}</span><div><b>${S.title}</b><small>${n} câu · ${S.time} phút · có đáp án ngay sau mỗi câu</small></div>${b != null ? `<span class="sc">${b}</span>` : ""}</a>`; }).join("");
+document.getElementById("th").innerHTML = E7_THEORY.hk1x + E7_THEORY.hk1;
 KATrack.set({ lesson: "English 7", status: "Ôn tập cuối học kì I" });
 </script>
 </body>
