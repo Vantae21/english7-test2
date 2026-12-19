@@ -202,9 +202,6 @@ const SKILLS_CH = {
     ]
   },
   speaking: [
-    { q: "Look at the bar chart. In about one minute, describe the main changes in student numbers at the four schools.", part: "Mô tả biểu đồ (nói)", fig: "schools",
-      targets: ["increase", "decline", "remain", "fluctuate", "peak"],
-      model: "Overall, the chart shows different trends at the four schools. Student numbers at Briarwood increased steadily from about 75 in May to 125 in August. In contrast, the Windsor Language Centre declined gradually from 115 to 85. The Speakeasy School remained constant at 95 throughout the period, while Harefield College fluctuated, peaking at 120 in June." },
     { q: "How has your town or city changed in the last ten years?", part: "IELTS Speaking Part 1",
       targets: ["increase", "decline", "improve", "transform", "replace"],
       model: "My city has been transformed in the last ten years. The number of high-rise buildings has increased dramatically, and many old markets have been replaced with shopping malls. Public transport has improved a lot, but the amount of green space has declined, which is a shame." },

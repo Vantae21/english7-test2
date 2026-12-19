@@ -345,6 +345,20 @@ textarea:focus{outline:none;border-color:var(--coral)}
 .figtable caption{font-family:"Baloo 2";font-weight:700;font-size:16px;padding-bottom:6px}
 .figtable th,.figtable td{border:1.5px solid #E9C9C9;padding:5px 14px;text-align:left}
 .figtable th{background:var(--cream);font-weight:700}
+
+.rubric{background:#fff;border:2px dashed var(--pink);border-radius:16px;padding:10px 14px;margin-bottom:14px;font-size:14px;font-weight:500}
+.rubric summary{cursor:pointer;font-weight:700;color:var(--rose)}
+.rubric ul{margin:6px 0;padding-left:20px}
+.bandbox{background:#fff;border:2px solid var(--coral);border-radius:20px;padding:14px 16px;margin-top:12px}
+.bandall{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.bandall small{color:var(--muted);font-weight:700}
+.bandall b{font-family:"Baloo 2";font-size:44px;line-height:1;color:var(--rose)}
+.bandall span{font-weight:700;color:var(--ink)}
+.bandtbl{width:100%;border-collapse:collapse;font-size:14px}
+.bandtbl td{border-top:1.5px solid var(--blush);padding:8px 6px;vertical-align:top}
+.bandtbl small{color:var(--muted)}
+.bandtbl .bnum{font-family:"Baloo 2";font-size:24px;font-weight:800;color:var(--coral-d);text-align:center;width:56px}
+.bandtbl .btip{font-weight:500;color:#5b3c42}
 .skres{text-align:center;margin-top:10px;padding-top:14px;border-top:2px dashed var(--blush)}
 .skres .medal{font-size:50px}
 </style>
@@ -421,7 +435,7 @@ vi:{ toQuiz:"📝 Làm bài", toGames:"🎮 Trò chơi", menuH:"Luyện 4 kỹ n
   nameLabel:"✏️ Tên của em (để cô xem bài làm)", namePh:"VD: Nguyễn Minh Anh – 10A1", needName:"Em nhập tên trước khi làm bài nhé!",
   quit:"← Thoát", submit:"Nộp bài", mTitle:"Nộp bài nhé?", mNo:"Làm tiếp", mBlank:"Em còn {n} câu chưa làm — câu bỏ trống tính là sai. Nộp luôn chứ?", mAll:"Em đã làm hết. Nộp bài để xem kết quả nhé!",
   s_listen:"Nghe", s_listen_d:"Phần A: nghe và chọn đúng từ (lose hay loose?). Phần B: nghe câu và điền từ còn thiếu.",
-  s_speak:"Nói", s_speak_d:"Trả lời câu hỏi kiểu IELTS Speaking. Máy ghi âm, chuyển giọng nói thành chữ và kiểm tra em đã dùng từ mục tiêu chưa.",
+  s_speak:"Nói", s_speak_d:"Trả lời câu hỏi IELTS Speaking Part 1–2–3, chấm band 0–9 theo 4 tiêu chí như thi thật (ước lượng tự động, cô chấm lại).",
   s_read:"Đọc hiểu", s_read_d:"Đọc bài báo ngắn, chọn từ đúng cho mỗi chỗ trống, rồi làm câu TRUE / FALSE / NOT GIVEN.",
   s_write:"Viết", s_write_d:"Phần A: tìm và sửa lỗi dùng từ. Phần B: viết đoạn văn ngắn dùng các từ mục tiêu.",
   last:"Lần gần nhất: {v}", none:"Chưa làm",
@@ -436,7 +450,7 @@ vi:{ toQuiz:"📝 Làm bài", toGames:"🎮 Trò chơi", menuH:"Luyện 4 kỹ n
   sendW:"Nộp bài viết cho cô", writeHere:"Viết đoạn văn của em ở đây…",
   spChoose:"Chọn một câu hỏi để trả lời", spStart:"🎙 Bắt đầu nói", spStop:"⏹ Dừng", spPrep:"⏳ Chuẩn bị 30 giây (đọc câu hỏi, nghĩ ý)…", spSkipPrep:"Bỏ qua chuẩn bị",
   spTranscript:"Máy nghe được", spPlayback:"🔁 Nghe lại giọng em", spNoSR:"Trình duyệt này chưa chuyển giọng nói thành chữ được (nên dùng Chrome hoặc Edge). Em vẫn ghi âm và nghe lại được; hãy gõ tóm tắt câu trả lời vào ô bên dưới.",
-  spType:"Gõ lại hoặc sửa câu trả lời của em…", spHint:"Nói khoảng 45–90 giây. Cố dùng các từ mục tiêu:", spSend:"Nộp bài nói cho cô", spNeed:"Em cần nói (hoặc gõ) ít nhất 25 từ.",
+  spType:"Gõ lại hoặc sửa câu trả lời của em…", spHint:"Cố dùng các từ mục tiêu:", spSend:"Nộp bài nói cho cô", spNeed:"Em cần nói (hoặc gõ) ít nhất 25 từ.",
   spNoMic:"Không mở được micro. Em cho phép trình duyệt dùng micro rồi thử lại nhé.", qListen:"🔊 Nghe câu hỏi",
   autoNote:"Điểm tự động chỉ tính số từ mục tiêu em dùng được; cô sẽ đọc và nhận xét nội dung.", time:"⏱ {v}", timeUp:"⏰ Hết giờ! Bài đã được nộp tự động." },
 en:{ toQuiz:"📝 Practice test", toGames:"🎮 Games", menuH:"4-skills practice 🎧🗣📖✍️",
@@ -444,7 +458,7 @@ en:{ toQuiz:"📝 Practice test", toGames:"🎮 Games", menuH:"4-skills practice
   nameLabel:"✏️ Your name (so your teacher can see your work)", namePh:"e.g. Nguyen Minh Anh – 10A1", needName:"Please enter your name first!",
   quit:"← Quit", submit:"Submit", mTitle:"Ready to submit?", mNo:"Keep working", mBlank:"You have {n} unanswered item(s) — blanks count as wrong. Submit anyway?", mAll:"You've answered everything. Submit to see your result!",
   s_listen:"Listening", s_listen_d:"Part A: listen and choose the word you hear (lose or loose?). Part B: listen and fill in the missing word.",
-  s_speak:"Speaking", s_speak_d:"Answer IELTS-style questions. Your answer is recorded, turned into text and checked for the target words.",
+  s_speak:"Speaking", s_speak_d:"Answer IELTS Speaking Part 1–2–3 questions and get a 0–9 band on the 4 real criteria (automatic estimate; your teacher re-marks it).",
   s_read:"Reading", s_read_d:"Read a short article, choose the right word for each gap, then answer TRUE / FALSE / NOT GIVEN questions.",
   s_write:"Writing", s_write_d:"Part A: find and correct the wrong word. Part B: write a short paragraph using the target words.",
   last:"Last time: {v}", none:"Not done yet",
@@ -459,7 +473,7 @@ en:{ toQuiz:"📝 Practice test", toGames:"🎮 Games", menuH:"4-skills practice
   sendW:"Send my writing to my teacher", writeHere:"Write your paragraph here…",
   spChoose:"Choose a question to answer", spStart:"🎙 Start speaking", spStop:"⏹ Stop", spPrep:"⏳ 30 seconds to prepare (read the question, plan your ideas)…", spSkipPrep:"Skip preparation",
   spTranscript:"What the computer heard", spPlayback:"🔁 Listen to yourself", spNoSR:"This browser can't turn speech into text (Chrome or Edge works best). You can still record and listen back; type a short version of your answer below.",
-  spType:"Type or correct your answer…", spHint:"Speak for about 45–90 seconds. Try to use the target words:", spSend:"Send my speaking to my teacher", spNeed:"Please say (or type) at least 25 words.",
+  spType:"Type or correct your answer…", spHint:"Try to use the target words:", spSend:"Send my speaking to my teacher", spNeed:"Please say (or type) at least 25 words.",
   spNoMic:"Couldn't open the microphone. Please allow microphone access and try again.", qListen:"🔊 Hear the question",
   autoNote:"The automatic score only counts the target words you used; your teacher will read and comment on the content.", time:"⏱ {v}", timeUp:"⏰ Time's up! Your work was submitted automatically." }
 };
@@ -697,69 +711,134 @@ function writeSkill(){
   partA();
 }
 
-/* =================== SPEAKING =================== */
+/* =================== SPEAKING (chấm theo thang IELTS Speaking) =================== */
+// Ước lượng band 0–9 cho 4 tiêu chí như bài thi thật (mỗi tiêu chí 25%), làm tròn điểm tổng theo quy tắc IELTS.
+const PART_RULES = { 1: { prep: 0, max: 60, words: 45 }, 2: { prep: 60, max: 120, words: 160 }, 3: { prep: 0, max: 90, words: 90 } };
+const partOf = P => +((P.part || "").match(/Part\s*(\d)/i) || [0, 1])[1] || 1;
+const ieltsRound = x => { const f = Math.floor(x), d = x - f; return d < 0.25 ? f : d < 0.75 ? f + 0.5 : f + 1; };
+const halfRound = x => Math.round(x * 2) / 2;
+const clampB = x => Math.max(3, Math.min(8.5, halfRound(x)));
+const FILLERS = ["um", "uh", "er", "erm", "uhm", "hmm", "like", "you know", "i mean", "sort of", "kind of"];
+const LINKERS = ["because", "so", "however", "although", "but", "also", "for example", "for instance", "in my opinion", "i think", "moreover", "besides", "firstly", "first", "secondly", "then", "after that", "finally", "on the other hand", "in contrast", "as a result", "that's why", "overall", "actually", "especially", "while", "whereas"];
+const COMPLEX = ["because", "although", "though", "which", "who", "whose", "where", "when", "while", "if", "unless", "since", "so that", "in order to", "even though", "whether", "whereas", "that's why"];
+function countPhrases(text, list){ const s = " " + norm(text).replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " "; let n = 0; list.forEach(w => { const re = new RegExp(" " + w.replace(/ /g, " ") + "(?= )", "g"); n += (s.match(re) || []).length; }); return n; }
+function scoreSpeaking(text, { secs, conf, part, targets }){
+  const words = (norm(text).match(/[a-z']+/g) || []), n = words.length, R = PART_RULES[part] || PART_RULES[1];
+  const fill = countPhrases(text, FILLERS), link = countPhrases(text, LINKERS), cx = countPhrases(text, COMPLEX);
+  const wpm = secs > 5 ? n / (secs / 60) : null;
+  // Fluency & Coherence: tốc độ nói, độ dài, từ nối, từ đệm
+  let fc = wpm == null ? 5.5 : wpm < 55 ? 4.5 : wpm < 75 ? 5 : wpm < 90 ? 5.5 : wpm < 105 ? 6 : wpm < 120 ? 6.5 : 7;
+  if (n < R.words * 0.5) fc -= 1; else if (n < R.words * 0.8) fc -= 0.5;
+  if (link >= 3) fc += 0.5; if (link >= 6 && n >= R.words) fc += 0.5;
+  if (fill / Math.max(1, n) > 0.05) fc -= 0.5;
+  // Lexical Resource: đa dạng từ, từ dài / ít phổ biến, dùng từ mục tiêu
+  const sample = words.slice(0, 120), ttr = new Set(sample).size / Math.max(1, sample.length);
+  const adv = words.filter(w => w.length >= 8).length / Math.max(1, n), used = usedTargets(text, targets).length;
+  let lr = ttr < 0.42 ? 5 : ttr < 0.5 ? 5.5 : ttr < 0.58 ? 6 : ttr < 0.66 ? 6.5 : 7;
+  if (adv > 0.07) lr += 0.5; if (used >= 3) lr += 0.5; if (n < 30) lr -= 0.5;
+  // Grammatical Range & Accuracy: câu phức, đa dạng thì
+  const s = " " + norm(text) + " ";
+  const tenses = [/ (was|were|did|had|went|got|made|\w+ed) /, / (have|has|'ve|'s) (been|\w+ed|\w+en|got|done|made|seen) /, / (will|'ll|going to) /, / (would|could|might|should) /].filter(r => r.test(s)).length;
+  const per = cx / Math.max(1, n / 30);
+  let gr = 5 + Math.min(1.5, per * 0.75) + tenses * 0.25; if (n < 30) gr -= 0.5;
+  // Pronunciation: độ tin cậy khi máy nhận dạng giọng nói (chỉ có khi em nói thật)
+  let pr = null;
+  if (conf && conf.length){ const c = conf.reduce((a, b) => a + b, 0) / conf.length; pr = c < 0.6 ? 4.5 : c < 0.7 ? 5 : c < 0.78 ? 5.5 : c < 0.84 ? 6 : c < 0.89 ? 6.5 : c < 0.93 ? 7 : 7.5; }
+  const B = { fc: clampB(fc), lr: clampB(lr), gr: clampB(gr), pr: pr == null ? null : clampB(pr) };
+  const parts = [B.fc, B.lr, B.gr].concat(B.pr == null ? [] : [B.pr]);
+  const overall = ieltsRound(parts.reduce((a, b) => a + b, 0) / parts.length);
+  return { B, overall, n, wpm: wpm == null ? null : Math.round(wpm), fill, link, cx, used, tenses, secs: Math.round(secs || 0) };
+}
+function tipsFor(k, b){
+  const T2 = {
+    fc: ["Nói dài hơn, đủ ý; dùng từ nối (because, for example, however…) và hạn chế ngắt quãng, “um/uh”.", "Khá trôi chảy. Thêm ví dụ và giải thích để câu trả lời mạch lạc hơn.", "Trôi chảy, mạch lạc. Giữ tốc độ đều và phát triển ý sâu hơn."],
+    lr: ["Dùng thêm từ mục tiêu của bài và tránh lặp lại một từ nhiều lần.", "Vốn từ khá. Thử dùng collocation (take action, make progress…) và từ ít phổ biến hơn.", "Vốn từ đa dạng. Tiếp tục dùng thành ngữ, collocation tự nhiên."],
+    gr: ["Kết hợp câu đơn thành câu phức với because, although, which, if…; dùng đúng thì.", "Có câu phức. Thêm nhiều thì (hiện tại hoàn thành, câu điều kiện) cho phong phú.", "Đa dạng cấu trúc. Chú ý độ chính xác trong câu dài."],
+    pr: ["Nói chậm, rõ từng âm cuối (-s, -ed); luyện trọng âm từ.", "Phát âm khá rõ. Luyện ngữ điệu và nối âm cho tự nhiên.", "Phát âm rõ, dễ hiểu. Giữ ngữ điệu tự nhiên."]
+  };
+  return T2[k][b < 5.5 ? 0 : b < 7 ? 1 : 2];
+}
+const CRIT = [["fc", "Fluency & Coherence", "Độ trôi chảy & mạch lạc"], ["lr", "Lexical Resource", "Vốn từ vựng"], ["gr", "Grammatical Range & Accuracy", "Ngữ pháp: đa dạng & chính xác"], ["pr", "Pronunciation", "Phát âm"]];
+const BAND_DESC = { 9: "Expert user", 8: "Very good user", 7: "Good user", 6: "Competent user", 5: "Modest user", 4: "Limited user", 3: "Extremely limited user" };
+
 function speakSkill(){
-  const st = $("stage"), Q = SK.speaking; let P = null;
+  const st = $("stage"), Q = SK.speaking; let P = null, part = 1, R = PART_RULES[1];
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  st.innerHTML = `<p class="hint">${t("spChoose")}:</p>${Q.map((q,i) => `<button class="spq" data-q="${i}"><small>${esc(q.part)}</small>${esc(q.q)}</button>`).join("")}`;
-  st.querySelectorAll(".spq").forEach(b => b.onclick = () => { P = Q[+b.dataset.q]; SFX.play("pop"); prep(); });
+  const rubric = `<details class="rubric"><summary>📏 ${LANG==="en" ? "How you are scored (IELTS Speaking band scale)" : "Thang chấm IELTS Speaking (giống thi thật)"}</summary>
+    <p>${LANG==="en" ? "4 criteria, each worth 25%. Each gets a band from 0 to 9; the overall band is their average, rounded to the nearest half band (e.g. 6.25 → 6.5, 6.75 → 7)." : "4 tiêu chí, mỗi tiêu chí 25%. Mỗi tiêu chí chấm từ band 0 đến 9; điểm tổng là trung bình cộng, làm tròn đến 0.5 gần nhất (VD: 6.25 → 6.5, 6.75 → 7)."}</p>
+    <ul>${CRIT.map(c => `<li><b>${c[1]}</b> — ${c[2]}</li>`).join("")}</ul>
+    <p>${LANG==="en" ? "Part 1: short answers (about 20–45 seconds). Part 2: 1 minute to prepare, then speak for 1–2 minutes. Part 3: longer discussion answers (about 45–90 seconds)." : "Part 1: trả lời ngắn (khoảng 20–45 giây). Part 2: 1 phút chuẩn bị, nói 1–2 phút. Part 3: trả lời thảo luận dài hơn (khoảng 45–90 giây)."}</p>
+    <p class="hint">${LANG==="en" ? "⚠️ This is an automatic estimate based on your speed, length, vocabulary, sentence structures and how clearly the computer understood you. Your teacher gives the real score." : "⚠️ Đây là điểm ước lượng tự động dựa trên tốc độ nói, độ dài, từ vựng, cấu trúc câu và mức máy nghe rõ giọng em. Điểm chính thức do cô chấm."}</p></details>`;
+  st.innerHTML = rubric + `<p class="hint">${t("spChoose")}:</p>${Q.map((q,i) => `<button class="spq" data-q="${i}"><small>${esc(q.part)}</small>${esc(q.q)}</button>`).join("")}`;
+  st.querySelectorAll(".spq").forEach(b => b.onclick = () => { P = Q[+b.dataset.q]; part = partOf(P); R = PART_RULES[part]; SFX.play("pop"); prep(); });
   function prep(){
     st.innerHTML = `<div class="wprompt"><small>${esc(P.part)}</small><br>${esc(P.q)}</div>${figHTML(P.fig)}
       <div class="row"><button class="btn soft small" id="qSay">${t("qListen")}</button></div>
       <p class="hint" style="margin-top:12px">${t("spHint")}</p><div class="tchips" id="tch">${P.targets.map(w => `<span class="tchip" data-t="${w}">${w}</span>`).join("")}</div>
-      <div id="spArea"><p class="lead">${t("spPrep")}</p><button class="btn soft small" id="skipPrep">${t("spSkipPrep")}</button></div>`;
+      <div id="spArea"></div>`;
     $("qSay").onclick = () => say(P.q);
-    let left = 30; $("gstat").textContent = t("time",{v:fmt(left)});
+    if (!R.prep){ speakNow(); return; }
+    $("spArea").innerHTML = `<p class="lead">⏳ ${LANG==="en" ? "1 minute to prepare — make short notes about what you will say." : "1 phút chuẩn bị — ghi nhanh vài ý em sẽ nói."}</p><textarea id="notes" rows="3" placeholder="${LANG==="en" ? "Notes (not marked)…" : "Ghi chú (không chấm)…"}"></textarea><button class="btn soft small" id="skipPrep">${t("spSkipPrep")}</button>`;
+    let left = R.prep; $("gstat").textContent = t("time",{v:fmt(left)});
     timerId = setInterval(() => { left--; $("gstat").textContent = t("time",{v:fmt(left)}); if (left <= 0){ clearInterval(timerId); speakNow(); } }, 1000);
     $("skipPrep").onclick = () => { clearInterval(timerId); speakNow(); };
   }
   function speakNow(){
     SFX.play("start");
-    $("spArea").innerHTML = `${SR ? "" : `<p class="hint">${t("spNoSR")}</p>`}
+    const limTxt = LANG==="en" ? `Speak for up to ${R.max >= 120 ? "2 minutes" : R.max + " seconds"}.` : `Nói tối đa ${R.max >= 120 ? "2 phút" : R.max + " giây"}.`;
+    $("spArea").innerHTML = `${SR ? "" : `<p class="hint">${t("spNoSR")}</p>`}<p class="hint">${limTxt}</p>
       <div class="row"><button class="btn" id="spGo">${t("spStart")}</button><button class="btn soft hidden" id="spPlay">${t("spPlayback")}</button></div>
       <div class="rec hidden" id="recDot">● REC</div>
       <p class="hint" style="margin:12px 0 4px">${t("spTranscript")}:</p>
       <textarea id="spText" rows="6" placeholder="${t("spType")}"></textarea>
       <div class="row" style="justify-content:space-between"><span class="hint" id="spCnt"></span><button class="btn" id="spSend">${t("spSend")}</button></div><div id="spRes"></div>`;
-    let rec = null, chunks = [], stream = null, mr = null, audioURL = null, running = false, finalText = "";
+    let rec = null, chunks = [], stream = null, mr = null, audioURL = null, running = false, finalText = "", t0 = 0, spoken = 0, conf = [];
     const upd = () => { const v = $("spText").value, u = usedTargets(v, P.targets);
       $("tch").querySelectorAll(".tchip").forEach(c => c.classList.toggle("on", u.includes(c.dataset.t)));
       $("spCnt").textContent = t("words",{n:wordCount(v)}) + " · " + t("used",{u:u.length,t:P.targets.length}); };
     $("spText").oninput = () => { finalText = $("spText").value; upd(); }; upd();
-    const stop = () => { running = false; clearInterval(timerId); $("gstat").textContent = "";
+    const stop = () => { if (running) spoken += (Date.now() - t0) / 1000; running = false; clearInterval(timerId); $("gstat").textContent = "";
       try { rec && rec.stop(); } catch(e){} try { mr && mr.state !== "inactive" && mr.stop(); } catch(e){}
       if (stream) stream.getTracks().forEach(x => x.stop()); stream = null;
-      $("spGo").textContent = t("spStart"); $("recDot").classList.add("hidden"); };
+      const g = $("spGo"); if (g) g.textContent = t("spStart"); const d = $("recDot"); if (d) d.classList.add("hidden"); };
     cleanup = stop;
     $("spGo").onclick = async () => {
       if (running){ stop(); return; }
       try { stream = await navigator.mediaDevices.getUserMedia({ audio:true }); } catch(e){ toast(t("spNoMic")); return; }
-      running = true; $("spGo").textContent = t("spStop"); $("recDot").classList.remove("hidden");
+      running = true; t0 = Date.now(); $("spGo").textContent = t("spStop"); $("recDot").classList.remove("hidden");
       try { mr = new MediaRecorder(stream); chunks = []; mr.ondataavailable = e => chunks.push(e.data);
         mr.onstop = () => { if (audioURL) URL.revokeObjectURL(audioURL); audioURL = URL.createObjectURL(new Blob(chunks, { type: mr.mimeType || "audio/webm" })); $("spPlay").classList.remove("hidden"); };
         mr.start(); } catch(e){}
       if (SR){ rec = new SR(); rec.lang = "en-GB"; rec.continuous = true; rec.interimResults = true;
-        const base = finalText ? finalText.trim() + " " : "";
-        rec.onresult = ev => { let fin = "", tmp = ""; for (let i = 0; i < ev.results.length; i++){ const r = ev.results[i]; (r.isFinal ? (fin += r[0].transcript + " ") : (tmp += r[0].transcript)); }
+        let base = finalText ? finalText.trim() + " " : "", doneIdx = 0;
+        rec.onresult = ev => { let fin = "", tmp = "";
+          for (let i = 0; i < ev.results.length; i++){ const r = ev.results[i]; if (r.isFinal){ fin += r[0].transcript + " "; if (i >= doneIdx){ if (r[0].confidence > 0) conf.push(r[0].confidence); doneIdx = i + 1; } } else tmp += r[0].transcript; }
           finalText = base + fin; $("spText").value = (finalText + tmp).trim(); upd(); };
-        rec.onend = () => { if (running) { try { rec.start(); } catch(e){} } };
+        rec.onend = () => { if (running) { base = finalText ? finalText.trim() + " " : ""; doneIdx = 0; try { rec.start(); } catch(e){} } };
         try { rec.start(); } catch(e){} }
-      let left = 120; $("gstat").textContent = t("time",{v:fmt(left)});
-      timerId = setInterval(() => { left--; $("gstat").textContent = t("time",{v:fmt(left)}); if (left <= 0) stop(); }, 1000);
+      let left = R.max; $("gstat").textContent = t("time",{v:fmt(left)});
+      timerId = setInterval(() => { left--; $("gstat").textContent = t("time",{v:fmt(left)}); if (left === 10) SFX.play("tick"); if (left <= 0){ stop(); toast(LANG==="en" ? "⏰ Time's up!" : "⏰ Hết giờ nói!"); } }, 1000);
     };
     $("spPlay").onclick = () => { if (audioURL) new Audio(audioURL).play(); };
     $("spSend").onclick = () => {
       const v = $("spText").value.trim(); if (wordCount(v) < 25){ toast(t("spNeed")); return; }
-      stop(); const u = usedTargets(v, P.targets), need = Math.min(3, P.targets.length), mark = Math.min(10, Math.round(u.length / need * 100) / 10);
-      sendResult({ setVi:"Nói", ok:u.length, n:P.targets.length, mark, secs:[{p:"Nói", i:P.part}],
-        qs:[{ n:1, s:0, t:"speaking", q:P.q + " (" + wordCount(v) + " từ · dùng " + u.length + "/" + P.targets.length + " từ mục tiêu: " + (u.join(", ")||"–") + ")", y:v, r:P.model, ok:1, e:"Bản ghi do máy chuyển từ giọng nói (có thể sai vài chữ). Điểm tự động chỉ tính số từ mục tiêu." }],
+      stop();
+      const S = scoreSpeaking(v, { secs: spoken, conf, part, targets: P.targets }), u = usedTargets(v, P.targets);
+      const crit = CRIT.map(c => ({ k:c[0], en:c[1], vi:c[2], b:S.B[c[0]] }));
+      const detailTxt = crit.map(c => `${c.en}: ${c.b == null ? "– (bài gõ, không chấm phát âm)" : c.b}`).join(" · ");
+      const stats = `${S.n} từ${S.secs ? " · " + S.secs + " giây nói" : ""}${S.wpm ? " · " + S.wpm + " từ/phút" : ""} · ${S.link} từ nối · ${S.cx} cấu trúc câu phức · dùng ${u.length}/${P.targets.length} từ mục tiêu`;
+      sendResult({ setVi:"Nói (band IELTS)", ok:u.length, n:P.targets.length, mark:S.overall, secs:[{p:"Nói", i:P.part}],
+        qs:[{ n:1, s:0, t:"speaking", q:P.q + " — Band ước lượng: " + S.overall + " (" + detailTxt + ")", y:v, r:P.model, ok:1, e:stats + ". Bản ghi do máy chuyển từ giọng nói (có thể sai vài chữ). Band là ước lượng tự động; cô chấm lại theo thang IELTS." }],
         pairs: u.map(w => (pairOfWord(w)||{words:[w]}).words.join(" / ")), wrong: [] });
-      $("spText").disabled = true; $("spSend").remove(); $("spGo").remove();
-      $("spRes").innerHTML = `<div class="fb ok" style="padding-left:16px"><strong>${t("used",{u:u.length,t:P.targets.length})} · ${mark}/10</strong>${t("autoNote")}</div>
+      setLast(CUR.k, "band " + S.overall);
+      $("spText").disabled = true; $("spSend").remove(); const g = $("spGo"); if (g) g.remove();
+      $("spRes").innerHTML = `<div class="bandbox"><div class="bandall"><small>${LANG==="en" ? "Estimated overall band" : "Band tổng (ước lượng)"}</small><b>${S.overall}</b><span>${BAND_DESC[Math.floor(S.overall)] || ""}</span></div>
+        <table class="bandtbl"><tbody>${crit.map(c => `<tr><td><b>${c.en}</b><br><small>${c.vi}</small></td><td class="bnum">${c.b == null ? "–" : c.b}</td><td class="btip">${c.b == null ? (LANG==="en" ? "Not scored: your answer was typed, not spoken." : "Không chấm: câu trả lời được gõ, không phải nói.") : tipsFor(c.k, c.b)}</td></tr>`).join("")}</tbody></table>
+        <p class="hint">${esc(stats)}</p><p class="hint">${LANG==="en" ? "⚠️ Automatic estimate — your teacher will give the real band." : "⚠️ Điểm ước lượng tự động — cô sẽ nghe/đọc và chấm lại theo thang IELTS."}</p></div>
         <div class="model"><b>📘 ${t("model")}</b><p>${esc(P.model)}</p><button class="btn soft small" id="mSay">${t("listenModel")}</button></div>
         ${KATrack.enabled ? `<p class="sentok">${t("sent")}</p>` : ""}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="rAgain">${t("again")}</button><button class="btn soft" id="rBack">${t("back")}</button></div>`;
       $("mSay").onclick = () => say(P.model); bindResult();
-      SFX.play(mark >= 8 ? "fanfare" : "soft"); if (mark >= 8) confetti();
+      SFX.play(S.overall >= 7 ? "fanfare" : "soft"); if (S.overall >= 7) confetti();
     };
   }
 }
