@@ -313,7 +313,10 @@ function qBox(q, s){
 function focusNext(q){ const i = S.list.indexOf(q), n = S.list[i+1]; if (n) { const el = $("q-"+n.key); el.scrollIntoView({behavior:"smooth",block:"center"}); const inp = el.querySelector("input"); if (inp) setTimeout(()=>inp.focus({preventScroll:true}),300); } }
 
 /* ---- checking ---- */
-const norm = s => String(s==null?"":s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.?!,]+$/,"").replace(/\s+/g," ").trim();
+const norm = s => { let t = " " + String(s==null?"":s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[“”"]/g,"").replace(/[.?!,;:()]/g," ") + " ";
+  t = t.replace(/\bcan't\b/g,"cannot").replace(/\bwon't\b/g,"will not").replace(/\bcan not\b/g,"cannot").replace(/(\w)n't\b/g,"$1 not")
+       .replace(/\blet's\b/g,"let us").replace(/\b(it|he|she|that|there|what|who|where|here|how)'s\b/g,"$1 is").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/'ll\b/g," will").replace(/'ve\b/g," have").replace(/'d\b/g," would");
+  return t.replace(/\s+/g," ").trim(); }; // bỏ dấu câu, khoảng trắng thừa, viết tắt → chấm công bằng
 function answered(q){ const a = S.ans[q.key]; if (q.t === "order") return a && a.length === q.words.length; if (q.t === "fill") return a != null && String(a).trim() !== ""; return a !== undefined && a !== null; }
 function correct(q){
   const a = S.ans[q.key]; if (!answered(q)) return false;

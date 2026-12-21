@@ -79,12 +79,12 @@ E7_SETS.hk1a = { title: "Đề ôn tập cuối kì I · Đề 1", sub: "Units 1
     { t:"mc", q:"What prize did Minh win?", o:["First prize","Second prize","Third prize","No prize"], a:1, e:"<i>won second prize</i>." },
     { t:"mc", q:"The word \"<b>professional</b>\" is closest in meaning to ___.", o:["doing a job to earn money","young","lazy","famous"], a:0, e:"professional = chuyên nghiệp." }
   ]},
-  { part: "Ex 5", inst: "Chọn từ thích hợp cho mỗi chỗ trống: <i><b>JOIN OUR ART CLUB!</b> Do you love drawing and painting? Join our club and learn how (1) ___ beautiful pictures! We meet every Wednesday (2) ___ 4 p.m. in Room 12. You don't need (3) ___ experience – the club is for everyone. We provide paper, brushes and paints, so you only need to bring your (4) ___. Call Ms Hoa (5) ___ 0912 345 678 for more information.</i>", items: [
+  { part: "Ex 5", inst: "Chọn từ thích hợp cho mỗi chỗ trống: <i><b>JOIN OUR ART CLUB!</b> Do you love drawing and painting? Join our club and learn how (1) ___ beautiful pictures! We meet every Wednesday (2) ___ 4 p.m. in Room 12. You don't need (3) ___ experience – the club is for everyone. We provide paper, brushes and paints, so you only need to bring your (4) ___. Call Ms Hoa on 0912 345 678 (5) ___ more information.</i>", items: [
     { t:"mc", q:"(1)", o:["draw","to draw","drawing","drew"], a:1, e:"how <b>to + V</b>." },
     { t:"mc", q:"(2)", o:["in","on","at","for"], a:2, e:"<b>at</b> + giờ." },
     { t:"mc", q:"(3)", o:["some","any","many","a"], a:1, e:"Phủ định → <b>any</b>." },
     { t:"mc", q:"(4)", o:["creativity","creative","create","creatively"], a:0, e:"your + danh từ → <b>creativity</b>." },
-    { t:"mc", q:"(5)", o:["in","at","on","for"], a:2, e:"call sb <b>on</b> + số điện thoại." }
+    { t:"mc", q:"(5)", o:["in","at","on","for"], a:3, e:"<b>for</b> more information = để biết thêm thông tin." }
   ]},
   { part: "Ex 6", inst: "Đọc biển báo / thông báo và chọn ý nghĩa đúng.", items: [
     { t:"mc", q:"<div class='passage' style='text-align:center'>📵 <b>LIBRARY</b><br>Please switch off your mobile phone.</div>What does this notice mean?", o:["You can use your phone in the library.","You must turn off your phone in the library.","You can charge your phone here.","Phones are sold in the library."], a:1, e:"switch off = turn off." },
