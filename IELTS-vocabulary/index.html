@@ -59,6 +59,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
       <small data-t="c3">Từ vựng mô tả xu hướng: rise, fall, fluctuate, peak at, sharply… · biểu đồ · luyện 4 kỹ năng</small>
       <div class="acts"><a href="changes/" data-t="quiz">📝 Làm bài</a><a href="changes/games.html" data-t="games">🎮 Trò chơi</a><a href="changes/skills.html" data-t="skills">🎧 4 kỹ năng</a></div>
     </div>
+    <div class="card">
+      <div class="ico">🔍</div><span class="tag">Unit 4 · Reading</span>
+      <h3>Context &amp; meaning – Vocabulary</h3>
+      <small data-t="c4">15 từ vựng bài 2: burden, elusive, arduous, prohibitive… · đoán nghĩa qua ngữ cảnh · trò chơi · luyện 4 kỹ năng</small>
+      <div class="acts"><a href="context-meaning/" data-t="quiz">📝 Làm bài</a><a href="context-meaning/games.html" data-t="games">🎮 Trò chơi</a><a href="context-meaning/skills.html" data-t="skills">🎧 4 kỹ năng</a></div>
+    </div>
   </div>
   <footer>Made with 💗 by Ms. Kim Anh</footer>
 </div>
@@ -66,8 +72,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 <script src="tracker.js"></script>
 <script>
 (function(){
-  const T={vi:{lead:"Mỗi ngày một chút, từ vựng sẽ thành của em. Chọn một bài để luyện nhé!",c1:"18 nhóm từ dễ nhầm · 3 bài luyện · trò chơi · luyện 4 kỹ năng",c2:"20 nhóm từ dễ nhầm · 3 bài luyện · trò chơi · luyện 4 kỹ năng",c3:"Từ vựng mô tả xu hướng: rise, fall, fluctuate, peak at, sharply… · biểu đồ · luyện 4 kỹ năng",quiz:"📝 Làm bài",games:"🎮 Trò chơi",skills:"🎧 4 kỹ năng"},
-           en:{lead:"A little every day and the words become yours. Choose a lesson to practise!",c1:"18 confusing word groups · 3 practice sets · games · 4-skills practice",c2:"20 confusing word groups · 3 practice sets · games · 4-skills practice",c3:"Describing trends: rise, fall, fluctuate, peak at, sharply… · charts · 4-skills practice",quiz:"📝 Practice test",games:"🎮 Games",skills:"🎧 4 skills"}};
+  const T={vi:{lead:"Mỗi ngày một chút, từ vựng sẽ thành của em. Chọn một bài để luyện nhé!",c1:"18 nhóm từ dễ nhầm · 3 bài luyện · trò chơi · luyện 4 kỹ năng",c2:"20 nhóm từ dễ nhầm · 3 bài luyện · trò chơi · luyện 4 kỹ năng",c3:"Từ vựng mô tả xu hướng: rise, fall, fluctuate, peak at, sharply… · biểu đồ · luyện 4 kỹ năng",c4:"15 từ vựng bài 2: burden, elusive, arduous, prohibitive… · đoán nghĩa qua ngữ cảnh · trò chơi · luyện 4 kỹ năng",quiz:"📝 Làm bài",games:"🎮 Trò chơi",skills:"🎧 4 kỹ năng"},
+           en:{lead:"A little every day and the words become yours. Choose a lesson to practise!",c1:"18 confusing word groups · 3 practice sets · games · 4-skills practice",c2:"20 confusing word groups · 3 practice sets · games · 4-skills practice",c3:"Describing trends: rise, fall, fluctuate, peak at, sharply… · charts · 4-skills practice",c4:"15 words from exercise 2: burden, elusive, arduous, prohibitive… · guessing meaning from context · games · 4-skills practice",quiz:"📝 Practice test",games:"🎮 Games",skills:"🎧 4 skills"}};
   let L="vi"; try{L=localStorage.getItem("ka_lang")||"vi";}catch(e){}
   function apply(){ document.documentElement.lang=L; document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=T[L][e.dataset.t]); document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L)); }
   document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("ka_lang",L);}catch(e){}apply();});

@@ -401,6 +401,7 @@ en:{ toQuiz:"📝 Practice test", menuH:"Vocabulary games 🎮", menuLead:"Choos
   tfDone:"Time's up!", tfSub:"You got {k}/{n} right in 60 seconds.", ready:"Ready…", go:"Go!",
   points:"points", sent:"✅ Your result was sent to your teacher.", wrongList:"Words to review:" }
 };
+if (L.strVi) Object.assign(T.vi, L.strVi); if (L.strEn) Object.assign(T.en, L.strEn);
 let LANG = "vi"; try { LANG = localStorage.getItem("ka_lang") || "vi"; } catch(e){}
 const t = (k,p={}) => String(T[LANG][k] ?? T.vi[k]).replace(/\{(\w+)\}/g,(_,x)=>p[x] ?? "");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

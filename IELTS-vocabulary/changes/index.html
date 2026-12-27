@@ -464,6 +464,7 @@ en:{ theoryBtn:"📒 Flashcards", h1:"Don't let tricky words <em>fool</em> you!"
   theoryHint:"Tap a card to flip it and see the meaning &amp; usage. Guess first, then flip!", flip:"Tap to flip 🔄",
   back:"← Back", gamesT:"Vocabulary games", skillsT:"4-skills practice: Listening – Speaking – Reading – Writing", skillsD:"Use the words in context, IELTS style", gamesD:"Match · Flashcards · Meanings · Spell · True/False speed run", noTheory:"You're in a test — check the flashcards after you submit!" }
 };
+if (L.strVi) Object.assign(T.vi, L.strVi); if (L.strEn) Object.assign(T.en, L.strEn);
 let LANG = "vi";
 try { LANG = localStorage.getItem("ka_lang") || ((navigator.language||"").startsWith("vi") ? "vi" : "vi"); } catch(e){}
 const t = (k, p={}) => { let s = (T[LANG][k] ?? T.vi[k]); if (typeof s !== "string") return s; return s.replace(/\{(\w+)\}/g, (_,x) => p[x] ?? ""); };

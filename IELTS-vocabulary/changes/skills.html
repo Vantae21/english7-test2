@@ -493,6 +493,7 @@ en:{ toQuiz:"📝 Practice test", toGames:"🎮 Games", menuH:"4-skills practice
   spNoMic:"Couldn't open the microphone. Please allow microphone access and try again.", qListen:"🔊 Hear the question",
   autoNote:"The automatic score only counts the target words you used; your teacher will read and comment on the content.", time:"⏱ {v}", timeUp:"⏰ Time's up! Your work was submitted automatically." }
 };
+if (L.strVi) Object.assign(T.vi, L.strVi); if (L.strEn) Object.assign(T.en, L.strEn);
 let LANG = "vi"; try { LANG = localStorage.getItem("ka_lang") || "vi"; } catch(e){}
 const t = (k,p={}) => String(T[LANG][k] ?? T.vi[k]).replace(/\{(\w+)\}/g,(_,x)=>p[x] ?? "");
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
